@@ -1,0 +1,26 @@
+name: phd_manuscript
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+
+dependencies:
+  # Core
+  - python=3.11
+  - pip
+
+  # Workflow
+  - snakemake=8.30
+
+  # Pip-installed packages
+  - pip:
+      - numpy<2
+      - scipy
+      - matplotlib
+      - seaborn
+      - jupyter
+      - classy
+      - camb
+      - fast-pt
+      - jax[cuda12]
+      - jaxpm

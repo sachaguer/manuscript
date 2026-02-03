@@ -1,0 +1,15 @@
+configfile: "config/config.yaml"
+
+rule all:
+    input:
+        "figures/chap1/energy_content_with_redshift.pdf",
+        "figures/chap1/rho_scaling_with_a.pdf",
+        "figures/chap1/power_spectrum_eulerian_pt.pdf",
+        "figures/chap1/pm_simulation_vs_lpt.pdf"
+    log:
+        "logs/all.txt"
+
+# Compute rules
+include: "./chap1.smk"
+
+

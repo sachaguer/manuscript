@@ -1,0 +1,90 @@
+%\chapter*{Liste des abréviations}
+
+% Define acronyms and symbols BEFORE printing glossaries
+
+% Physics acronyms
+\newacronym{gr}{GR}{General Relativity}
+\newacronym{qft}{QFT}{Quantum Field Theory}
+\newacronym{flrw}{FLRW}{Friedmann-Lemaître-Robertson-Walker}
+
+% Cosmology acronyms
+\newacronym{lss}{LSS}{Large-Scale Structure}
+\newacronym{cdm}{CDM}{Cold Dark Matter}
+\newacronym{lcdm}{$\Lambda$CDM}{$\Lambda$-Cold Dark Matter}
+\newacronym{wcdm}{$w$CDM}{$w$-Cold Dark Matter}
+\newacronym{wowacdm}{$w_0 w_a$CDM}{$w_0 w_a$-Cold Dark Matter}
+\newacronym{bao}{BAO}{Baryon Acoustic Oscillation}
+\newacronym{cmb}{CMB}{Cosmic Microwave Background}
+\newacronym{rsd}{RSD}{Redshift Space Distortions}
+\newacronym{isw}{ISW}{Integrated Sachs-Wolfe}
+\newacronym{snIa}{SNIa}{Type Ia Supernovae}
+
+% Numerical simulations actonym
+\newacronym{lpt}{LPT}{Lagrangian Perturbation Theory}
+\newacronym{2lpt}{2LPT}{second-order Lagrangian Perturbation Theory}
+\newacronym{za}{ZA}{Zel'dovich approximation}
+\newacronym{pm}{PM}{Particle-Mesh}
+
+% Math / Machine Learning acronyms
+\newacronym{rms}{RMS}{Root Mean Square}
+\newacronym{ml}{ML}{Machine Learning}
+\newacronym{gpu}{GPU}{Graphics Processing Unit}
+\newacronym{fom}{FoM}{Figure of Merit}
+
+% Experiment acronyms
+\newacronym{jwst}{JWST}{James Webb Space Telescope}
+\newacronym{act}{ACT}{Atacama Cosmology Telescope}
+\newacronym{spt}{SPT}{South Pole Telescope}
+\newacronym{boss}{BOSS}{Baryon Oscillation Spectroscopic Survey}
+\newacronym{eboss}{eBOSS}{extended Baryon Oscillation Spectroscopic Survey}
+\newacronym{desi}{DESI}{Dark Energy Spectroscopic Instrument}
+\newacronym{lsst}{LSST}{Legacy Survey of Space and Time}
+
+
+
+% Symbols / Notations
+\newglossaryentry{Omegam}{
+    type=symbols,
+    name={$\Omega_{\rm m}$},
+    description={Matter density parameter}
+}
+
+\newglossaryentry{Omegalambda}{
+    type=symbols,
+    name={$\Omega_\Lambda$},
+    description={Dark energy density parameter}
+}
+
+\newglossaryentry{H0}{
+    type=symbols,
+    name={$H_0$},
+    description={Hubble constant at the present time}
+}
+
+\newglossaryentry{sigma8}{
+    type=symbols,
+    name={$\sigma_8$},
+    description={Root mean square of matter fluctuations on scales of $8 \, h^{-1} \, \mathrm{Mpc}$}
+}
+
+\newglossaryentry{Tmunu}{
+    type=symbols,
+    name={$T_{\mu\nu}$},
+    description={Stress-energy tensor}
+}
+
+
+% Print acronyms
+\addcontentsline{toc}{chapter}{List of acronyms}
+\mtcaddchapter
+% Ensure all defined entries are included even if not referenced in text
+\glsaddall[types={\acronymtype}]
+\printglossary[type=\acronymtype, title=List of acronyms,toctitle=List of acronyms]
+
+% Print symbols/notations
+\addcontentsline{toc}{chapter}{List of notations}
+\mtcaddchapter
+\glsaddall[types={symbols}]
+% Suppress page numbers/links for symbols (notations-only list)
+\printglossary[type=symbols, title=List of notations, toctitle=List of notations, nonumberlist]
+

@@ -1,14 +1,372 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MODELE DE MANUSCRIT DE THESE 
+% DE L'UNIVERSITE PARIS CITE
+% OFFICIEL
 
-\title{PhD Sacha (with no large files)}
-\author{martin.kilbinger }
-\date{February 2026}
+% LaTeX Template
+% Version overleaf (14/10/2023) 
+% Format BOOK
+% Par Aleksandra SAVINA, PhD
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+
+%----------------------------------------------------------------------------------------
+%	PREAMBULE // PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+\documentclass[a4paper,12pt,twoside,openany,french]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+%	MARGIN SETTINGS
+\usepackage[a4paper,left=1.5cm,right=1.5cm,top=3cm,bottom=3cm, twoside]{geometry}
+
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{stmaryrd}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{libertine}
+\usepackage{sectsty}
+\usepackage{caption}
+\usepackage{physics}
+
+%----Setup minitoc-------
+\usepackage{minitoc}
+\dominitoc
+\setcounter{minitocdepth}{2}
+%-------------------------
+
+%\usepackage{cite}
+\usepackage{hyperref} % for references (\ref, \label), url
+\hypersetup{
+    colorlinks=true,
+    linkcolor=MidnightBlue,
+    filecolor=MidnightBlue,      
+    urlcolor=MidnightBlue,
+    citecolor=MidnightBlue,
+    pdfpagemode=FullScreen,
+    }
+\usepackage[
+  backend=biber,
+  style=authoryear,
+  maxbibnames=10,
+  maxcitenames=2,
+  sorting=nyt,
+  giveninits=true,
+  date=year,
+  doi=false,
+  isbn=false,
+  url=false
+]{biblatex}
+
+\DeclareFieldFormat[article]{title}{#1} % remove quotes around article titles
+\DeclareFieldFormat[incollection]{title}{#1}
+\DeclareFieldFormat[inproceedings]{title}{#1}
+
+\renewbibmacro{in:}{}
+
+\addbibresource{Manuscript.bib} %Import the bibliography file
+
+\usepackage{graphicx} % to include images
+\usepackage{wrapfig}
+%\usepackage[pdftex]{graphicx}
+\graphicspath{ {figures/} }
+
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{array, multirow, tabularx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{apalike}
+
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage[strict]{changepage}
+\usepackage{siunitx}
+\selectlanguage{french}%
+\usepackage[Lenny]{fncychap}
+
+\usepackage{enumitem}
+\usepackage{epigraph}
+%\usetikzlibrary{shadows.blur}
+\usepackage{lscape}
+\usepackage{titletoc}
+\usepackage{mdframed}
+
+\usepackage{tabu}
+\usepackage{pdfpages}
+
+\usepackage{arydshln}
+%\usepackage[nonumberlist]{glossaries}
+\usepackage{calc}
+\definecolor{linkColor}{HTML}{32a852}
+%\usepackage[colorlinks=true,citecolor=linkColor,linkcolor=black]{hyperref}
+
+\addto\captionsfrench{%
+  \renewcommand{\listfigurename}{Liste des figures}%
+}
+
+% Reduce spacing around floats (figures and tables)
+\setlength{\floatsep}{8pt}        % space between floats
+\setlength{\textfloatsep}{8pt}    % space between floats at top/bottom and text
+\setlength{\intextsep}{8pt}       % space between inline floats and text
+
+% Adjust float placement to allow more text on pages with floats
+\renewcommand{\topfraction}{0.85}      % max 85% of page can be floats at top
+\renewcommand{\bottomfraction}{0.75}   % max 75% at bottom
+\renewcommand{\textfraction}{0.15}     % min 15% must be text
+\renewcommand{\floatpagefraction}{0.75} % if float page, min 75% floats
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%\sectionfont{\color{CentraleRed}}  % sets colour of sections
+%\subsectionfont{\color{uclablue}}  % sets colour of subsections, ou gray, teal 
+\definecolor{darkseagreen}{rgb}{0.56, 0.74, 0.56}
+\usepackage{lipsum}
+
+\title{Statistical analysis of weak lensing for Euclid}
+\author{Sacha Guerrini}
+\date{\today}
+
+
+%----------------------------------------------------------------------------------------
+%	HEADERS AND FOOTERS
+%----------------------------------------------------------------------------------------
+
+%\fancyhead[RO]{\scshape \leftmark}
+%\fancyhead[L]{\scshape \righttmark}
+\fancyhead{} % clear all header fields
+\fancyfoot{} % clear all footer fields
+%\fancyhead[LE,RO]{\slshape \rightmark}
+\fancyfoot[C]{--~\thepage~--}
+
+\usepackage{emptypage}
+
+%\leftmark : adds name and number of the current top-level structure (for example, Chapter for reports and books classes; Section for articles ) in uppercase letters.
+% \rightmark : adds name and number of the current next to top-level structure (Section for reports and books; Subsection for articles) in uppercase letters.
+
+%%%%%%Glossaire
+%\usepackage{glossaries}
+% Use makeindex backend (xindy not available on this system)
+\usepackage[acronym,toc]{glossaries} % nomain, if you define glossaries in a file, and you use \include{INP-00-glossary}
+% Create a new glossary called "symbols"
+\newglossary[sym]{symbols}{syi}{syg}{List of notations}
+%[nomain,acronym,xindy,toc]
+\makeglossaries
+
+% Use default imakeidx (without xindy) to avoid external dependency
+\usepackage{imakeidx}
+\makeindex
+
+%%%%%%%%%%%%%%%%%%%%%
+% MACRO
+%%%%%%%%%%%%%%%%%%%%%
+\input{macro}
+%\input{auxilliaires/glossaire}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%----------------------------------------------------------------------------------------
+%	DOCUMENT
+%----------------------------------------------------------------------------------------
 \begin{document}
 
-\maketitle
+%\maketitle
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+	\begin{titlepage}
+		\begin{center}
+			\begin{tabular}{c@{\hskip 7cm}c@{\hskip 1cm}}
+				\includegraphics[height=2.5cm]{figures/PageTitre/UParisCitelogo.jpg} &
+				%si autre logo : \includegraphics[height=2.3cm]{figures/PageTitre/logo_ic_2021.jpg}
+			\end{tabular}
+		\end{center}
+	
+		\begin{center}
+		
+\vspace*{.03\textheight}
+\textsc{\LARGE Université Paris Cité}\\[0.2cm] % Univ name
+		\large École doctorale Astronomie et Astrophysique d'Île-de-France (ED 127)\\
+		  CEA Paris-Saclay, Laboratoire Cosmostat\\ 
+        %Équipe de recherche\\
+  
+  			\vfill
+ 
+	 		\rule{\textwidth}{0.8pt} \\ % Horizontal line
+	 		\vspace{10pt}
+	 		 { \LARGE \bfseries Statistical analysis of weak lensing for Euclid} % Thesis title
+	 		 \vspace{10pt}
+	 		 \rule{\textwidth}{0.8pt} \\ % Horizontal line
+		\end{center}
+		
+		\vfill
+		% Author and supervisor	
+		\begin{center}
+			Par \textsc{\Large Sacha GUERRINI}\\[1cm] 
+			Thèse de doctorat d' \textsc{\large astrophysique}\\[1.2cm]
+			Dirigée par \textsc{\large Martin KILBINGER}\\[0.2cm]
+			Présentée et soutenue publiquement/à huis clos le JJ/MM/AAAA %renseigner la date et choisir le type de soutenance
+		\end{center}
+		
+		\vspace{1cm}
+Devant un jury composé de : %(indiquer le jury complet) 		
+		\begin{center}
+			\begin{tabular}{l@{\hskip 1cm}l@{\hskip 1cm}l}
+				\textsc{Prénom NOM, Prof. HDR} & Université de Namur, Belgique  & Rapporteur \\
+				\textsc{Prénom NOM, DR}  & Université de Ville &Rapportrice \\
+				\textsc{Prénom NOM, CR-HDR}  & Université Paris Cité &Examinatrice\\
+                \textsc{Prénom NOM, DR}  & Université de Y &Examinateur\\
+				\textsc{Prénom NOM, MCF}  &Université Paris Cité  &Examinatrice \\
+				\textsc{Prénom NOM, PU-PH}  &Université Paris Cité &Membre invité \\
+				\textsc{Prénom NOM, PhD}  &Entreprise X &Membre invité \\
+				\textsc{Prénom NOM, MCF-HDR}  &Université Paris Cité &Directeur de thèse \\
+			\end{tabular}\\[1cm]
+		\end{center}
 
-\section{Introduction}
+	\newpage %page de garde vide
+	\thispagestyle{empty} %page de garde vide
+	\end{titlepage}
 
-\end{document}
+%\renewcommand{\chaptermark}[1]{\markboth{\textsc{#1}}{}}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+
+\frontmatter % numérote les pages en chiffres romains jusqu'a la commande mainmatter
+
+%----------------------------------------------------------------------------------------
+%	RESUME ET ABSTRACT PAGE
+%----------------------------------------------------------------------------------------
+\input{auxilliaires/resume} %résumé en francais
+%\input{auxilliaires/astract} %résumé en anglais
+
+%----------------------------------------------------------------------------------------
+%	QUOTATION PAGE ou DEDICACE
+%----------------------------------------------------------------------------------------
+\clearpage
+\vspace*{0.2\textheight}
+
+\begin{quote}
+\textbf{Exemple de citation :} \\
+Comme lorsque la brume se dissipe, \\ le regard peu à peu trouve une figure\\ dans la vapeur dont les airs sont épaissis, \\ ainsi, perçant l'élément lourd et obscur\\ à mesure que nous approchions du bord, \\l'erreur me quittait ...
+\end{quote} \bigbreak
+
+\hfill 
+L’Enfer – Chant XXXI, La Divine Comédie, Dante Alighieri
+
+%----------------------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------------------
+%	ACKNOWLEDGEMENTS
+%----------------------------------------------------------------------------------------
+\input{auxilliaires/remerciements}
+
+
+%----------------------------------------------------------------------------------------
+%	LIST OF CONTENTS/FIGURES/TABLES PAGES
+%----------------------------------------------------------------------------------------
+%\setcounter{secnumdepth}{3} % organisational level that receives a numbers
+%\setcounter{tocdepth}{3}
+\tableofcontents % Prints the main table of contents
+\listoffigures % Prints the list of figures
+\addcontentsline{toc}{chapter}{Liste des figures}
+\mtcaddchapter
+\listoftables % Prints the list of tables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\mtcaddchapter
+
+
+
+%----------------------------------------------------------------------------------------
+%	Liste des abréviations-
+%----------------------------------------------------------------------------------------
+% Avoid blank page insertion from chapter-level headings:
+% locally replace \cleardoublepage with \clearpage only for glossaries block.
+\begingroup
+\let\cleardoublepage\clearpage
+\input{auxilliaires/abreviations}
+\endgroup
+
+
+% --------------------------------------------------------------
+%                         Début du corps
+% --------------------------------------------------------------
+
+\mainmatter
+\setlength{\parskip}{.7em}
+
+%\titlespacing*{\section}{0pt}{.9em}{.8em}
+\renewcommand{\baselinestretch}{1.1}
+
+\fancyhead[RO]{\leftmark}
+\fancyhead[LE]{\textsc{\chaptername~\thechapter}}
+
+%\chapter*{Introduction}
+\fancyhead{} % clear all header fields
+\fancyhead[OL]{\textsc{Avant-propos}}
+\input{chapters/intro.tex} %partie introduction ou avant-propos
+
+\fancyhead{} % clear all header fields
+
+\fancyhead[RO]{\leftmark}
+\fancyhead[LE]{\textsc{\chaptername~\thechapter}}
+
+% Use \include for main chapters so minitoc generates separate per-chapter files
+% which ensures correct per-chapter TOC anchors and hyperref destinations.
+\include{chapters/chap1}
+\include{chapters/chap2}
+\include{chapters/chap3}
+\include{chapters/chap4}
+\include{chapters/chap5}
+\include{chapters/chap6}
+
+%\input{chapters/objectifs}
+
+%\input{chapters/article}
+%\input{chapters/chaptercontrib}
+
+%\part*{Discussion et conclusion générale}
+\fancyhead{} % clear all header fields
+\fancyhead[OL]{\textsc{Discussion et perspectives}}
+\input{chapters/discussion.tex}
+
+\fancyhead{} % clear all header fields
+\fancyhead[OL]{\textsc{Conclusion}}
+\input{chapters/conclusion.tex}
+
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%----------------------------------------------------------------------------------------
+%\printbibliography %Prints bibliography
+\fancyhead{} % clear all header fields
+\fancyhead[OL]{\textsc{Bibliography}}
+\printbibliography[
+heading=bibintoc,
+title={Bibliography}]
+
+%----------------------------------------------------------------------------------------
+
+%: ----------------------- glossary ------------------------
+%\printindex
+%\fancyhead{} % clear all header fields
+%\fancyhead[OL]{\textsc{Glossaire}}
+%\printglossary[title=Glossaire,toctitle=Glossaire]
+
+%\input{auxilliaires/glossaire} 
+
+%----------------------------------------------------------------------------------------
+% -	APPENDICES
+%----------------------------------------------------------------------------------------
+\appendix
+\fancyhead{} % clear all header fields
+\fancyhead[OL]{\textsc{Appendices}}
+%\include{auxilliaires/appendiceA}
+
+\end{document}  

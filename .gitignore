@@ -1,0 +1,9 @@
+main*
+!main.tex
+macro*
+!macro.tex
+.snakemake
+logs
+__pycache__
+*.aux
+snakemake

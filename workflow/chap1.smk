@@ -8,6 +8,9 @@ rule all_chap1:
         "figures/chap1/pm_simulation_vs_lpt.pdf",
         "figures/chap1/transfer_function_and_growth.pdf",
         "figures/chap1/pm_simulation_vs_lpt_power_spectrum.pdf"
+        "figures/chap1/non_linear_power_spectrum.pdf",
+        "figures/chap1/hydro_dmo_ratio_flamingo.pdf",
+        "figures/chap1/S8_tension.pdf"
     log:
         "logs/all.txt"
 
@@ -97,6 +100,16 @@ rule pm_simulation_vs_lpt:
         "logs/chap1/pm_simulation_vs_lpt.txt"
     script:
         "scripts/plot_pm_simulation_vs_lpt.py"
+
+rule S8_tension:
+    input:
+        chain_folder="data/chains/"
+    output:
+        "figures/chap1/S8_tension.pdf"
+    log:
+        "logs/chap1/S8_tension.txt"
+    script:
+        "scripts/plot_S8_tension.py"
 
 rule test_gpu:
     resources:

@@ -1,6 +1,7 @@
 plot_style: config/paper.mplstyle
+config_experiment_chain: config/experiment_chain.yaml
 sns_color_palette: Dark2
-#computing_center: candide
+computing_center: candide
 
 fiducial_cosmo:
   Omega_m: 0.311

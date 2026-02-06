@@ -1,0 +1,80 @@
+Planck18:
+  experiment: Planck
+  type: CMB
+  legend_label: "\\textit{Planck} 2018"
+  already_getdist_format: True
+  chain_folder: "CMB/Planck18/"
+  convert_omega_m: True
+
+DES_Y3:
+  experiment: DES
+  type: WL
+  legend_label: "DES Y3 $\\xi_\\pm(\\vartheta)$"
+  already_getdist_format: False
+  chain_folder: "WL/DES_Y3/"
+  chain_path: "DES_Y3.txt"
+  convert_omega_m: True
+
+DES_Y3_cell:
+  experiment: DES
+  type: WL
+  legend_label: "DES Y3 $C_\\ell$"
+  already_getdist_format: False
+  chain_folder: "WL/DES_Y3_cell/"
+  chain_path: "DES_Y3_cell.txt"
+  convert_omega_m: True
+
+DES+KiDS:
+  experiment: DES+KiDS
+  type: WL
+  legend_label: "DES Y3 + KiDS-1000 combined"
+  already_getdist_format: True
+  chain_folder: "WL/DES+KiDS/"
+  chain_path: "DES+KiDS.txt"
+  convert_omega_m: True
+
+KiDS-1000:
+  experiment: KiDS
+  type: WL
+  legend_label: "KiDS-1000 $\\xi_\\pm(\\vartheta)$"
+  already_getdist_format: False
+  chain_folder: "WL/KiDS-1000/"
+  chain_path: "KiDS-1000.txt"
+  convert_omega_m: False
+
+KiDS-1000_bp:
+  experiment: KiDS
+  type: WL
+  legend_label: "KiDS-1000 $C_E$"
+  already_getdist_format: False
+  chain_folder: "WL/KiDS-1000_bp/"
+  chain_path: "samples_KiDS-1000_bp.txt"
+  convert_omega_m: False
+
+KiDS-1000_cosebis:
+  experiment: KiDS
+  type: WL
+  legend_label: "KiDS-1000 $E_n$"
+  already_getdist_format: False
+  chain_folder: "WL/KiDS-1000_cosebis/"
+  chain_path: "samples_KiDS-1000_cosebis.txt"
+  convert_omega_m: False
+
+HSC_Y3:
+  experiment: HSC
+  type: WL
+  legend_label: "HSC Y3 $\\xi_\\pm(\\vartheta)$"
+  already_getdist_format: False
+  chain_folder: "WL/HSC_Y3/"
+  chain_path: "HSC_Y3.txt"
+  convert_omega_m: True
+
+HSC_Y3_cell:
+  experiment: HSC
+  type: WL
+  legend_label: "HSC Y3 $C_\\ell$"
+  already_getdist_format: False
+  chain_folder: "WL/HSC_Y3_cell/"
+  chain_path: "samples_HSC_Y3_cell.txt"
+  convert_omega_m: True
+

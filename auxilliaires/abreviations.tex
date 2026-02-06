@@ -43,47 +43,154 @@
 
 
 % Symbols / Notations
-\newglossaryentry{Omegam}{
-    type=symbols,
-    name={$\Omega_{\rm m}$},
-    description={Matter density parameter}
-}
 
-\newglossaryentry{Omegalambda}{
+%Cosmological parameters
+\newglossaryentry{Omega}{
     type=symbols,
-    name={$\Omega_\Lambda$},
-    description={Dark energy density parameter}
+    name={$\Omega_i$},
+    description={Energy density parameter for the component $i$}
 }
-
 \newglossaryentry{H0}{
     type=symbols,
     name={$H_0$},
     description={Hubble constant at the present time}
 }
-
 \newglossaryentry{sigma8}{
     type=symbols,
     name={$\sigma_8$},
     description={Root mean square of matter fluctuations on scales of $8 \, h^{-1} \, \mathrm{Mpc}$}
 }
+\newglossaryentry{S8}{
+    type=symbols,
+    name={$S_8$},
+    description={Combination of matter density and fluctuation amplitude parameters, defined as $S_8 = \sigma_8 \sqrt{\Omega_m/0.3}$}
+}
+\newglossaryentry{w}{
+    type=symbols,
+    name={$w_{\rm DE}(a)$},
+    description={Equation of state of dark energy parameter as a function of the scale factor $a$}
+}
 
+% General relativity / field theory symbols
 \newglossaryentry{Tmunu}{
     type=symbols,
     name={$T_{\mu\nu}$},
     description={Stress-energy tensor}
 }
+\newglossaryentry{Rmunu}{
+    type=symbols,
+    name={$R_{\mu\nu}$},
+    description={Ricci tensor}
+}
+\newglossaryentry{R}{
+    type=symbols,
+    name={$R$},
+    description={Ricci scalar}
+}
+\newglossaryentry{gmunu}{
+    type=symbols,
+    name={$g_{\mu\nu}$},
+    description={metric tensor}
+}
+\newglossaryentry{christoffel}{
+    type=symbols,
+    name={$\Gamma^\lambda_{\mu\nu}$},
+    description={Christoffel symbols}
+}
+\newglossaryentry{Lambda}{
+    type=symbols,
+    name={$\Lambda$},
+    description={Cosmological constant}
+}
+
+% Cosmology symbols
+\newglossaryentry{a_of_t}{
+    type=symbols,
+    name={$a(t)$},
+    description={Scale factor as a function of time}
+}
+\newglossaryentry{z}{
+    type=symbols,
+    name={$z$},
+    description={Cosmological redshift}
+}
+\newglossaryentry{chi}{
+    type=symbols,
+    name={$\chi$},
+    description={Comoving radial distance}
+}
+\newglossaryentry{rho}{
+    type=symbols,
+    name={$\rho_i$},
+    description={Energy density of the component $i$}
+}
+\newglossaryentry{p}{
+    type=symbols,
+    name={$p_i$},
+    description={Pressure of the component $i$}
+}
+\newglossaryentry{delta}{
+    type=symbols,
+    name={$\delta$},
+    description={Density field in real space}
+}
+\newglossaryentry{theta}{
+    type=symbols,
+    name={$\theta$},
+    description={Velocity divergence field in real space}
+}
+\newglossaryentry{primordial_pk}{
+    type=symbols,
+    name={$\mathcal{P}_\zeta$},
+    description={Primordial power spectrum}
+}
+\newglossaryentry{matter_pk}{
+    type=symbols,
+    name={$P_{\rm m}$},
+    description={Matter power spectrum}
+}
+\newglossaryentry{correlation_function}{
+    type=symbols,
+    name={$\xi$},
+    description={Two-point correlation function}
+}
+\newglossaryentry{growth_factor}{
+    type=symbols,
+    name={$D(a)$},
+    description={Growth factor of matter perturbations}
+}
+\newglossaryentry{transfer_function}{
+    type=symbols,
+    name={$T(k)$},
+    description={Transfer function}
+}
+\newglossaryentry{initial_pos}{
+    type=symbols,
+    name={$\bs{q}$},
+    description={Lagrangian (initial) position of a fluid element}
+}
+\newglossaryentry{displacement_field}{
+    type=symbols,
+    name={$\bs{\Psi}(\bs{q})$},
+    description={Displacement field of a fluid element from its initial position $\bs{q}$ to its Eulerian (final) position}
+}
+
+
+% Machine learning symbols
+
+
 
 
 % Print acronyms
-\addcontentsline{toc}{chapter}{List of acronyms}
-\mtcaddchapter
+%\addcontentsline{toc}{chapter}{List of acronyms}
+%\mtcaddchapter
 % Ensure all defined entries are included even if not referenced in text
 \glsaddall[types={\acronymtype}]
 \printglossary[type=\acronymtype, title=List of acronyms,toctitle=List of acronyms]
 
 % Print symbols/notations
-\addcontentsline{toc}{chapter}{List of notations}
-\mtcaddchapter
+%\addcontentsline{toc}{chapter}{List of notations}
+%\mtcaddchapter
 \glsaddall[types={symbols}]
 % Suppress page numbers/links for symbols (notations-only list)
 \printglossary[type=symbols, title=List of notations, toctitle=List of notations, nonumberlist]

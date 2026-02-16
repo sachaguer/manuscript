@@ -173,7 +173,7 @@ $f_K(\chi)$ is the comoving transverse angular distance and depends on the curva
 %
 Previous studies have shown that our Universe is consistent with a flat Universe where $f_K(\chi)=\chi$ \autocite{planckcollaborationPlanck2018Results2020}. In the rest of this thesis, we will assume a flat Universe unless mentioned otherwise.
 
-Einstein equations using the FLRW metric can be rewritten in a more interpretable form known as the \emph{Friedmann equations}. The Friedmann equations are obtained in the case of a perfect fluid with no viscosity where the stress-energy tensor then writes:
+Einstein equations using the FLRW metric can be rewritten in a more interpretable form known as the \emph{Friedman equations}. The Friedman equations are obtained in the case of a perfect fluid with no viscosity where the stress-energy tensor then writes:
 %
 \begin{align}
     T^\mu_\nu = \left(
@@ -188,13 +188,13 @@ Einstein equations using the FLRW metric can be rewritten in a more interpretabl
 %
 where $\rho$ and $p$ are the total density and the pressure of the fluid. The time-time component and the trace of the Einstein equation then write for a flat Universe, respectively:
 %
-\begin{align}\label{eq:Friedmann1}
+\begin{align}\label{eq:Friedman1}
     \left( \frac{\dot{a}}{a} \right)^2 &= \frac{8\pi G \rho}{3},\\
-    \label{eq:Friedmann2}
+    \label{eq:Friedman2}
     \frac{\overset{..}{a}}{a} &= -\frac{4\pi G}{3}\left(\rho +\frac{3p}{c^2}\right).
 \end{align}
 %
-Those two differential equations contain three unknowns: the total density $\rho$, the pressure $p$ and the scale factor $a$. An additional equation is necessary to close the system; it corresponds to the equation of state $ p = w \rho c^2$. Combining Eq.~\eqref{eq:Friedmann1} and Eq.~\eqref{eq:Friedmann2} yields the following iime evolution of the density,
+Those two differential equations contain three unknowns: the total density $\rho$, the pressure $p$ and the scale factor $a$. An additional equation is necessary to close the system; it corresponds to the equation of state $ p = w \rho c^2$. Combining Eq.~\eqref{eq:Friedman1} and Eq.~\eqref{eq:Friedman2} yields the following iime evolution of the density,
 %
 \begin{align}
 \label{eq:density_evolution}
@@ -220,7 +220,7 @@ Radiation content refers to the contribution of relativistic particles, mostly p
 
 Dark energy refers to the unknown component that is driving the accelerated expansion of the Universe \autocite{riessObservationalEvidenceSupernovae1998}. Historically, dark energy was first introduced by Einstein as the cosmological constant $\Lambda$ to obtain a static Universe solution. The cosmological constant arises naturally from the mathematical derivation of the Einstein Eqs.~\eqref{eq:einstein equations} \autocite{weinbergGravitationCosmologyPrinciples1972}. From the same equations, dark energy can also be accounted for in the stress-energy tensor and considered as a fluid with equation of state $w_{\rm DE}$. Unlike matter or radiative species, the nature of dark energy remains unknown and is a puzzling question in modern cosmology. As such, today's experiments aim to constrain its equation of state.
 
-The cosmological constant behaves like a fluid with constant equation of state $w_{\rm DE}=-1$ but the fluid description allows to consider more general dark energy models. It is useful to have in mind that a dark energy fluid can accelerate the expansion of the Universe as soon as $w_{\rm DE} < -1/3$, which can be seen from Equation~\eqref{eq:Friedmann2}. If the equation of state parameter goes below $w_{\rm DE} < -1$, the dark energy density increases with time, breaking the null energy condition\footnote{It corresponds to the condition $\rho + p/c^2 \geq 0$. Energy conditions are inequalities imposed to the stress-energy tensor to prove key theorems of GR. They are not fundamental laws and can be broken in peculiar contexts. Nevertheless they bear physical meaning and breaking these conditions in the wrong context can lead to ghost instabilities.} and forecasting a Big Rip of the Universe \autocite{caldwellPhantomEnergyDark2003}. It is also possible that the equation-of-state parameter evolves with time. A common parametrisation of the time evolution is given by the Chevallier-Polarski-Linder (CPL) parametrisation \autocite{chevallierAcceleratingUniversesScaling2001,linderExploringExpansionHistory2003} and has been and will be explored in observational campaigns described in Section~\ref{sec:tensions_and_dark_energy}. This parametrisation writes
+The cosmological constant behaves like a fluid with constant equation of state $w_{\rm DE}=-1$ but the fluid description allows to consider more general dark energy models. It is useful to have in mind that a dark energy fluid can accelerate the expansion of the Universe as soon as $w_{\rm DE} < -1/3$, which can be seen from Equation~\eqref{eq:Friedman2}. If the equation of state parameter goes below $w_{\rm DE} < -1$, the dark energy density increases with time, breaking the null energy condition\footnote{It corresponds to the condition $\rho + p/c^2 \geq 0$. Energy conditions are inequalities imposed to the stress-energy tensor to prove key theorems of GR. They are not fundamental laws and can be broken in peculiar contexts. Nevertheless they bear physical meaning and breaking these conditions in the wrong context can lead to ghost instabilities.} and forecasting a Big Rip of the Universe \autocite{caldwellPhantomEnergyDark2003}. It is also possible that the equation-of-state parameter evolves with time. A common parametrisation of the time evolution is given by the Chevallier-Polarski-Linder (CPL) parametrisation \autocite{chevallierAcceleratingUniversesScaling2001,linderExploringExpansionHistory2003} and has been and will be explored in observational campaigns described in Section~\ref{sec:tensions_and_dark_energy}. This parametrisation writes
 %
 \begin{align}
 \label{eq:w0wa equation of state}
@@ -277,7 +277,7 @@ In the rest of this thesis, the redshift $z$, the scale factor $a$, and the cosm
     a(z) = \frac{1}{1+z}.
 \end{align}
 %
-The cosmic time $t$ can be obtained by integrating the Friedmann equation \eqref{eq:Friedmann1} and depends on the cosmology. Unless said otherwise, the default cosmology used in figures and examples will be \emph{Planck} 2018 reported in Table~\ref{tab:planck_constraints}. Some examples will rely on $N$-body simulations, in which case the cosmology will match that of the simulation. Appendix~\ref{} summarises the different cosmologies used in this thesis.
+The cosmic time $t$ can be obtained by integrating the Friedman equation \eqref{eq:Friedman1} and depends on the cosmology. Unless said otherwise, the default cosmology used in figures and examples will be \emph{Planck} 2018 reported in Table~\ref{tab:planck_constraints}. Some examples will rely on $N$-body simulations, in which case the cosmology will match that of the simulation. Appendix~\ref{} summarises the different cosmologies used in this thesis.
 
 \subsection{Different evolutions, different eras}
 \label{sec:energy_density_evolution}
@@ -299,14 +299,14 @@ It is standard to express the respective contributions of radiation, matter and 
     \Omega_i = \frac{\rho_i}{\rho_{\rm crit}},
 \end{align}
 %
-where $\rho_i$ is the energy density of the component $i$ and $\rho_{\rm crit} = \frac{3H^2}{8\pi G}$, which today equals $\rho_{\rm crit, 0} = 2.775 h^2 \times 10^{11} \, M_\odot / \text{Mpc}^3$, is the critical density of the Universe. $h$ denotes the reduced Hubble constant defined as $H_0 = 100 h\, \text{km} \, \text{s}^{-1} \, \text{Mpc}^{-1}$. $H(a) = \dot{a}/a$ is the Hubble parameter at scale factor $a$ and the subcript $0$ is used to refer to quantities today. With these notations, the first Friedmann equation \eqref{eq:Friedmann1} writes in the simple form\footnote{In a non-flat Universe, an extra term $\Omega_K a^{-2}$ appears in the equation above, where $\Omega_K = 1 - \sum_i \Omega_i$ quantifies the curvature contribution to the energy budget of the Universe.}
+where $\rho_i$ is the energy density of the component $i$ and $\rho_{\rm crit} = \frac{3H^2}{8\pi G}$, which today equals $\rho_{\rm crit, 0} = 2.775 h^2 \times 10^{11} \, M_\odot / \text{Mpc}^3$, is the critical density of the Universe. $h$ denotes the reduced Hubble constant defined as $H_0 = 100 h\, \text{km} \, \text{s}^{-1} \, \text{Mpc}^{-1}$. $H(a) = \dot{a}/a$ is the Hubble parameter at scale factor $a$ and the subcript $0$ is used to refer to quantities today. With these notations, the first Friedman equation \eqref{eq:Friedman1} writes in the simple form\footnote{In a non-flat Universe, an extra term $\Omega_K a^{-2}$ appears in the equation above, where $\Omega_K = 1 - \sum_i \Omega_i$ quantifies the curvature contribution to the energy budget of the Universe.}
 %
 \begin{align}
-\label{eq:friedmann_omega}
+\label{eq:Friedman_omega}
     H^2(a) = H_0^2 \left( \Omega_{\rm r} a^{-4} + \Omega_{\rm m} a^{-3} + \Omega_{\Lambda} a^{-3(1+w_{\rm DE})} \right),
 \end{align}
 %
-where $\Omega_i$'s are evaluated today\footnote{We assumed in Eq~\eqref{eq:friedmann_omega} that the equation of state of dark energy was constant. For an equation of state varying with cosmic time $\Omega_{\rm DE} \propto \exp\left( -3 \int^a \frac{\drom a'}{a'}(1+w_{\rm DE}(a')) \right)$.}. In this text, the subscript $0$ will be omitted for the density parameters, which will denote the density today unless mentioned otherwise. Figure~\ref{fig:energy_content_with_redshift} shows this evolution with cosmic time. We can see that the densities sum up to unity at all times, as expected from the Friedmann equation in a flat Universe. We can see that with \emph{Planck} cosmology, dark energy dominates today with $\Omega_{\Lambda} \sim 0.69$ followed by matter with $\Omega_{\rm m} \sim 0.31$ as presented in Section~\ref{sec:lcdm_model} and Table~\ref{tab:planck_constraints}. Background computations in this section were performed using the \texttt{CLASS} code \autocite{lesgourguesCosmicLinearAnisotropy2011}.
+where $\Omega_i$'s are evaluated today\footnote{We assumed in Eq~\eqref{eq:Friedman_omega} that the equation of state of dark energy was constant. For an equation of state varying with cosmic time $\Omega_{\rm DE} \propto \exp\left( -3 \int^a \frac{\drom a'}{a'}(1+w_{\rm DE}(a')) \right)$.}. In this text, the subscript $0$ will be omitted for the density parameters, which will denote the density today unless mentioned otherwise. Figure~\ref{fig:energy_content_with_redshift} shows this evolution with cosmic time. We can see that the densities sum up to unity at all times, as expected from the Friedman equation in a flat Universe. We can see that with \emph{Planck} cosmology, dark energy dominates today with $\Omega_{\Lambda} \sim 0.69$ followed by matter with $\Omega_{\rm m} \sim 0.31$ as presented in Section~\ref{sec:lcdm_model} and Table~\ref{tab:planck_constraints}. Background computations in this section were performed using the \texttt{CLASS} code \autocite{lesgourguesCosmicLinearAnisotropy2011}.
 
 
 %----------------------------------
@@ -323,7 +323,7 @@ The large-scale structure observable today is seeded by inhomogeneities in the p
     \mathcal{P}_\zeta(k) = A_\mathrm{s} \left( \frac k {k_p}\right)^{n_\mathrm{s}},
 \end{align}
 %
-parametrised as a power-law with amplitude $A_{\rm s}$, a pivot scale $k_p$ and a spectral index $n_{\rm s}$. Observations of the \gls*{cmb} described in Table~\ref{tab:planck_constraints} indicate that $n_{\rm s}=0.9603 \pm 0.0073$. These per cent-level constraints of the tilt of the power spectrum deviate from a scale-invariant power spectrum ($n_{\rm s}=1$). This deviation is a direct measure of the time dependence of the inflationary dynamics \autocite{dodelsonModernCosmology2020}. The exact nature of the inflaton is an open scientific question \autocite{ellisInflation20232023}. Detection of \gls*{cmb} $B$-modes \autocite{kamionkowskiQuestModesInflationary2016} or gravitational wave data \autocite{giareProbingInflationaryBackground2021,giareReliableCalculationRelic2023} would constrain inflationary models and shed light on the physics seeding the structures we observe today in the sky. This will not be explored in this thesis.
+parametrised as a power-law with amplitude $A_{\rm s}$, a pivot scale $k_p$ and a spectral index $n_{\rm s}$. Observations of the \gls*{cmb} described in Table~\ref{tab:planck_constraints} indicate that $n_{\rm s}=0.9603 \pm 0.0073$. These per cent-level constraints of the tilt of the power spectrum deviate from a scale-invariant power spectrum ($n_{\rm s}=1$). This deviation is a direct measure of the time dependence of the inflationary dynamics \autocite{dodelsonModernCosmology2020}. The exact nature of the inflaton is an open scientific question \autocite{ellisInflation2023}. Detection of \gls*{cmb} $B$-modes \autocite{kamionkowskiQuestModesInflationary2016} or gravitational wave data \autocite{giareProbingInflationaryBackground2021,giareReliableCalculationRelic2023} would constrain inflationary models and shed light on the physics seeding the structures we observe today in the sky. This will not be explored in this thesis.
 
 The amplitude of the primordial power spectrum, $A_\mathrm{s}$, is directly related to the \gls{rms} variance of matter in spheres of radius $R=8 \, h^{-1}$Mpc, denoted as $\sigma_8$. Weak gravitational lensing is particularly sensitive to the growth of structures and allows to constrain $\sigma_8$ and $\Omega_{\rm m}$, albeit in a degenerate manner. The combination $S_8 \equiv \sigma_8 \sqrt{\Omega_{\rm m}/0.3}$ is used to deproject this degeneracy. Weak lensing analyses are primarily sensitive to $S_8$ and constraining its value is one of the main goals of this thesis. The theory and methodology will be detailed in Chapter~\ref{ch:weak_grav_lensing}.
 

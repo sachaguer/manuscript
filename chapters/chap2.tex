@@ -28,8 +28,47 @@ In the following decades, gravitational lensing became a well-established cosmol
 %-----------%-----------
 \subsection{Theoretical framework}
 
+\subsubsection{Gravitational lensing in the weak-field regime}
 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap2/gravitational_lensing.png}
+    \caption{Schematic representation of the gravitational lensing effect. The light from a distant source (e.g., a galaxy) is deflected by the gravitational field of an intervening mass (the lens, e.g., a massive galaxy or a galaxy cluster). Credit: P. Schneider, Saas Fee Lectures}
+    \label{fig:grav_lensing}
+\end{figure}
 
+We describe the gravitational lensing effect using the theory of \gls*{gr}. The perfect description of the effect requires to compute the null geodesics along which light propagates. It is however to simplify the problem by working in the weak-field regime, where the Newtonian gravitational field strength is small, $\phi_{\rm N} / c^2 \ll 1$. In this regime, the deflection angle $\alpha$ of a light ray passing near a mass distribution can be approximated by the formula:
+%
+\begin{equation}
+\label{eq:deflection_angle}
+    \hat{\alpha} = \frac{4G M}{c^2 \xi},
+\end{equation}
+%
+where $\xi$ is the impact parameter of the light ray and $M$ is the mass of the deflecing object. This famous formula provided a hsitorical test of \gls*{gr} as it corresponds to twice the value predicted by Newtonian physics. The factor of two arises from the contribution of the spatial curvature. Note also that the weak-field regime imposes that the impact parameter $\xi$ is much larger than the Schwarzschild radius of the lens, $R_{\rm S} = 2GM/c^2$, leading to a small deflection angle. Equation~\eqref{eq:deflection_angle} is a good starting point to understand the lensing effect, but it describes a very idealized situation where the lens is a point mass. Figure~\ref{fig:grav_lensing} illustrates this situation, where the light from a distant source (e.g., a galaxy) is deflected by the gravitational field of an intervening mass (the lens, e.g., a massive galaxy or a galaxy cluster). In reality, the lens is often an extended mass distribution, and the deflection angle must be computed by integrating over the mass distribution of the lens. In the weak-field regime, one can work with the linearised \gls*{gr} field equations. The deflection angle of an ensemble of mass points thus becomes the sum of the deflections due to the individual components. Let $\rho(\mathbf{r})$ be the mass density distribution of the lens. We describe the spatial trajectory of the light ray by $(\xi_1(\lambda), \xi_2(\lambda), r_3(\lambda))$, where $\lambda$ is an affine parameter along the light ray, propagating along the $r_3$ axis. The deflection angle is obtained as the sum of the deflections due to each mass element following $r_3$, approximating the ray as straight lines. This assumption is known as the \emph{Born approximation} and leads to:
+%
+\begin{equation}
+    \hat{\bs{\alpha}}(\bs{\xi}) = \frac{4 G}{c^2} \int d^2 \bs{\xi}' \int dr_3' \, \rho(\xi_1', \xi_2', r_3') \frac{\bs{\xi} - \bs{\xi}'}{|\bs{\xi} - \bs{\xi}'|^2},
+\end{equation}
+%
+where $\bs{\xi} = (\xi_1, \xi_2)$ is the position of the light ray in the plane perpendicular to the line of sight. Assuming a geometrically-thin lens, the deflection angle can be expressed as a two-dimensional integral given by
+%
+\begin{equation}
+    \hat{\bs{\alpha}}(\bs{\xi}) = \frac{4 G}{c^2} \int d^2 \bs{\xi}' \, \Sigma(\bs{\xi}') \frac{\bs{\xi} - \bs{\xi}'}{|\bs{\xi} - \bs{\xi}'|^2},
+\end{equation}
+%
+where $\Sigma(\bs{\xi}) = \int dr_3 \, \rho(\xi_1, \xi_2, r_3)$ is the surface mass density of the lens. An important fact to highlight, is that the deflection angle is achromatic and depends on the projected mass distribution of the lens. The achromaticity is a direct consequence of the equivalence principle and is fundamental for the use of gravitational lensing as a cosmological probe, as it allows to measure the mass distribution of the lens without being affected by the properties of the light source.
+
+\subsubsection{The lens equation and the lensing potential}
+
+The lens equation is a fundamental relation in gravitational lensing that describes the mapping between the position of a source and the position of its image(s) as seen by an observer. Consider a situation similar to that illustrated in Figure~\ref{fig:grav_lensing}, where a lens at redshift $z_{\rm d}$ deflects the light from a source at redshift $z_{\rm s}$. Let $\bs{\eta}$ be the position of the source in the source plane, and $\bs{\xi}$ be the position of the image in the image plane. Figure~\ref{fig:grav_lensing} gives the lens equation as
+%
+\begin{equation}
+    \bs{\eta} = \frac{D_{\rm s}}{D_{\rm d}} \bs{\xi} - D_{\rm ds} \hat{\bs{\alpha}}(\bs{\xi}).\footnote{The distances $D_{\rm d}$, $D_{\rm s}$, and $D_{\rm ds}$ are the angular diameter distances from the observer to the lens, from the observer to the source, and from the lens to the source, respectively. They can be visualised on Fig.~\ref{fig:grav_lensing}.}
+\end{equation}
+%
+blablabla
+
+\subsubsection{The amplification matrix}
 
 %-----------------------------------
 %	SECTION 

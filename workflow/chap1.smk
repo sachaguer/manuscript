@@ -12,7 +12,7 @@ rule all_chap1:
         "figures/chap1/hydro_dmo_ratio_flamingo.pdf",
         "figures/chap1/S8_tension.pdf"
     log:
-        "logs/all.txt"
+        "logs/all_chap1.txt"
 
 rule energy_content_with_redshift:
     output:

@@ -5,11 +5,18 @@ rule all:
         "figures/chap1/energy_content_with_redshift.pdf",
         "figures/chap1/rho_scaling_with_a.pdf",
         "figures/chap1/power_spectrum_eulerian_pt.pdf",
-        "figures/chap1/pm_simulation_vs_lpt.pdf"
+        "figures/chap1/pm_simulation_vs_lpt.pdf",
+        "figures/chap1/transfer_function_and_growth.pdf",
+        "figures/chap1/pm_simulation_vs_lpt_power_spectrum.pdf"
+        "figures/chap1/non_linear_power_spectrum.pdf",
+        "figures/chap1/hydro_dmo_ratio_flamingo.pdf",
+        "figures/chap1/S8_tension.pdf"
+        "figures/chap2/shear_spin_two.pdf"
     log:
         "logs/all.txt"
 
 # Compute rules
 include: "./chap1.smk"
+include: "./chap2.smk"
 
 

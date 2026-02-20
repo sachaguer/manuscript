@@ -9,7 +9,7 @@ This chapter introduces fundamental notions in weak gravitational lensing, prese
 \section{Principles of gravitational lensing}
 \label{sec:principles_grav_lensing}
 
-In this section, we present the basic principles of gravitational lensing, starting with a brief history of the concept based namely on \cite{valls-gabaudConceptualOriginsGravitational2006} (Sect.~\ref{sec: history_grav_lensing}), to be continued...
+In this section, we present the basic principles of gravitational lensing, starting with a brief history of the concept based namely on \cite{valls-gabaudConceptualOriginsGravitational2006} (Sect.~\ref{sec: history_grav_lensing}), before describing the theoretical framework of the effect (Sect.~\ref{sec:theoretical_framework_lensing}) and the different regimes of lensing (Sect.~\ref{sec: three flavors of lensing}).
 %-----------%-----------
 %	SOUS-SECTION 
 %-----------%-----------
@@ -27,6 +27,7 @@ In the following decades, gravitational lensing became a well-established cosmol
 %	SOUS-SECTION 
 %-----------%-----------
 \subsection{Theoretical framework}
+\label{sec:theoretical_framework_lensing}
 
 \subsubsection{Gravitational lensing in the weak-field regime}
 
@@ -53,6 +54,7 @@ where $\xi$ is the impact parameter of the light ray and $M$ is the mass of the 
 where $\bs{\xi} = (\xi_1, \xi_2)$ is the position of the light ray in the plane perpendicular to the line of sight. Assuming a geometrically-thin lens, the deflection angle can be expressed as a two-dimensional integral given by
 %
 \begin{equation}
+\label{eq:deflection_angle_extended_lens}
     \hat{\bs{\alpha}}(\bs{\xi}) = \frac{4 G}{c^2} \int d^2 \bs{\xi}' \, \Sigma(\bs{\xi}') \frac{\bs{\xi} - \bs{\xi}'}{|\bs{\xi} - \bs{\xi}'|^2},
 \end{equation}
 %
@@ -63,17 +65,139 @@ where $\Sigma(\bs{\xi}) = \int dr_3 \, \rho(\xi_1, \xi_2, r_3)$ is the surface m
 The lens equation is a fundamental relation in gravitational lensing that describes the mapping between the position of a source and the position of its image(s) as seen by an observer. Consider a situation similar to that illustrated in Figure~\ref{fig:grav_lensing}, where a lens at redshift $z_{\rm d}$ deflects the light from a source at redshift $z_{\rm s}$. Let $\bs{\eta}$ be the position of the source in the source plane, and $\bs{\xi}$ be the position of the image in the image plane. Figure~\ref{fig:grav_lensing} gives the lens equation as
 %
 \begin{equation}
-    \bs{\eta} = \frac{D_{\rm s}}{D_{\rm d}} \bs{\xi} - D_{\rm ds} \hat{\bs{\alpha}}(\bs{\xi}).\footnote{The distances $D_{\rm d}$, $D_{\rm s}$, and $D_{\rm ds}$ are the angular diameter distances from the observer to the lens, from the observer to the source, and from the lens to the source, respectively. They can be visualised on Fig.~\ref{fig:grav_lensing}.}
+\label{eq:lens_equation_impact_parameter}
+    \bs{\eta} = \frac{D_{\rm s}}{D_{\rm d}} \bs{\xi} - D_{\rm ds} \hat{\bs{\alpha}}(\bs{\xi})\footnote{The distances $D_{\rm d}$, $D_{\rm s}$, and $D_{\rm ds}$ are the angular diameter distances from the observer to the lens, from the observer to the source, and from the lens to the source, respectively. They can be visualised on Fig.~\ref{fig:grav_lensing}.}.
 \end{equation}
 %
-blablabla
+We can easily rewrite Eq.~\eqref{eq:lens_equation_impact_parameter} in terms of angular coordinates and write
+%
+\begin{equation}
+\label{eq:lens_equation}
+    \bs{\beta} = \bs{\theta} - \bs{\alpha}(\bs{\theta}),
+\end{equation}
+%
+where we defined the scaled deflection angle as
+%
+\begin{equation}
+\label{eq:scaled_deflection_angle}
+    \bs{\alpha}(\bs{\theta}) = \frac{D_{\rm ds}}{D_{\rm s}} \hat{\bs{\alpha}}(D_{\rm d} \bs{\theta}).
+\end{equation}
+%
+This equation is remarkable by its apparent simplicity and encapsulates the wealth of effects that gravitational lensing can produce. Given a source true position $\bs{\beta}$, Eq.~\eqref{eq:lens_equation}, the source is seen at an angular position $\bs{\theta}$ in the image plane. Combining Eqs.~\eqref{eq:scaled_deflection_angle} and \eqref{eq:deflection_angle_extended_lens}, we can write the scaled deflection angle as
+%
+\begin{wrapfigure}{R}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap2/shear_spin_two.pdf}
+    \caption{Illustration of the spin-2 nature of the shear. The shear is left invariant by a rotation of 180 degrees.}
+    \label{fig:shear_spin_two}
+\end{wrapfigure}
+%
+\begin{equation}
+\label{eq:scaled_deflection_angle_integral}
+    \bs{\alpha}(\bs{\theta}) = \frac{1}{\pi} \int d^2 \bs{\theta}' \, \kappa(\bs{\theta}') \frac{\bs{\theta} - \bs{\theta}'}{|\bs{\theta} - \bs{\theta}'|^2},
+\end{equation}
+%
+where we have defined the \emph{convergence} $\kappa$ as the dimensionless surface density
+%
+\begin{equation}
+    \kappa(\bs{\theta}) \equiv \frac{\Sigma(D_{\rm d} \bs{\theta})}{\Sigma_{\rm crit}}, \text{with} \quad \Sigma_{\rm crit} = \frac{c^2}{4 \pi G} \frac{D_{\rm s}}{D_{\rm d} D_{\rm ds}}.
+\end{equation}
+%
+$\Sigma_{\rm crit}$ is the critical surface density, which depends on the geometry of the lensing configuration. Eq.~\eqref{eq:scaled_deflection_angle_integral} can be rewritten as the gradient of a scalar potential $\psi$, dubbed \emph{lensing potential}
+%
+\begin{equation}
+\label{eq:lensing_potential}
+\psi(\bs{\theta}) = \frac{1}{\pi} \int d^2 \bs{\theta}' \, \kappa(\bs{\theta}') \ln |\bs{\theta} - \bs{\theta}'|.
+\end{equation}
+%
+The lensing potential is a fundamental quantity as it allows one to derive the geometrical distortions of background sources due to the presence of foreground mass distributions. In essence, the lensing potential projects the gravitational potential onto the image plane. It thus allows to compute the gravitational effects in the two-dimensional plane of the sky.
 
 \subsubsection{The amplification matrix}
+
+In observations, observed sources are not point like but have an intrinsic surface brightness profile $I^{\rm (s)}[\bs{\beta}]$. This profile is distorted as the different light bundles are deflected differentially by the foreground. The observed surface brightness of an object hence writes
+%
+\begin{equation}
+    I(\bs{\theta}) = I^{\rm (s)}[\bs{\beta}(\bs{\theta})].
+\end{equation}
+%
+If a source is much smaller than the angular scale on which the lensing potential varies, we can approximate the observed surface brightness as
+%
+\begin{equation}
+    I(\bs{\theta}) \approx I^{\rm (s)}[\bs{\beta}(\bs{\theta_0}) + \mathcal{A}(\bs{\theta}_0)(\bs{\theta} - \bs{\theta_0})],
+\end{equation}
+%
+where $\bs{\theta}_0$ is a reference point in the image. $\mathcal{A}(\bs{\theta})$ is the amplification matrix and encodes the distortions of the surface brightness profile due to lensing. It writes
+%
+\begin{equation}
+    \mathcal{A}(\bs{\theta}) = \frac{d\bs{\beta}}{d\bs{\theta}} = \left( \delta_{ij} + \frac{\partial^2 \psi}{\partial \theta_i \partial \theta_j} \right).
+\end{equation}
+%
+We usually write the amplification matrix in terms of its trace-free and trace parts
+%
+\begin{equation}
+\label{eq:amplification_matrix}
+    \mathcal{A}(\bs{\theta}) = \left(\begin{array}{cc}
+    1 - \kappa - \gamma_1 & -\gamma_2 \\
+    -\gamma_2 & 1 - \kappa + \gamma_1
+\end{array}\right),
+\end{equation}
+%
+where $\kappa$ is the convergence and $\gamma = \gamma_1 + i \gamma_2$ is the complex shear. The convergence $\kappa$ describes the isotropic magnification of the source, while the shear $\gamma$ describes the anisotropic distortion of the source. The amplification matrix thus encodes the full information about the distortions of background sources due to gravitational lensing. A source with circular isophotes is thus distorted into an image with circular isophotes but different extent for non-zero convergence and into an ellipse for non-zero shear.
+
+An additional effect is the \emph{magnification} $|\mu(\bs{\theta}_0)|$, which quantifies the overall change in brightness of the lensed source. It is defined as the ratio between the fluxes in the source and image planes. Eq.~\eqref{eq:amplification_matrix} can be used to derive its expression as
+%
+\begin{equation}
+    |\mu(\bs{\theta}_0)| = \det \mathcal{A}^{-1}(\bs{\theta}_0) = \frac{1}{(1-\kappa)^2 - |\gamma|^2}.
+\end{equation}
+%
+To put it in a nutshell, the amplification matrix, $\mathcal{A}$, derived from the lensing potential $\psi$, encodes the full information about the distortions of background sources due to gravitational lensing. The convergence changes the size of the source while the shape distortion by the tidal gravitational field is described by the shear. In addition the source is magnified. Using gravitational lensing as a cosmological probe comes to understanding these three aspects: the size, shape, and brightness of distant galaxies. We will discuss the main regimes of gravitational lensing in Sect.~\ref{sec: three flavors of lensing} and quickly describe the challenges related to these effects.
+
+An important detail is that the correct way to write the Jacobian of the lens equation is
+%
+\begin{equation}
+    \mathcal{A}_g(\bs{\theta}) = (1 - \kappa) \left(
+        \begin{array}{cc}
+            1 - g_1 & -g_2 \\
+            -g_2 & 1 + g_1
+        \end{array}
+    \right).
+\end{equation}
+%
+The quantity $g= g_1 +ig_2$ is the \emph{reduced shear} and is the actual observable in weak lensing studies. It is related to the shear and convergence by
+%
+\begin{equation}
+    g \equiv \frac{\gamma}{1 - \kappa}.
+\end{equation}
+%
+Finally, an important property of the convergence, $\kappa$, and the (reduced) shear, $\gamma$ ($g$), is that they are respectively a spin-0 and a spin-2 quantity. This means that they transform differently under rotations. The convergence is invariant under rotations, while the shear is left invariant by a rotation of 180 degrees:
+%
+\begin{equation}
+    \gamma = |\gamma|e^{2i\phi} \xrightarrow{\text{rotation by } \pi} |\gamma|e^{2i(\phi + \pi)} = |\gamma|e^{2i\phi} = \gamma.
+\end{equation}
+%
+Figure~\ref{fig:shear_spin_two} illustrates this point starting from a shear of $\gamma = 0.5$. The shear is rotated by an angle $\phi$ for $\phi \in [0, \pi]$. The ellipse goes back to its initial position after a rotation of $\pi$. The first component $\gamma_1$ measures the ellipticity in the Cartesian $x$ and $y$ directions, while $\gamma_2$ measures the cross-ellipticity in the 45° directions.
+
+\subsection{The strong, the weak, and the micro: three flavors of lensing}
+\label{sec: three flavors of lensing}
+
+In Sect.~\ref{sec:theoretical_framework_lensing}, we described the basic principles of lensing and its phenomenology. In this section, we will discuss the three main regimes of gravitational lensing: strong lensing, weak lensing, and microlensing. They differ by the amplitude of the lensing effect but also by the contexts in which they are applicable.
+
+\subsubsection{Strong gravitational lensing}
+
+Strong gravitational lensing occurs when the lensing mass is large enough to create multiple images of a background source. In particular, this is a common effects observed in the vicinity of clusters of galaxies or around massive elliptical galaxies. Indeed, a sufficient condition for possible multiple images is that there exists a point $\bs{\theta}$ such that $\kappa(\bs{\theta}) > 1$ \autocite{schneiderIntroductionGravitationalLensing2006a}. The critical surface density, $\Sigma_{\rm cr}$, is thus a characteristic scale of strong lensing. 
+
+\subsubsection{Microlensing}
+
+Microlensing occurs when a compact object, such as a star or a black hole, passes in front of a background source, causing a temporary increase in the source's brightness. This can happen in quasars where the movement of star will generate a time-dependent magnification of the light from the quasar. The microlensing effect was detected in 1989 in the four images of the quasar lens QSO 2237+0305 via uncorrelated flux variations between the images \autocite{irwinPhotometricVariationsQ2237+03051989}. Accounting for microlensing can be crucial in strong lensing studies, as it can affect the flux ratios of the multiple images and thus bias the inference of the lens mass distribution \autocite{mortsellLensModellingStrongly2020,arendseMicrolensingLensedSupernovae2025}. The sensitivity of microlensing to compact objects allowed to rule out \gls{pbh} as the main source of dark matter after observations of M31 with the Subaru \gls*{hsc} \autocite{niikuraMicrolensingConstraintsPrimordial2019}.
+
+\subsubsection{Weak gravitational lensing}
+
+\subsubsection{Intermediate regimes}
 
 %-----------------------------------
 %	SECTION 
 %-----------------------------------
-\section{Weak gravitational lensing by the large-scale sructure}
+\section{Weak gravitational lensing by the large-scale structure}
 \label{sec: weak gravitational lensing}
 
 
@@ -83,7 +207,7 @@ blablabla
 %	SECTION 
 %-----------------------------------
 
-\section{Cosmic shear pipeline: from the pixels to the galaxy shapes}
+\section{Cosmic shear pipeline: from the pixels to the galaxy catalog}
 \label{sec: cosmic shear pipeline}
 
 %-----------------------------------

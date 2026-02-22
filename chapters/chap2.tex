@@ -177,6 +177,8 @@ Finally, an important property of the convergence, $\kappa$, and the (reduced) s
 %
 Figure~\ref{fig:shear_spin_two} illustrates this point starting from a shear of $\gamma = 0.5$. The shear is rotated by an angle $\phi$ for $\phi \in [0, \pi]$. The ellipse goes back to its initial position after a rotation of $\pi$. The first component $\gamma_1$ measures the ellipticity in the Cartesian $x$ and $y$ directions, while $\gamma_2$ measures the cross-ellipticity in the 45° directions.
 
+This Section gives a roadmap to compute the gravitational lensing effect. First, compute the deflection angle given the mass distribution/gravitational potential creating the lensing. Then, derive the lensing potential and the amplification matrix. Finally, use the amplification matrix to compute the distortions of background sources. The three main regimes of gravitational lensing are defined by the amplitude of these distortions, as we will see in Sect.~\ref{sec: three flavors of lensing}.
+
 \subsection{The strong, the weak, and the micro: three flavors of lensing}
 \label{sec: three flavors of lensing}
 
@@ -184,7 +186,7 @@ In Sect.~\ref{sec:theoretical_framework_lensing}, we described the basic princip
 
 \subsubsection{Strong gravitational lensing}
 
-Strong gravitational lensing occurs when the lensing mass is large enough to create multiple images of a background source. In particular, this is a common effects observed in the vicinity of clusters of galaxies or around massive elliptical galaxies. Indeed, a sufficient condition for possible multiple images is that there exists a point $\bs{\theta}$ such that $\kappa(\bs{\theta}) > 1$ \autocite{schneiderIntroductionGravitationalLensing2006a}. The critical surface density, $\Sigma_{\rm cr}$, is thus a characteristic scale of strong lensing. 
+Strong gravitational lensing occurs when the lensing mass is large enough to create multiple images of a background source. In particular, this is a common effects observed in the vicinity of clusters of galaxies or around massive elliptical galaxies. Indeed, a sufficient condition for possible multiple images is that there exists a point $\bs{\theta}$ such that $\kappa(\bs{\theta}) > 1$ \autocite{schneiderIntroductionGravitationalLensing2006a}. The critical surface density, $\Sigma_{\rm cr}$, is thus a characteristic scale of strong lensing. The phenomenon occurs on scales given of the order of the Einstein radius, which is defined as the angular radius of the ring-like image formed when the source, lens, and observer are perfectly aligned. In practice, this amounts to a few arcseconds for galaxy-scale lenses and a few tens of arcseconds for cluster-scale lenses. Figure~\ref{} shows an image of .... The analysis of strong lensing systems is particularly complex due to the degeneracies between the cosmology and the lens mass distribution. Current research in the field tackles the questions of how to break these degeneracies to extract and unbiased cosmological information from strong lensing systems \autocite{}.
 
 \subsubsection{Microlensing}
 
@@ -192,7 +194,15 @@ Microlensing occurs when a compact object, such as a star or a black hole, passe
 
 \subsubsection{Weak gravitational lensing}
 
+Weak gravitational lensing, also knwon as \emph{cosmic shear}, refers to the slight distortions due to the light travelling across the \gls*{lss}. The effect is much smaller than in strong lensing. A common assomption is that $\kappa \ll 1$. The shear, $\gamma$, is of the order of a few percent. The weak lensing effect is thus a statistical effect, as the distortions of individual galaxies are much smaller than their intrinsic ellipticities. To measure the effect, one needs to average over a large number of galaxies to extract the coherent lensing signal: a tangential alignment around foreground mass concentrations. In particular, the measurement are done on larger scales than strong lensing, ranging from the arcminute to a few hundreds arcminutes. The weak lensing effect is a powerful probe of the distribution of dark matter and the growth of structure in the Universe. It is also sensitive to the expansion history of the Universe and thus to dark energy. The measurement of weak lensing requires high-quality imaging data and careful control of systematic effects, such as the point spread function (PSF) and intrinsic alignments of galaxies. Weak gravitational lensing rapidly evolved actross the 21st century, with the development of wide-field imaging surveys and sophisticated analysis techniques. Review on the subject have been updating the latest in the fields on a regular basis \autocite{schneiderWeakGravitationalLensing2006a,kilbingerCosmologyCosmicShear2015,mandelbaumWeakLensingPrecision2018,pratWeakGravitationalLensing2026}.
+
+Weak gravitational lensing is the main focus of this thesis, and we will describe in great details the physics of the effect, the data processing pipeline, and the ongoing and forthcoming surveys in the following sections.
+
 \subsubsection{Intermediate regimes}
+
+Some blabla on future of lensing studying intermediate regimes between weak and strong.
+
+Blabla on the importance of systematics control and hierarchical modelling in each domain.
 
 %-----------------------------------
 %	SECTION 
@@ -200,7 +210,50 @@ Microlensing occurs when a compact object, such as a star or a black hole, passe
 \section{Weak gravitational lensing by the large-scale structure}
 \label{sec: weak gravitational lensing}
 
+This section describes in depth the weak gravitational lensing effect, also known as \emph{cosmic shear}. TBD
 
+\subsubsection{Lensing by the large-scale structure}
+
+To derive weak gravitational lensing deflection angle, we need to consider light propagation in an inhomogeneous universe (with homogeneous background). It is useful for that purpose to rewrite the metric in the Newtonian gauge as
+%
+\begin{equation}
+\label{eq:metric_newtonian_gauge}
+    ds^2 = -(1 + 2\frac{\Psi}{c^2}) c^2 dt^2 + a^2(t) (1 - 2\frac{\Phi}{c^2}) d\mathbf{x}^2,
+\end{equation}
+%
+where $\Psi$ and $\Phi$ are the two Bardeen potentials. In the absence of anisotropic stress, we have $\Psi = \Phi$. In the weak field regime, we assume that $\Psi, \Phi \ll c^2$. Photons propagate along null geodesics, given by $ds^2 = 0$. The light ray travel time can thus be derived, in the weak field regime, from Eq.~\eqref{eq:metric_newtonian_gauge} as
+%
+\begin{equation}
+    t = \frac{1}{c} \int \left( 1 - 2\frac{\Phi}{c^2} \right) dr,
+\end{equation}
+%
+where the integral is along the light path in physical coordinates $dr$. Applying Fermat's principle, stating that $\delta t= 0$ for the actual path taken by the light ray, we can derive the deflection angle as
+%
+\begin{equation}
+    \hat{\bs{\alpha}} = -\frac{2}{c^2} \int \nabla_\perp \Phi dr,
+\end{equation}
+where $\nabla_\perp$ is the gradient in the plane perpendicular to the line of sight. This expression generalises the deflection angle given in Eq.~\eqref{eq:deflection_angle_extended_lens} to conditions where the thin lens approximation does not hold. In particular, a light ray is deflected by an angle d$\hat{\bs{\alpha}} = -2/c^2 \nabla_\perp \Phi(\bs{\xi}, \chi') d\chi'$ in the presence of a potential $\Phi$ at a comoving distance $\chi'$. We obtain the scaled deflectio angle similarly to Eq.~\eqref{eq:scaled_deflection_angle} as
+%
+\begin{equation}
+\label{eq:deflection_angle_large_scale_structure}
+\bs{\alpha}(\bs{\theta}) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi')}{f_{\rm K}(\chi)} [\nabla_\perp \Phi(f_{\rm K}(\chi') \bs{\theta}, \chi') - \nabla_\perp \Phi^{(0)}(\chi')].
+\end{equation}
+%
+In Eq.~\eqref{eq:deflection_angle_large_scale_structure}, we consider a source located at a comoving distance $\chi$ and we follow the evolution of the separation of two light rays, both lensed by the \gls*{lss}, to evaluate the deflection angle. In that context, $\Phi^{(0)}$ is the potential along the second fiducial ray, which is used as a reference to compute the deflection angle. The function $f_{\rm K}(\chi)$ is the comoving angular diameter distance defined in Eq.~\eqref{eq:angular_diameter_distance}. Equation~\eqref{eq:deflection_angle_large_scale_structure} allows to compute the lensing potential
+%
+\begin{equation}
+\label{eq:lensing_potential_large_scale_structure}
+\psi(\bs{\theta}) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi')}{f_{\rm K}(\chi) f_{\rm K}(\chi')} \Phi(f_{\rm K}(\chi') \bs{\theta}, \chi').
+\end{equation}
+%
+
+ 
+
+\subsubsection{Lensing kernels: a projected probe}
+
+\subsubsection{Estimating shear from galaxies}
+
+\subsubsection{Systematic effects in weak lensing measurements}
 
 
 %-----------------------------------

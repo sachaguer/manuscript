@@ -129,6 +129,7 @@ If a source is much smaller than the angular scale on which the lensing potentia
 where $\bs{\theta}_0$ is a reference point in the image. $\mathcal{A}(\bs{\theta})$ is the amplification matrix and encodes the distortions of the surface brightness profile due to lensing. It writes
 %
 \begin{equation}
+\label{eq:amplification_matrix_definition}
     \mathcal{A}(\bs{\theta}) = \frac{d\bs{\beta}}{d\bs{\theta}} = \left( \delta_{ij} + \frac{\partial^2 \psi}{\partial \theta_i \partial \theta_j} \right).
 \end{equation}
 %
@@ -246,8 +247,33 @@ In Eq.~\eqref{eq:deflection_angle_large_scale_structure}, we consider a source l
 \psi(\bs{\theta}) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi')}{f_{\rm K}(\chi) f_{\rm K}(\chi')} \Phi(f_{\rm K}(\chi') \bs{\theta}, \chi').
 \end{equation}
 %
+Following Eq.~\eqref{eq:amplification_matrix_definition}, we can derive the amplification matrix and the expression of the shear and converhence in terms of the gravitational potential. Since the lensing potential is defined on the sphere and the derived fields are spin-weighted, it is useful to use the formalism of spin-weighted functions \autocite{castroWeakLensingAnalysis2005a} and write the convergence and shear using the spin-weight covariance derivatives, $\eth$ and $\bar{\eth}$,
+%
+\begin{equation}
+\label{eq:convergence_and_shear}
+    \kappa = \frac{1}{4} (\eth \bar{\eth} + \bar{\eth} \eth) \psi, \quad \gamma = \eth \bar{\eth} \psi.
+\end{equation}
+%
+The \emph{edth}, $\eth$, is a spin-raising operator, while $\bar{\eth}$ is a spin-lowering operator, meaning that in spherical harmonic space
+%
+\begin{align}
+\label{eq:edth_spin_weighted_spherical_harmonics}
+\begin{split}
+    \eth \, {}_s Y_{\ell m} &= \sqrt{(\ell - s)(\ell + s + 1)} \, {}_{s+1} Y_{\ell m}, \\
+    \bar{\eth} \, {}_s Y_{\ell m} &= -\sqrt{(\ell + s)(\ell - s + 1)} \, {}_{s-1} Y_{\ell m},
+\end{split}
+\end{align}
+%
+where ${}_s Y_{\ell m}$ are the spin-weighted spherical harmonics. We directly see from Eq.~\eqref{eq:convergence_and_shear} that the convergence is a spin-0 quantity, while the shear is a spin-2 quantity, and converting Eq.~\eqref{eq:convergence_and_shear} in spherical harmonic space and combining with Eq.~\eqref{eq:edth_spin_weighted_spherical_harmonics}, we can derive the relation between the spherical harmonic coefficients of the lensing potential, convergence, and shear as
+%
+\begin{equation}
+\label{eq:kaiser-squires}
+    \gamma_{\ell m} = -\sqrt{\frac{(\ell - 1)(\ell+2)}{\ell(\ell+1)}}\kappa_{\ell m}.
+\end{equation}
+ %
+ This relation is known as the Kaiser-Squires relation and allows to go from the shear to the convergence and vice versa on the full sky. It is used in weak lensing studies to reconstruct the convergence field from the observed, masked, shear field. This inversion method will be discussed in more details in Sect.~\ref{}.
 
- 
+ In Chapt.~\ref{ch:cosmological_bckgd}, 
 
 \subsubsection{Lensing kernels: a projected probe}
 

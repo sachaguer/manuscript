@@ -211,9 +211,10 @@ Blabla on the importance of systematics control and hierarchical modelling in ea
 \section{Weak gravitational lensing by the large-scale structure}
 \label{sec: weak gravitational lensing}
 
-This section describes in depth the weak gravitational lensing effect, also known as \emph{cosmic shear}. TBD
+This section describes in depth the weak gravitational lensing effect, also known as \emph{cosmic shear}. Section~\ref{sec:lensing_by_lss} details the physics of lensing by the large-scale structure and bridges the gap between our observable lensing effect and the underlying matter distribution. Section~\ref{sec:projected_probe} describes the consequences of working with a projected probe. Section~\ref{sec: estimating shear from galaxies} explains how to estimate the shear from measured galaxy shapes. Finally, Sect.~\ref{sec:systematic_effects_weak_lensing} details the main systematics commonly expected to pollute the lensing signal.
 
-\subsubsection{Lensing by the large-scale structure}
+\subsection{Lensing by the large-scale structure}
+\label{sec:lensing_by_lss}
 
 To derive weak gravitational lensing deflection angle, we need to consider light propagation in an inhomogeneous universe (with homogeneous background). It is useful for that purpose to rewrite the metric in the Newtonian gauge as
 %
@@ -240,11 +241,11 @@ where $\nabla_\perp$ is the gradient in the plane perpendicular to the line of s
 \bs{\alpha}(\bs{\theta}) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi')}{f_{\rm K}(\chi)} [\nabla_\perp \Phi(f_{\rm K}(\chi') \bs{\theta}, \chi') - \nabla_\perp \Phi^{(0)}(\chi')].
 \end{equation}
 %
-In Eq.~\eqref{eq:deflection_angle_large_scale_structure}, we consider a source located at a comoving distance $\chi$ and we follow the evolution of the separation of two light rays, both lensed by the \gls*{lss}, to evaluate the deflection angle. In that context, $\Phi^{(0)}$ is the potential along the second fiducial ray, which is used as a reference to compute the deflection angle. The function $f_{\rm K}(\chi)$ is the comoving angular diameter distance defined in Eq.~\eqref{eq:angular_diameter_distance}. Equation~\eqref{eq:deflection_angle_large_scale_structure} allows to compute the lensing potential
+In Eq.~\eqref{eq:deflection_angle_large_scale_structure}, we consider a source located at a comoving distance $\chi$ and we follow the evolution of the separation of two light rays, both lensed by the \gls*{lss}, to evaluate the deflection angle. In that context, $\Phi^{(0)}$ is the potential along the second fiducial ray, which is used as a reference to compute the deflection angle. The function $f_{\rm K}(\chi)$ is the comoving angular diameter distance defined in Eq.~\eqref{eq:angular_diameter_distance}. Equation~\eqref{eq:deflection_angle_large_scale_structure} allows to compute the lensing potential for a source at comoving distance $\chi$ as
 %
 \begin{equation}
 \label{eq:lensing_potential_large_scale_structure}
-\psi(\bs{\theta}) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi')}{f_{\rm K}(\chi) f_{\rm K}(\chi')} \Phi(f_{\rm K}(\chi') \bs{\theta}, \chi').
+\psi(\bs{\theta}, \chi) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi')}{f_{\rm K}(\chi) f_{\rm K}(\chi')} \Phi(f_{\rm K}(\chi') \bs{\theta}, \chi').
 \end{equation}
 %
 Following Eq.~\eqref{eq:amplification_matrix_definition}, we can derive the amplification matrix and the expression of the shear and converhence in terms of the gravitational potential. Since the lensing potential is defined on the sphere and the derived fields are spin-weighted, it is useful to use the formalism of spin-weighted functions \autocite{castroWeakLensingAnalysis2005a} and write the convergence and shear using the spin-weight covariance derivatives, $\eth$ and $\bar{\eth}$,
@@ -271,15 +272,32 @@ where ${}_s Y_{\ell m}$ are the spin-weighted spherical harmonics. We directly s
     \gamma_{\ell m} = -\sqrt{\frac{(\ell - 1)(\ell+2)}{\ell(\ell+1)}}\kappa_{\ell m}.
 \end{equation}
  %
- This relation is known as the Kaiser-Squires relation and allows to go from the shear to the convergence and vice versa on the full sky. It is used in weak lensing studies to reconstruct the convergence field from the observed, masked, shear field. This inversion method will be discussed in more details in Sect.~\ref{}.
+ This relation is known as the Kaiser-Squires relation \autocite{kaiserMappingDarkMatter1993} and allows to go from the shear to the convergence and vice versa on the full sky. It is used in weak lensing studies to reconstruct the convergence field from the observed, masked, shear field. This inversion method will be discussed in more details in Sect.~\ref{}.
 
- In Chapt.~\ref{ch:cosmological_bckgd}, 
+ In Sect.~\ref{sec: estimating shear from galaxies}, we will discuss how these quantities can be estimated from the observed galaxy shapes. The important point here is that the lensing potential, $\psi$, expressed in Eq.~\eqref{eq:lensing_potential_large_scale_structure} depends on the three dimensional gravitational potential, $\Phi$. We also mentioned in Chapt.~\ref{ch:cosmological_bckgd} that the gravitational potential is related to the matter density constrast, $\delta$, via the Poisson equation
+ %
+ \begin{equation}
+\label{eq:poisson_equation}
+    \nabla^2 \Phi = 4 \pi G a^2 \bar{\rho} \delta.
+ \end{equation}
+ %
+ Combining Eqs.~\eqref{eq:amplification_matrix_definition}, \eqref{eq:lensing_potential_large_scale_structure}, and \eqref{eq:poisson_equation}, we can derive the expression of the convergence in terms of the matter density contrast
+ %
+ \begin{equation}
+    \kappa(\bs{\theta}, \chi) = \frac{3 H_0^2 \Omega_{\rm m}}{2 c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi') f_{\rm K}(\chi')}{f_{\rm K}(\chi)} \frac{\delta(f_{\rm K}(\chi') \bs{\theta}, \chi')}{a(\chi')}.
+ \end{equation}
+%
+Knowing the density contrast is the quantity on which we have theoretical predictions (see Sect.~\ref{sec:growth_lss}), and given Eq.~\eqref{eq:kaiser-squires}, we built a link between our cosmological model and observations. This highlights why cosmic shear is a powerful cosmological probe to constraint the growth of structure: it is directly sensitive to the matter density contrast, its evolution with time/redshift and its spatial distribution. The following sections will describe how to extract this information from the observed galaxy and the challenges related to this measurement.
 
-\subsubsection{Lensing kernels: a projected probe}
+\subsection{Lensing kernels: a projected probe}
+\label{sec:projected_probe}
 
-\subsubsection{Estimating shear from galaxies}
+\subsection{Estimating shear from galaxies}
+\label{sec: estimating shear from galaxies}
 
-\subsubsection{Systematic effects in weak lensing measurements}
+\subsection{Systematic effects in weak lensing measurements}
+\label{sec:systematic_effects_weak_lensing}
+
 
 
 %-----------------------------------

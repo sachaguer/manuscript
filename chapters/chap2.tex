@@ -220,7 +220,7 @@ To derive weak gravitational lensing deflection angle, we need to consider light
 %
 \begin{equation}
 \label{eq:metric_newtonian_gauge}
-    ds^2 = -(1 + 2\frac{\Psi}{c^2}) c^2 dt^2 + a^2(t) (1 - 2\frac{\Phi}{c^2}) d\mathbf{x}^2,
+    ds^2 = -\left(1 + 2\frac{\Psi}{c^2}\right) c^2 dt^2 + a^2(t) \left(1 - 2\frac{\Phi}{c^2}\right) d\mathbf{x}^2,
 \end{equation}
 %
 where $\Psi$ and $\Phi$ are the two Bardeen potentials. In the absence of anisotropic stress, we have $\Psi = \Phi$. In the weak field regime, we assume that $\Psi, \Phi \ll c^2$. Photons propagate along null geodesics, given by $ds^2 = 0$. The light ray travel time can thus be derived, in the weak field regime, from Eq.~\eqref{eq:metric_newtonian_gauge} as
@@ -287,13 +287,27 @@ where ${}_s Y_{\ell m}$ are the spin-weighted spherical harmonics. We directly s
     \kappa(\bs{\theta}, \chi) = \frac{3 H_0^2 \Omega_{\rm m}}{2 c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi') f_{\rm K}(\chi')}{f_{\rm K}(\chi)} \frac{\delta(f_{\rm K}(\chi') \bs{\theta}, \chi')}{a(\chi')}.
  \end{equation}
 %
-Knowing the density contrast is the quantity on which we have theoretical predictions (see Sect.~\ref{sec:growth_lss}), and given Eq.~\eqref{eq:kaiser-squires}, we built a link between our cosmological model and observations. This highlights why cosmic shear is a powerful cosmological probe to constraint the growth of structure: it is directly sensitive to the matter density contrast, its evolution with time/redshift and its spatial distribution. The following sections will describe how to extract this information from the observed galaxy and the challenges related to this measurement.
-
-\subsection{Lensing kernels: a projected probe}
-\label{sec:projected_probe}
+Knowing the density contrast is the quantity on which we have theoretical predictions (see Sect.~\ref{sec:growth_lss}), and given Eq.~\eqref{eq:kaiser-squires}, we built a link between the density, $\delta$, we model and the observed shear, $\gamma$. This highlights why cosmic shear is a powerful cosmological probe to constraint the growth of structure: it is directly sensitive to the matter density contrast, its evolution with time/redshift and its spatial properties. The following sections will describe how to extract this information from the observed galaxy and the challenges related to this measurement.
 
 \subsection{Estimating shear from galaxies}
 \label{sec: estimating shear from galaxies}
+
+The previous section derived the relation between the shear field, $\gamma$, and the density contrast, $\delta$. In practice, we do not directly observe the shear field, but rather the shapes of galaxies distributed across the sky. Section~\ref{sec: cosmic shear pipeline} will discuss how the galaxy shapes are estimated. Before that, it is useful to understand how the galaxy shapes relate to the shear field and what type of constraints it puts on our experiments. Throughout this thesis, `galaxy shapes' will refer to the ellipticity of galaxies and we will denote the observed galaxy ellipticities as $e \equiv \eobs = \eobs_1 + i \eobs_2$. More precisely, if we define this quantity for an image with elliptical isophotes, minor-to-major axis ratio $b/a$, and position angle $\phi$, then
+%
+\begin{equation}
+    e = \frac{a-b}{a+b} e^{2i\phi}.
+\end{equation}
+%
+To model the random orientation of galaxies across the sky, we can attribute an intrinsic complex source ellipticity $e^{\rm s}$ to each galaxy. In which case, the observed ellipticity can be expressed as \autocite{schallerFlamingoProjectBaryon2025}
+%
+\begin{equation}
+    e = \frac{e^{\rm s} + g}{1 + g^* e^{\rm s}}.
+\end{equation}
+%
+In the weak-lensing regime, this can be approximated by $e \simeq e^{\rm s} + \gamma$. Under the hypothesis that galaxy intrinsic shapes do not have prefered directions, $\langle e^{\rm s} \rangle = 0$, we find that $\langle e \rangle = \gamma$. In the weak-lensing regime, the shear is at the percent level and cannot be estimated from a single galaxy as the so-called shape noise dominates: $\sigma_e = \langle |e|^2 \rangle^{1/2} \sim 0.3$. Measuring the shear hence requires to average over as many galaxies as possible with a \gls{snr} scaling as $N^{1/2}$. At least a few hundreds are necessary to obtain a \gls*{snr} greater than 1. This type of discussion has been structuring the design of ongoing weak-lensing experiments \autocite[see, e.g.,][]{laureijsEuclidDefinitionStudy2011}
+
+\subsection{Lensing kernels: a projected probe}
+\label{sec:projected_probe}
 
 \subsection{Systematic effects in weak lensing measurements}
 \label{sec:systematic_effects_weak_lensing}

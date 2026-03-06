@@ -238,14 +238,14 @@ where $\nabla_\perp$ is the gradient in the plane perpendicular to the line of s
 %
 \begin{equation}
 \label{eq:deflection_angle_large_scale_structure}
-\bs{\alpha}(\bs{\theta}) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi')}{f_{\rm K}(\chi)} [\nabla_\perp \Phi(f_{\rm K}(\chi') \bs{\theta}, \chi') - \nabla_\perp \Phi^{(0)}(\chi')].
+\bs{\alpha}(\bs{\theta}) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_K(\chi - \chi')}{f_K(\chi)} [\nabla_\perp \Phi(f_K(\chi') \bs{\theta}, \chi') - \nabla_\perp \Phi^{(0)}(\chi')].
 \end{equation}
 %
-In Eq.~\eqref{eq:deflection_angle_large_scale_structure}, we consider a source located at a comoving distance $\chi$ and we follow the evolution of the separation of two light rays, both lensed by the \gls*{lss}, to evaluate the deflection angle. In that context, $\Phi^{(0)}$ is the potential along the second fiducial ray, which is used as a reference to compute the deflection angle. The function $f_{\rm K}(\chi)$ is the comoving angular diameter distance defined in Eq.~\eqref{eq:angular_diameter_distance}. Equation~\eqref{eq:deflection_angle_large_scale_structure} allows to compute the lensing potential for a source at comoving distance $\chi$ as
+In Eq.~\eqref{eq:deflection_angle_large_scale_structure}, we consider a source located at a comoving distance $\chi$ and we follow the evolution of the separation of two light rays, both lensed by the \gls*{lss}, to evaluate the deflection angle. In that context, $\Phi^{(0)}$ is the potential along the second fiducial ray, which is used as a reference to compute the deflection angle. The function $f_K(\chi)$ is the comoving angular diameter distance defined in Eq.~\eqref{eq:angular_diameter_distance}. Equation~\eqref{eq:deflection_angle_large_scale_structure} allows to compute the lensing potential for a source at comoving distance $\chi$ as
 %
 \begin{equation}
 \label{eq:lensing_potential_large_scale_structure}
-\psi(\bs{\theta}, \chi) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi')}{f_{\rm K}(\chi) f_{\rm K}(\chi')} \Phi(f_{\rm K}(\chi') \bs{\theta}, \chi').
+\psi(\bs{\theta}, \chi) = \frac{2}{c^2} \int_0^{\chi} d\chi' \frac{f_K(\chi - \chi')}{f_K(\chi) f_K(\chi')} \Phi(f_K(\chi') \bs{\theta}, \chi').
 \end{equation}
 %
 Following Eq.~\eqref{eq:amplification_matrix_definition}, we can derive the amplification matrix and the expression of the shear and converhence in terms of the gravitational potential. Since the lensing potential is defined on the sphere and the derived fields are spin-weighted, it is useful to use the formalism of spin-weighted functions \autocite{castroWeakLensingAnalysis2005a} and write the convergence and shear using the spin-weight covariance derivatives, $\eth$ and $\bar{\eth}$,
@@ -284,7 +284,8 @@ where ${}_s Y_{\ell m}$ are the spin-weighted spherical harmonics. We directly s
  Combining Eqs.~\eqref{eq:amplification_matrix_definition}, \eqref{eq:lensing_potential_large_scale_structure}, and \eqref{eq:poisson_equation}, we can derive the expression of the convergence in terms of the matter density contrast
  %
  \begin{equation}
-    \kappa(\bs{\theta}, \chi) = \frac{3 H_0^2 \Omega_{\rm m}}{2 c^2} \int_0^{\chi} d\chi' \frac{f_{\rm K}(\chi - \chi') f_{\rm K}(\chi')}{f_{\rm K}(\chi)} \frac{\delta(f_{\rm K}(\chi') \bs{\theta}, \chi')}{a(\chi')}.
+\label{eq:convergence}
+    \kappa(\bs{\theta}, \chi) = \frac{3 H_0^2 \Omega_{\rm m}}{2 c^2} \int_0^{\chi} d\chi' \frac{f_K(\chi - \chi') f_K(\chi')}{f_K(\chi)} \frac{\delta(f_K(\chi') \bs{\theta}, \chi')}{a(\chi')}.
  \end{equation}
 %
 Knowing the density contrast is the quantity on which we have theoretical predictions (see Sect.~\ref{sec:growth_lss}), and given Eq.~\eqref{eq:kaiser-squires}, we built a link between the density, $\delta$, we model and the observed shear, $\gamma$. This highlights why cosmic shear is a powerful cosmological probe to constraint the growth of structure: it is directly sensitive to the matter density contrast, its evolution with time/redshift and its spatial properties. The following sections will describe how to extract this information from the observed galaxy and the challenges related to this measurement.
@@ -309,11 +310,35 @@ In the weak-lensing regime, this can be approximated by $e \simeq e^{\rm s} + \g
 \subsection{Lensing kernels: a projected probe}
 \label{sec:projected_probe}
 
-
-
-\subsection{Systematic effects in weak lensing measurements}
-\label{sec:systematic_effects_weak_lensing}
-
+Equation~\eqref{eq:convergence} corresponds to the convergence of a source located at a comoving distance $\chi$. But we observe millions of galaxies distributed across the sky and along the line of sight to sample the shear field. The observed shear and convergence fields are then weighted projection of the three-dimensional matter density contrast, $\delta$, along the line of sight. We use the redshift distribution of the source galaxies, $n(z)$, to compute the convergence
+%
+\begin{equation}
+\label{eq:convergence_projected}
+    \kappa(\bs{\theta}) = \int_0^{\chi_{\rm max}} d\chi \, n(\chi) \kappa(\bs{\theta}, \chi),
+\end{equation}
+%
+where $n(z)dz = n(\chi)d\chi$. Combining Eqs.~\eqref{eq:convergence} and \eqref{eq:convergence_projected}, the convergence field writes
+%
+\begin{equation}
+    \label{eq:convergence_projected_final}
+    \kappa(\bs{\theta}) = \int_0^{\chi_{\rm max}}d\chi \, W(\chi) \delta(f_K(\chi) \bs{\theta}, \chi),
+\end{equation}
+%
+where $W(\chi)$ is the lensing kernel defined as
+%
+\begin{equation}
+    \label{eq:lensing_kernel}
+    W_\gamma(\chi) = \frac{3 H_0^2 \Omega_{\rm m}}{2 c^2} \int_\chi^{\chi_{\rm max}} d\chi' n(\chi') \frac{f_K(\chi)}{a(\chi)}\frac{f_K(\chi' - \chi)}{f_K(\chi')}.
+\end{equation}
+%
+A fundamental use of the weak lensing kernel is to compute the theoretical predictions for the lensing \emph{angular power spectrum}, $C_{\kappa \kappa}(\ell)$\footnote{The notation $C_{AB}(\ell)$ denotes the angular power spectrum between fields $A$ and $B$. Note that from Eq.\eqref{eq:kaiser-squires}, the shear and convergence field are equal up to a phase term so the angular power spectra of shear and convergence are equal.}, from the three-dimensional matter power spectrum, $P_{\rm m}(k, z)$, discussed in Sect.~\ref{sec:growth_lss}. This makes of the angular power spectrum a fundamental quantity to constrain cosmological parameters. Section~\ref{sec: galaxy catalog information} and Chapt.~\ref{ch:stat_inference} will discuss how this can be done. Chapter~\ref{ch:UNIONS_cosmology} will present the cosmological constraints obtained from the \gls{unions} using, namely, the angular power spectrum of the convergence field. The expression of the angular power spectrum can be approximated using the Limber approximation \autocite{limberCountsNebulae1953}, given redshift distributions $n_i(z)$ and $n_j(z)$, as
+%
+\begin{equation}
+\label{eq:angular_power_spectrum_convergence}
+    C_{\gamma \gamma}^{ij}(\ell) = \int_0^{\chi_{\rm max}} d\chi \, \frac{W^i_\gamma(\chi) W^j_\gamma(\chi)}{\chi^2} P_{\rm m}\left(k = \frac{\ell + 1/2}{\chi}, z(\chi)\right),
+\end{equation}
+%
+where we consider a flat universe from now on and the superscripts $i$ and $j$ denote the redshift bins used in the kernels. The Limber approximation is valid for $\ell \gtrsim 10$ \autocite{} and allows
 
 
 %-----------------------------------
@@ -329,6 +354,19 @@ In the weak-lensing regime, this can be approximated by $e \simeq e^{\rm s} + \g
 
 \section{Extracting information from the galaxy catalog}
 \label{sec: galaxy catalog information}
+
+\subsection{Two-point statistics}
+\label{sec: two-point statistics}
+
+\subsection{Higher-order statistics}
+\label{sec: higher-order_statistics}
+
+\subsection{Field-level inference}
+\label{sec: field_level_inference}
+
+\subsection{Systematic effects in weak lensing measurements}
+\label{sec:systematic_effects_weak_lensing}
+
 
 %-----------------------------------
 %	SECTION 

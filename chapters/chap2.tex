@@ -321,24 +321,24 @@ where $n(z)dz = n(\chi)d\chi$. Combining Eqs.~\eqref{eq:convergence} and \eqref{
 %
 \begin{equation}
     \label{eq:convergence_projected_final}
-    \kappa(\bs{\theta}) = \int_0^{\chi_{\rm max}}d\chi \, W(\chi) \delta(f_K(\chi) \bs{\theta}, \chi),
+    \kappa(\bs{\theta}) = \int_0^{\chi_{\rm max}}d\chi \, W_\gamma(\chi) \delta(f_K(\chi) \bs{\theta}, \chi),
 \end{equation}
 %
-where $W(\chi)$ is the lensing kernel defined as
+where $W_\gamma(\chi)$ is the lensing kernel defined as
 %
 \begin{equation}
     \label{eq:lensing_kernel}
     W_\gamma(\chi) = \frac{3 H_0^2 \Omega_{\rm m}}{2 c^2} \int_\chi^{\chi_{\rm max}} d\chi' n(\chi') \frac{f_K(\chi)}{a(\chi)}\frac{f_K(\chi' - \chi)}{f_K(\chi')}.
 \end{equation}
 %
-A fundamental use of the weak lensing kernel is to compute the theoretical predictions for the lensing \emph{angular power spectrum}, $C_{\kappa \kappa}(\ell)$\footnote{The notation $C_{AB}(\ell)$ denotes the angular power spectrum between fields $A$ and $B$. Note that from Eq.\eqref{eq:kaiser-squires}, the shear and convergence field are equal up to a phase term so the angular power spectra of shear and convergence are equal.}, from the three-dimensional matter power spectrum, $P_{\rm m}(k, z)$, discussed in Sect.~\ref{sec:growth_lss}. This makes of the angular power spectrum a fundamental quantity to constrain cosmological parameters. Section~\ref{sec: galaxy catalog information} and Chapt.~\ref{ch:stat_inference} will discuss how this can be done. Chapter~\ref{ch:UNIONS_cosmology} will present the cosmological constraints obtained from the \gls{unions} using, namely, the angular power spectrum of the convergence field. The expression of the angular power spectrum can be approximated using the Limber approximation \autocite{limberCountsNebulae1953}, given redshift distributions $n_i(z)$ and $n_j(z)$, as
+A fundamental use of the weak lensing kernel is to compute the theoretical predictions for the lensing \emph{angular power spectrum}, $C_{\kappa \kappa}(\ell)$\footnote{The notation $C_{AB}(\ell)$ denotes the angular power spectrum between fields $A$ and $B$. Note that from Eq.\eqref{eq:kaiser-squires}, the shear and convergence field are equal up to a phase term so the angular power spectra of shear and convergence are equal.}, from the three-dimensional matter power spectrum, $P_{\rm m}(k, z)$, discussed in Sect.~\ref{sec:growth_lss}. This makes of the angular power spectrum a fundamental quantity to constrain cosmological parameters. Section~\ref{sec: galaxy catalog information} and Chapt.~\ref{ch:stat_inference} will discuss how this can be done. Chapter~\ref{ch:UNIONS_cosmology} will present the cosmological constraints obtained from the \gls{unions} using, namely, the angular power spectrum of the convergence field. The expression of the angular power spectrum can be approximated using the Limber approximation \autocite{limberCountsNebulae1953, loverdeExtendedLimberApproximation2008}, given redshift distributions $n_i(z)$ and $n_j(z)$, as
 %
 \begin{equation}
 \label{eq:angular_power_spectrum_convergence}
     C_{\gamma \gamma}^{ij}(\ell) = \int_0^{\chi_{\rm max}} d\chi \, \frac{W^i_\gamma(\chi) W^j_\gamma(\chi)}{\chi^2} P_{\rm m}\left(k = \frac{\ell + 1/2}{\chi}, z(\chi)\right),
 \end{equation}
 %
-where we consider a flat universe from now on and the superscripts $i$ and $j$ denote the redshift bins used in the kernels. The Limber approximation is valid for $\ell \gtrsim 10$ \autocite{} and allows
+where we consider a flat universe from now on and the superscripts $i$ and $j$ denote the redshift bins used in the kernels. The Limber approximation is valid for $\ell \gtrsim 10$ \autocite{kilbingerPrecisionCosmicShear2017, lemosLimberflatsky2017} and allows to speed up computations, avoiding the evaluation of highly oscillatory integrands. As a result, whether we look at the field in Eq.~\eqref{eq:convergence_projected_final} or its angular power spectrum in Eq.~\eqref{eq:angular_power_spectrum_convergence}, we observe projection of the three-dimension matter density contrast. This shows that weak lensing studies require both a good estimate of the shape of galaxies, as well as their distribution in redshift. More details on redshift distribution estimation and calibration will be given in Sect.~\ref{sec: cosmic shear pipeline}. To illustrate the projection effect, Fig.~\ref{} shows lensing kernels for different redshift bins. The redshift bins are obtained from \cite{blanchardEuclidPreparationVII2020}, \textit{Euclid} forecast validation. We can see that the lensing kernels are broad and overlap significantly as the further away redshift bins integrate information down to lower redshifts. As a result, information contained in each redshift bins are redundant. Building deprojection methodologies to extract three-dimensional information from the observed projected fields is an active area of research in the field \autocite{simonRetrievingThreedimensionalMatter2012, simonKiDS1000DetectionDeviations2025}.
 
 
 %-----------------------------------

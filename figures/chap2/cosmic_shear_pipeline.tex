@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=1.2, font=\small, node distance={40mm}, thick, main/.style = {draw, rectangle, minimum size=7mm, text centered}, label/.style = {align=center, text width=30mm}]
+    \pgfmathsetmacro{\height}{1.8}
+    \node[main] (Parameters) at (-9,\height){Parameters $\theta$}; 
+    
+    \node (Observation) at (-9,-\height){\includegraphics[width=30mm]{figures/chap2/gravitational_lensing.png}};
+    \node[label, anchor=north] at (Observation.south) {UNIONS-like Observation $x$};
+    
+    \node (Compressed) at (-5,-\height){};
+    \node[label, anchor=north] at (Compressed.south) {Compressed data $t = \mathcal{F}(x)$};
+    \node[label, anchor=south] at (Compressed.north) {CNN};
+    
+    \node (NDE) at (0,0){};
+    \node[label, anchor=south] at (NDE.north) {Normalizing Flow (NLE, NPE)};
+    
+    \node[main, text width=25mm] (Posterior) [right of=NDE]{Posterior $p(\theta | t_{obs}, M)$}; 
+    \node[main] (UNIONS) at (3.34,-\height){UNIONS data}; 
+    % \node[main, below of = Posterior] (UNIONS) {UNIONS data}; 
+    
+    \draw[->] (Parameters.east) -- (-2.5,\height) -- (-2.5, 0) -- (NDE.west);
+    \draw[->] (Observation.east) -- (Compressed.west);
+    \draw[->] (Parameters.south) -- (Observation.north) node [pos=0.5, right] {Simulation} ;
+    \draw[->] (Compressed.east) -- (-2.5,-\height) -- (-2.5, 0) -- (NDE.west);
+    \draw[->] (NDE.east) -- (Posterior.west);
+    \draw[->] (UNIONS.north) -- (Posterior.south);
+\end{tikzpicture} 

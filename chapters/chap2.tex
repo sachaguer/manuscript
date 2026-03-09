@@ -85,13 +85,6 @@ where we defined the scaled deflection angle as
 %
 This equation is remarkable by its apparent simplicity and encapsulates the wealth of effects that gravitational lensing can produce. Given a source true position $\bs{\beta}$, Eq.~\eqref{eq:lens_equation}, the source is seen at an angular position $\bs{\theta}$ in the image plane. Combining Eqs.~\eqref{eq:scaled_deflection_angle} and \eqref{eq:deflection_angle_extended_lens}, we can write the scaled deflection angle as
 %
-\begin{wrapfigure}{R}{0.5\textwidth}
-    \centering
-    \includegraphics[width=0.5\textwidth]{figures/chap2/shear_spin_two.pdf}
-    \caption{Illustration of the spin-2 nature of the shear. The shear is left invariant by a rotation of 180 degrees.}
-    \label{fig:shear_spin_two}
-\end{wrapfigure}
-%
 \begin{equation}
 \label{eq:scaled_deflection_angle_integral}
     \bs{\alpha}(\bs{\theta}) = \frac{1}{\pi} \int d^2 \bs{\theta}' \, \kappa(\bs{\theta}') \frac{\bs{\theta} - \bs{\theta}'}{|\bs{\theta} - \bs{\theta}'|^2},
@@ -113,6 +106,13 @@ $\Sigma_{\rm crit}$ is the critical surface density, which depends on the geomet
 The lensing potential is a fundamental quantity as it allows one to derive the geometrical distortions of background sources due to the presence of foreground mass distributions. In essence, the lensing potential projects the gravitational potential onto the image plane. It thus allows to compute the gravitational effects in the two-dimensional plane of the sky.
 
 \subsubsection{The amplification matrix}
+
+\begin{wrapfigure}{R}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap2/shear_spin_two.pdf}
+    \caption{Illustration of the spin-2 nature of the shear. The shear is left invariant by a rotation of 180 degrees.}
+    \label{fig:shear_spin_two}
+\end{wrapfigure}
 
 In observations, observed sources are not point like but have an intrinsic surface brightness profile $I^{\rm (s)}[\bs{\beta}]$. This profile is distorted as the different light bundles are deflected differentially by the foreground. The observed surface brightness of an object hence writes
 %
@@ -195,7 +195,7 @@ Microlensing occurs when a compact object, such as a star or a black hole, passe
 
 \subsubsection{Weak gravitational lensing}
 
-Weak gravitational lensing, also knwon as \emph{cosmic shear}, refers to the slight distortions due to the light travelling across the \gls*{lss}. The effect is much smaller than in strong lensing. A common assomption is that $\kappa \ll 1$. The shear, $\gamma$, is of the order of a few percent. The weak lensing effect is thus a statistical effect, as the distortions of individual galaxies are much smaller than their intrinsic ellipticities. To measure the effect, one needs to average over a large number of galaxies to extract the coherent lensing signal: a tangential alignment around foreground mass concentrations. In particular, the measurement are done on larger scales than strong lensing, ranging from the arcminute to a few hundreds arcminutes. The weak lensing effect is a powerful probe of the distribution of dark matter and the growth of structure in the Universe. It is also sensitive to the expansion history of the Universe and thus to dark energy. The measurement of weak lensing requires high-quality imaging data and careful control of systematic effects, such as the point spread function (PSF) and intrinsic alignments of galaxies. Weak gravitational lensing rapidly evolved actross the 21st century, with the development of wide-field imaging surveys and sophisticated analysis techniques. Review on the subject have been updating the latest in the fields on a regular basis \autocite{schneiderWeakGravitationalLensing2006a,kilbingerCosmologyCosmicShear2015,mandelbaumWeakLensingPrecision2018,pratWeakGravitationalLensing2026}.
+Weak gravitational lensing, also knwon as \emph{cosmic shear}, refers to the slight distortions due to the light travelling across the \gls*{lss}. The effect is much smaller than in strong lensing. A common assomption is that $\kappa \ll 1$. The shear, $\gamma$, is of the order of a few percent. The weak lensing effect is thus a statistical effect, as the distortions of individual galaxies are much smaller than their intrinsic ellipticities. To measure the effect, one needs to average over a large number of galaxies to extract the coherent lensing signal: a tangential alignment around foreground mass concentrations. In particular, the measurement are done on larger scales than strong lensing, ranging from the arcminute to a few hundreds arcminutes. The weak lensing effect is a powerful probe of the distribution of dark matter and the growth of structure in the Universe. It is also sensitive to the expansion history of the Universe and thus to dark energy. The measurement of weak lensing requires high-quality imaging data and careful control of systematic effects, such as the \gls{psf} and intrinsic alignments of galaxies. Weak gravitational lensing rapidly evolved actross the 21st century, with the development of wide-field imaging surveys and sophisticated analysis techniques. Review on the subject have been updating the latest in the fields on a regular basis \autocite{schneiderWeakGravitationalLensing2006a,kilbingerCosmologyCosmicShear2015,mandelbaumWeakLensingPrecision2018,pratWeakGravitationalLensing2026}.
 
 Weak gravitational lensing is the main focus of this thesis, and we will describe in great details the physics of the effect, the data processing pipeline, and the ongoing and forthcoming surveys in the following sections.
 
@@ -338,8 +338,9 @@ A fundamental use of the weak lensing kernel is to compute the theoretical predi
     C_{\gamma \gamma}^{ij}(\ell) = \int_0^{\chi_{\rm max}} d\chi \, \frac{W^i_\gamma(\chi) W^j_\gamma(\chi)}{\chi^2} P_{\rm m}\left(k = \frac{\ell + 1/2}{\chi}, z(\chi)\right),
 \end{equation}
 %
-where we consider a flat universe from now on and the superscripts $i$ and $j$ denote the redshift bins used in the kernels. The Limber approximation is valid for $\ell \gtrsim 10$ \autocite{kilbingerPrecisionCosmicShear2017, lemosLimberflatsky2017} and allows to speed up computations, avoiding the evaluation of highly oscillatory integrands. As a result, whether we look at the field in Eq.~\eqref{eq:convergence_projected_final} or its angular power spectrum in Eq.~\eqref{eq:angular_power_spectrum_convergence}, we observe projection of the three-dimension matter density contrast. This shows that weak lensing studies require both a good estimate of the shape of galaxies, as well as their distribution in redshift. More details on redshift distribution estimation and calibration will be given in Sect.~\ref{sec: cosmic shear pipeline}. To illustrate the projection effect, Fig.~\ref{} shows lensing kernels for different redshift bins. The redshift bins are obtained from \cite{blanchardEuclidPreparationVII2020}, \textit{Euclid} forecast validation. We can see that the lensing kernels are broad and overlap significantly as the further away redshift bins integrate information down to lower redshifts. As a result, information contained in each redshift bins are redundant. Building deprojection methodologies to extract three-dimensional information from the observed projected fields is an active area of research in the field \autocite{simonRetrievingThreedimensionalMatter2012, simonKiDS1000DetectionDeviations2025}. A particular method, the \gls{bnt} transform, relies on transforming the lensing kernels to avoid overlapping redshift ranges in the projection \autocite{bernardeauCosmicShearFull2014}. In particular, this is useful to prevent scale mixing between the Fourier modes, $k$, and the projected multipoles, $\ell$ \autocite{guMitigatingNonlinearSystematics2025}.
+where we consider a flat universe from now on and the superscripts $i$ and $j$ denote the redshift bins used in the kernels. The Limber approximation is valid for $\ell \gtrsim 10$ \autocite{kilbingerPrecisionCosmicShear2017, lemosLimberflatsky2017} and allows to speed up computations, avoiding the evaluation of highly oscillatory integrands. As a result, whether we look at the field in Eq.~\eqref{eq:convergence_projected_final} or its angular power spectrum in Eq.~\eqref{eq:angular_power_spectrum_convergence}, we observe projection of the three-dimension matter density contrast. This shows that weak lensing studies require both a good estimate of the shape of galaxies, as well as their distribution in redshift. More details on redshift distribution estimation and calibration will be given in Sect.~\ref{sec: cosmic shear pipeline}. To illustrate the projection effect, Fig.~\ref{} shows lensing kernels for different redshift bins. The redshift bins are obtained from \cite{blanchardEuclidPreparationVII2020}, \textit{Euclid} forecast validation. We can see that the lensing kernels are broad and overlap significantly as the further away redshift bins integrate information down to lower redshifts. As a result, information contained in each redshift bins are redundant. Building deprojection methodologies to extract three-dimensional information from the observed projected fields is an active area of research in the field \autocite{simonRetrievingThreedimensionalMatter2012, simonKiDS1000DetectionDeviations2025}. A particular method, the \gls{bnt} transform, relies on transforming the lensing kernels to avoid overlapping redshift ranges in the projection \autocite{bernardeauCosmicShearFull2014}. In particular, this is useful to prevent scale mixing between the Fourier modes, $k$, and the projected multipoles, $\ell$ \autocite{guMitigatingNonlinearSystematics2025}. These methods will not be studied in detail in this thesis, but they provide a roadmap to explore the question of \emph{how to extract as much information as possible from the observed projected fields while being robust to the various systematics affecting the measurement}. In that regard, it is something to keep in mind when we will discuss various compression techniques in Sect.~\ref{sec: galaxy catalog information} and Chapt.~\ref{ch:stat_inference}.
 
+\SG{Add something in this section about E and B modes?}
 
 %-----------------------------------
 %	SECTION 
@@ -348,6 +349,39 @@ where we consider a flat universe from now on and the superscripts $i$ and $j$ d
 \section{Cosmic shear pipeline: from the pixels to the galaxy catalog}
 \label{sec: cosmic shear pipeline}
 
+The previous sections have described the theoretical tools used to model the weak lensing effect and how it relates to the underlying matter distribution. In this section, we highlight the complex data processing pipeline used to extract the weak lensing signal from images of the sky. We divide the pipeline in four main steps: Sect.~\ref{sec: image processing} presents the image processing steps, Sect.~\ref{sec: psf_estimation_and_shape_measurement} details the estimation of the \gls*{psf} and shape measurement methodologies, Sect.~\ref{sec:photometric_redshift_estimation} rapidly describes the estimation of photometric redshifts, and Sect.~\ref{sec: selecting_source_galaxies} discusses the selection of source galaxies and the calibrations performed before measuring the lensing signal. This section is not meant to give a precise description of the data processing pipeline. The goal is rather to give a general overview of the state-of-the-art regarding its key steps and highlight the main challenges. This type of pipeline reduces the information of the pixels to a galaxy catalog. Most science analyses, including the ones presented in this thesis, are performed on the galaxy catalog. A good understanding of the data processing pipeline is thus crucial to understand the strengths and limitations of the galaxy catalog. Figure~\ref{fig:cosmic_shear_pipeline} summarises the steps in the pipeline.
+
+\begin{figure}
+    \centering
+    \input{figures/chap2/cosmic_shear_pipeline.tex}
+    \caption{Summary of the main steps of a cosmic shear pipeline.}
+    \label{fig:cosmic_shear_pipeline}
+\end{figure}
+
+\subsection{Image processing}
+\label{sec: image processing}
+
+\subsubsection{Image reduction and coaddition}
+
+
+
+\subsubsection{Masking}
+
+\subsubsection{Object detection}
+
+\subsection{Point spread function estimation and shape measurement}
+\label{sec:psf_estimation_and_shape_measurement}
+
+\subsection{Photometric redshift estimation}
+\label{sec:photometric_redshift_estimation}
+
+\subsubsection{\gls*{som}}
+
+\subsubsection{Clustering redshifts}
+
+\subsection{Selection of source galaxies and calibration}
+\label{sec: selecting_source_galaxies}
+
 %-----------------------------------
 %	SECTION 
 %-----------------------------------
@@ -355,8 +389,23 @@ where we consider a flat universe from now on and the superscripts $i$ and $j$ d
 \section{Extracting information from the galaxy catalog}
 \label{sec: galaxy catalog information}
 
+The previous section has shown how pixel information is reduced to a catalog of galaxies with measured shapes and photometric redshifts. This section discusses how to extract cosmological information from this galaxy catalog.
+
+We note $\mathcal{G} = \{(\bs{n}_i, z_i, e_i)\}_{i=1}^N$ the galaxy catalog, where $\bs{n}_i$ is the unit vector pointing in the direction of the $i$-th galaxy, $z_i$ is its photometric redshift, and $e_i$ is its observed ellipticity. The information contained in $\mathcal{G}$ samples the shear field at the galaxy positions, $\{\bs{n}_i\}_{i=1}^N$. The number of galaxies in the catalog, $N$, is currently of the order of a few tens of millions and will reach a few billions with the so-called Stage-IV surveys (see Sect.~\ref{sec: stage_iv_surveys}). The information contained in $\mathcal{G}$ is difficult to extract due to the high-dimensionality of the problem and the presence of various sources of noise\footnote{for example, the shape noise $\sigma_e$ introduced in Sect.~\ref{sec: estimating shear from galaxies}, or the cosmic variance due to the finite size of the survey.}. The cosmological signal we are seeking is burried under this noise and summary statistics are useful tools to extract it with high \gls*{snr}. A summary statistic is a function of the data that reduces its dimensionality, and that we design to be sensitive to the cosmological parameters. Mathematically, let's denote $\bs{\theta}$ the cosmological parameters we want to constrain. The catalog of galaxy is then a realisation of an unknown random variable $\mathcal{G}_{\bs{\theta}} \sim P(\mathcal{G} | \bs{\theta})$ \SG{Shouldn't I put the joint here?}. We note $\mathcal{F}$ a summary statistic such that
+%
+\begin{equation}
+\label{eq:summary_statistic}
+    s = \mathcal{F}(\mathcal{G}_{\bs{\theta}}),
+\end{equation}
+%
+where $s$ is the summary statistic living in a lower-dimensional space than $\mathcal{G}_{\bs{\theta}}$ \SG{Check that the notations are consistent.}. Understanding the sensitivity of different summary statistics to systematic effects is one of the main question tackled in this thesis. In particular, the goal of the research presented here is to develop methodologies that allow to build summary statistics that are \emph{informative} and \emph{robust} to the spurious effects polluting the data. Indeed, ultimately Bayesian statistics tools, introduced in Chapt.~\ref{ch:stat_inference}, will be used to perform the inference of cosmological parameters from the summary statistic, $s$.
+
+In what follows, Sect.~\ref{sec: two-point statistics} sheds light on two-point statistics, which are the most commonly used summary statistics in weak lensing studies. Sect.~\ref{sec: higher-order_statistics} discusses the use of higher-order statistics to capture more information from the shear field. Sect.~\ref{sec: field_level_inference} presents field-level inference methodology as an alternative to summary statistics. Finally, Sect.~\ref{sec:systematic_effects_weak_lensing} details the main systematic effects affecting weak lensing measurements. We will discuss what are their known impact on the summary statistics.
+
 \subsection{Two-point statistics}
 \label{sec: two-point statistics}
+
+Two-point statistics are the most standard statistics used in weak lensing studies but they remain, nevertheless, complex to understand and to model. They are the first non-zero $n$-point statistics of the shear field, in a homogeneous universe. They are obtained by correlating the shear field/galaxy shapes at two different positions on the sky. We already inroduced the angular power spectrum of the shear field, $C_{\gamma \gamma}(\ell)$, in Sect.~\ref{sec:projected_probe}. It is the two-point statistic of the shear field in harmonic space. In configuration space, the two-point statistics are the so-called \emph{}
 
 \subsection{Higher-order statistics}
 \label{sec: higher-order_statistics}
@@ -374,3 +423,14 @@ where we consider a flat universe from now on and the superscripts $i$ and $j$ d
 \section{Wide photometric surveys for weak lensing studies}
 \label{sec: wide photometric survey}
 
+\subsection{Stage III surveys}
+\label{sec: stage_iii_surveys}
+
+\subsection{Stage IV surveys}
+\label{sec: stage_iv_surveys}
+
+\subsection{The \glsentrylong{unions}}
+\label{sec: unions}
+
+\subsection{\textit{Euclid} space mission}
+\label{sec: euclid}

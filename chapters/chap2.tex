@@ -405,7 +405,40 @@ In what follows, Sect.~\ref{sec: two-point statistics} sheds light on two-point 
 \subsection{Two-point statistics}
 \label{sec: two-point statistics}
 
-Two-point statistics are the most standard statistics used in weak lensing studies but they remain, nevertheless, complex to understand and to model. They are the first non-zero $n$-point statistics of the shear field, in a homogeneous universe. They are obtained by correlating the shear field/galaxy shapes at two different positions on the sky. We already inroduced the angular power spectrum of the shear field, $C_{\gamma \gamma}(\ell)$, in Sect.~\ref{sec:projected_probe}. It is the two-point statistic of the shear field in harmonic space. In configuration space, the two-point statistics are the so-called \emph{}
+Two-point statistics are the most standard statistics used in weak lensing studies but they remain, nevertheless, complex to understand and to model. They are the first non-zero $n$-point statistics of the shear field, in a homogeneous universe. They are obtained by correlating the shear field/galaxy shapes at two different positions on the sky.
+
+\subsubsection{Angular power spectrum and two-point correlation function}
+
+We already inroduced the angular power spectrum of the shear field, $C_{\gamma \gamma}(\ell)$, in Sect.~\ref{sec:projected_probe}. It is the two-point statistic of the shear field in harmonic space. In configuration space, the two-point statistics are the so-called \gls{2pcf} and are denoted by their parity-invariant components $\xi_+(\theta)$ and $\xi_-(\theta)$. They are defined as
+%
+\begin{equation}
+    \label{eq:2pcf}
+    \xi_\pm(\theta) = \langle e_t e_t \rangle(\theta) \pm \langle e_\times e_\times \rangle(\theta),
+\end{equation}
+%
+where $e_t$ and $e_\times$ are the tangential and cross components of the ellipticity. The detailed computations will be found in Chapt.~\ref{ch:galaxy-PSF correlations} and App.~\ref{}. The \gls*{2pcf} are related to the angular power spectrum by a Hankel transform as
+%
+\begin{equation}
+\label{eq:2pcf_power_spectrum_relation}
+    \xi_\pm(\theta) = \frac{1}{2\pi} \int_0^\infty d\ell \, \ell [C^{EE}_{\gamma \gamma}(\ell) \pm C^{BB}_{\gamma \gamma}(\ell)] J_{0/4}(\ell \theta),
+\end{equation}
+%
+where \SG{Add a section before and E and B modes in the angular power spectra} $J_0$ and $J_4$ are the Bessel functions of the first kind. What can be seen from Eq.~\eqref{eq:2pcf_power_spectrum_relation} is that the angular power spectrum and the \gls*{2pcf} capture the same amount of information. The question of how much information they capture and how it is used to obtain constraints on cosmology will be discussed, respectively, in Sect~\ref{sec: higher-order_statistics} and Chapt.~\ref{ch:stat_inference}. Despite that fact, the angular power spectra and \gls*{2pcf} can yield different constraints on cosmological parameters due to two effects
+%
+\begin{itemize}
+    \item Each multipole, $\ell$, and angular scale, $\theta$, carry information on the three-dimensional matter power spectrum weighting differently the physical scale, $k$. Knowing scale cuts are required to avoid modelling uncertainties, each statistics will be sensitive to different scales which could yield different constraints on cosmological parameters. In the context of the cosmological analysis of \gls*{unions}, the consistency of the constraints obtained from the angular power spectrum and the \gls*{2pcf} has been carefully checked with simulations (see Section~\ref{}).
+    \item The data is polluted by systematic effects that can alter differently the two statistics. For example, one can imagine that a systematic shape measurement error at a characteristic scale (the size of a CCD or of stars haloes) will create a well-located spurious signal in configuration space but a constant offset across multipoles. Reciprocally, a systematic pattern polluting the signal at the scale of the \gls{fov} would create a well-located spurious signal in harmonic space but a constant offset across angular scales sensitive to this multipole. In that regard, the comparison of the constraints obtained from the two statistics can be used as a diagnostic to identify the presence of systematic effects in the data.
+\end{itemize}
+%
+Hence, the use of both the angular power spectrum and the \gls*{2pcf} is complementary and useful to fully understand our datasets, especially as they suffer different difficulties regarding their measurement. To name a few, the measurement of the angular power spectrum on partial sky requires to estimate and invert a mixing matrix to account for the mode coupling induced by the mask, while the measurement of the \gls*{2pcf} does not naturally allow to separate the $E$ and the $B$ modes of the shear field.
+
+The work in this thesis has contributed to build comprehensive pictures of the surveys studied using configuration space and harmonic space estimators. Some of this effort will be presented in Chapt.~\ref{ch:UNIONS_cosmology} relying on the analysis of the \gls*{unions} data presented in \autocite{} \SG{Cite the paper splash of UNIONS}.
+
+\subsubsection{Decomposition of $E$ and $B$ modes in configuration space}
+
+Before discussing the limitations of two-point statistics and strategies to go beyond, we will introduce commonly used estimators to evaluate the significance of $B$-modes using the configuration space \gls*{2pcf}. In the two cases introduced in this section, the strategy is to integrate the \gls*{2pcf} with appropriate filter functions to build statistics that are sensitive to $E$ and $B$ modes separately. \SG{Say a word on how it mixes scale so make it difficult to interpret the contribution from systematics?}
+
+A first method relies on the so-called pure $E$ and $B$ mode decomposition of the \gls*{2pcf} \autocite{} \SG{Cite Schneider}. 
 
 \subsection{Higher-order statistics}
 \label{sec: higher-order_statistics}

@@ -340,7 +340,9 @@ A fundamental use of the weak lensing kernel is to compute the theoretical predi
 %
 where we consider a flat universe from now on and the superscripts $i$ and $j$ denote the redshift bins used in the kernels. The Limber approximation is valid for $\ell \gtrsim 10$ \autocite{kilbingerPrecisionCosmicShear2017, lemosLimberflatsky2017} and allows to speed up computations, avoiding the evaluation of highly oscillatory integrands. As a result, whether we look at the field in Eq.~\eqref{eq:convergence_projected_final} or its angular power spectrum in Eq.~\eqref{eq:angular_power_spectrum_convergence}, we observe projection of the three-dimension matter density contrast. This shows that weak lensing studies require both a good estimate of the shape of galaxies, as well as their distribution in redshift. More details on redshift distribution estimation and calibration will be given in Sect.~\ref{sec: cosmic shear pipeline}. To illustrate the projection effect, Fig.~\ref{} shows lensing kernels for different redshift bins. The redshift bins are obtained from \cite{blanchardEuclidPreparationVII2020}, \textit{Euclid} forecast validation. We can see that the lensing kernels are broad and overlap significantly as the further away redshift bins integrate information down to lower redshifts. As a result, information contained in each redshift bins are redundant. Building deprojection methodologies to extract three-dimensional information from the observed projected fields is an active area of research in the field \autocite{simonRetrievingThreedimensionalMatter2012, simonKiDS1000DetectionDeviations2025}. A particular method, the \gls{bnt} transform, relies on transforming the lensing kernels to avoid overlapping redshift ranges in the projection \autocite{bernardeauCosmicShearFull2014}. In particular, this is useful to prevent scale mixing between the Fourier modes, $k$, and the projected multipoles, $\ell$ \autocite{guMitigatingNonlinearSystematics2025}. These methods will not be studied in detail in this thesis, but they provide a roadmap to explore the question of \emph{how to extract as much information as possible from the observed projected fields while being robust to the various systematics affecting the measurement}. In that regard, it is something to keep in mind when we will discuss various compression techniques in Sect.~\ref{sec: galaxy catalog information} and Chapt.~\ref{ch:stat_inference}.
 
-\SG{Add something in this section about E and B modes?}
+\subsection{$E$- and $B$-modes of the shear field}
+
+
 
 %-----------------------------------
 %	SECTION 
@@ -385,11 +387,45 @@ The previous sections have described the theoretical tools used to model the wea
 %-----------------------------------
 %	SECTION 
 %-----------------------------------
+\section{Wide photometric surveys for weak lensing studies}
+\label{sec: wide photometric survey}
+
+As indicated in Sect.~\ref{sec: estimating shear from galaxies}, the measurement of weak lensing requires to average over a large number of galaxies, motivating cosmic shear experiments to go both wide and deep. Pioneer cosmic shear experiments in the early 2000s were mentioned in Sect.~\ref{sec: history_grav_lensing} and the technological develoments of large field of view cameras like the \emph{OmegaCAM} \autocite{kuijkenOmegaCAM16kx16kCCD2002}, \emph{MegaCam} \autocite{bouladeMegaCamNewCanadaFranceHawaii2003}, \emph{Hyper Suprime-Cam} \autocite{miyazakiHyperSuprimeCam2012}, or the \emph{Dark Energy Camera} \autocite{flaugherDarkEnergyCamera2015}. These cameras have pushed cosmic shear science to the next level, with the development of the so-called Stage III surveys described in Sect.~\ref{sec: stage_iii_surveys}. This thesis was written as next generation Stage IV surveys, started surveying the sky (see Sect.~\ref{sec: stage_iv_surveys}). Figure~\ref{fig:weak_lensing_landscape} summarises the lensing surveys landscape in a four-dimensional plot, showing the area, effective number density, PSF size, and photometric bands of the different surveys. We can see a clear trend towards wider and deeper surveys with better image quality. This thesis will provide a particular focus on the science performed with the \gls{unions} (see Sect.~\ref{sec: unions}) and the \textit{Euclid} space telescope (see Sect.~\ref{sec: euclid}).
+
+\begin{wrapfigure}{R}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap2/wright_lensing_surveys.png}
+    \caption{Distribution of the previous, ongoing and forthcoming weak lensing surveys across their technical specifications. Stage III surveys observe about a 100 million galaxies, while Stage IV surveys are expected to measure the shapes of a few billions of galaxies. Credit: \cite{wrightKiDSLegacyCosmologicalConstraints2025}}
+    \label{fig:weak_lensing_landscape} 
+\end{wrapfigure}
+
+\subsection{Stage III surveys}
+\label{sec: stage_iii_surveys}
+
+Stage III surveys are the third generation of lensing survey, observing an order of magnitude more galaxies than \gls*{cfhtlens} \autocite[][, see also Fig.~\ref{fig:weak_lensing_landscape}]{heymansCFHTLenSCanadaFranceHawaiiTelescope2012}. The spirit of this generation of surveys was to improve on the available methods at the time, explore new techniques, and understand the different systematic effects that can pollute the cosmic shear measurement. These surveys aim to constrain the growth of structure and the expansion history of the Universe, although they are not expected to detect evolving dark energy on their own. The main Stage III surveys are the \glsentrylong{des} \autocite{collaborationDarkEnergySurvey2016}, the \glsentrylong{hsc} survey \autocite{aiharaHyperSuprimeCamSSP2018}, the \glsentrylong{kids} \autocite{dejongKiloDegreeSurvey2013}, and the \glsentrylong{unions} \autocite{gwynUNIONSUltravioletNearInfrared2025}. They differ by their area, depth, and photometric band coverage, but all observe around 100 millions galaxies. The detailed technical specifications of each survey are given in Table~\ref{}.
+
+\gls*{des} and \gls*{kids} finalised their cosmic shear analysis the most recently \autocite{descollaborationDarkEnergySurvey2026,wrightKiDSLegacyCosmologicalConstraints2025}. These final analysis have built upon previous flagship releases with \gls*{des} Year 3 \autocite{amonDarkEnergySurvey2022} and \gls*{kids}-1000 \autocite{asgariKiDS1000CosmologyCosmic2021}. The \gls*{hsc} survey has released cosmic shear results obtained from the first year of data \autocite{hikageCosmologyCosmicShear2019} and first three years of data \autocite{dalalHyperSuprimeCamYear2023a,liHyperSuprimeCamYear2023}. A subset of the constraints on the growth of structures obtained from these surveys has been shown in Fig~\ref{fig:s8_tension}. The most recent constraints for each collaboration are $S_8 = 0.798^{+0.014}_{-0.015}$ for \gls*{des} Y6, $S_8 = 0.815^{+0.016}_{-0.021}$ for \gls*{kids}-Legacy, and $S_8 = 0.776^{+0.032}_{-0.033}$ for \gls*{hsc} Y3. The variability of the constraints between the different surveys could be attributed to statistical fluctuations, but the three surveys are located in the southern hemisphere with overlapping regions and are, thus, not fully independent (see Fig~\ref{}).
+
+The different collaborations have explored the impact of various systematic effects on their constraints, highlighting the complexity of the cosmic shear measurement. Interestingly, the three surveys have put the emphasis on different aspect of the cosmic shear analysis pipeline. For example, \gls*{des} has made a big effort on the calibration of shear and redshift distribution biases. In particular, the development of \texttt{Metacalibration} \autocite{huffMetacalibrationDirectSelfCalibration2017, sheldonPracticalWeaklensingShear2017} has been a milestone in the field, allowing to calibrate shear multiplicative biases directly from the data. Towards their Y6 analysis, \gls*{des} has upgrade \texttt{Metacalibration} to \texttt{Metadetection} \autocite{sheldonMitigatingSheardependentObject2020, sheldonMetadetectionWeakLensing2023}\footnote{the coadds were also improved using a cell-based method.}. This upgrade performs the object detection to sheared images of the sky to account for the multiplicative bias due to blending in the \texttt{Metacalibration} framework. \gls*{des} also made a big effort to calibrate the effect of blending on the redshift distribution estimation, relying on source injection \autocite{everettDarkEnergySurvey2022, anbajaganeDarkEnergySurvey2025} and image simulations \autocite{maubeckerTBD} in their redshift estimation and calibration pipeline \autocite[see Fig.1 of][]{yinDarkEnergySurvey2025}. This lead \gls*{des} to have an accurate control of the level of multiplicative bias \autocite{yamamotoDarkEnergySurvey2025}\footnote{It is worth mentionning that despite these improvements, \gls*{des} Y6 analysis discarded a redshift bin of the lens sample in their $3 \times 2$ point analysis due to ununderstood systematic effect in the redshift estimation \autocite{descollaborationDarkEnergySurvey2026}, highlighting again the complexity of this measurement.}.
+
+\subsection{Stage IV surveys}
+\label{sec: stage_iv_surveys}
+
+\subsection{The \glsentrylong{unions}}
+\label{sec: unions}
+
+\subsection{The \textit{Euclid} space mission}
+\label{sec: euclid}
+
+
+%-----------------------------------
+%	SECTION 
+%-----------------------------------
 
 \section{Extracting information from the galaxy catalog}
 \label{sec: galaxy catalog information}
 
-The previous section has shown how pixel information is reduced to a catalog of galaxies with measured shapes and photometric redshifts. This section discusses how to extract cosmological information from this galaxy catalog.
+Section~\ref{sec: cosmic shear pipeline} has shown how pixel information is reduced to a catalog of galaxies with measured shapes and photometric redshifts. This section discusses how to extract cosmological information from this galaxy catalog.
 
 We note $\mathcal{G} = \{(\bs{n}_i, z_i, e_i)\}_{i=1}^N$ the galaxy catalog, where $\bs{n}_i$ is the unit vector pointing in the direction of the $i$-th galaxy, $z_i$ is its photometric redshift, and $e_i$ is its observed ellipticity. The information contained in $\mathcal{G}$ samples the shear field at the galaxy positions, $\{\bs{n}_i\}_{i=1}^N$. The number of galaxies in the catalog, $N$, is currently of the order of a few tens of millions and will reach a few billions with the so-called Stage-IV surveys (see Sect.~\ref{sec: stage_iv_surveys}). The information contained in $\mathcal{G}$ is difficult to extract due to the high-dimensionality of the problem and the presence of various sources of noise\footnote{for example, the shape noise $\sigma_e$ introduced in Sect.~\ref{sec: estimating shear from galaxies}, or the cosmic variance due to the finite size of the survey.}. The cosmological signal we are seeking is burried under this noise and summary statistics are useful tools to extract it with high \gls*{snr}. A summary statistic is a function of the data that reduces its dimensionality, and that we design to be sensitive to the cosmological parameters. Mathematically, let's denote $\bs{\theta}$ the cosmological parameters we want to constrain. The catalog of galaxy is then a realisation of an unknown random variable $\mathcal{G}_{\bs{\theta}} \sim P(\mathcal{G} | \bs{\theta})$ \SG{Shouldn't I put the joint here?}. We note $\mathcal{F}$ a summary statistic such that
 %
@@ -432,13 +468,36 @@ where \SG{Add a section before and E and B modes in the angular power spectra} $
 %
 Hence, the use of both the angular power spectrum and the \gls*{2pcf} is complementary and useful to fully understand our datasets, especially as they suffer different difficulties regarding their measurement. To name a few, the measurement of the angular power spectrum on partial sky requires to estimate and invert a mixing matrix to account for the mode coupling induced by the mask, while the measurement of the \gls*{2pcf} does not naturally allow to separate the $E$ and the $B$ modes of the shear field.
 
-The work in this thesis has contributed to build comprehensive pictures of the surveys studied using configuration space and harmonic space estimators. Some of this effort will be presented in Chapt.~\ref{ch:UNIONS_cosmology} relying on the analysis of the \gls*{unions} data presented in \autocite{} \SG{Cite the paper splash of UNIONS}.
+The work in this thesis has contributed to build comprehensive pictures of the surveys studied using configuration space and harmonic space estimators \autocite{daleyetal}. Some of this effort will be presented in Chapt.~\ref{ch:UNIONS_cosmology} relying on the analysis of the \gls*{unions} data presented in \autocite{} \SG{Cite the paper splash of UNIONS}.
 
 \subsubsection{Decomposition of $E$ and $B$ modes in configuration space}
 
-Before discussing the limitations of two-point statistics and strategies to go beyond, we will introduce commonly used estimators to evaluate the significance of $B$-modes using the configuration space \gls*{2pcf}. In the two cases introduced in this section, the strategy is to integrate the \gls*{2pcf} with appropriate filter functions to build statistics that are sensitive to $E$ and $B$ modes separately. \SG{Say a word on how it mixes scale so make it difficult to interpret the contribution from systematics?}
+Before discussing the limitations of two-point statistics and strategies to go beyond, we will introduce commonly used estimators to evaluate the significance of $B$-modes using the configuration space \gls*{2pcf}. In the two cases introduced in this section, the strategy is to integrate the \gls*{2pcf} with appropriate filter functions to build statistics that are sensitive to $E$ and $B$ modes separately.
 
-A first method relies on the so-called pure $E$ and $B$ mode decomposition of the \gls*{2pcf} \autocite{} \SG{Cite Schneider}. 
+A first method relies on the so-called pure $E$ and $B$ mode decomposition of the \gls*{2pcf} \autocite{schneiderPuremodeCorrelationFunctions2022}. In that effort, we decompose the correlation function into
+%
+\begin{align}
+    \label{eq:pure_E_B_decomposition}
+    \begin{split}
+    \xi_+(\vartheta) &= \xi_+^{E}(\vartheta) + \xi_+^{B}(\vartheta) + \xi_+^{\rm amb}(\vartheta)\\
+    \xi_-(\vartheta) &= \xi_-^{E}(\vartheta) - \xi_-^{B}(\vartheta) + \xi_-^{\rm amb}(\vartheta)
+    \end{split}
+\end{align}
+%
+where $\xi_{\pm}^{E/B}(\vartheta)$ are the pure $E/B$ correlation functions and $\xi_{\pm}^{\rm amb}$ correspond to ambiguous modes. Ambiguous modes are contributions that cannot be uniquely associated to either $E$ or $B$ modes on a finite separation interval but can be caused by either of them. They occur because of the finite interval on which correlation functions can be measured due to, e.g., masking. The pure $E$ and $B$ correlation functions can be obtained from finely binned \gls*{2pcf} as
+%
+\begin{align}
+    \label{eq:pure_E_B_xi_+_E}
+    \xi_+^{E}(\vartheta) &= \frac 1 2 \left[\xi_+(\vartheta) + \xi_-(\vartheta) + \int_\vartheta^{\vartheta_{\rm max}} \frac{\rm d\theta}{\theta}\xi_-(\theta)\left(4 - \frac{12 \vartheta^2}{\theta^2} \right) \right] \nonumber \\
+    &- \frac 1 2 \left[S_+(\vartheta) + S_-(\vartheta) \right],\\
+    \xi_+^{B}(\vartheta) &= \frac 1 2 \left[\xi_+(\vartheta) - \xi_-(\vartheta) - \int_\vartheta^{\vartheta_{\rm max}} \frac{\rm d\theta}{\theta}\xi_-(\theta)\left(4 - \frac{12 \vartheta^2}{\theta^2} \right) \right] \nonumber \\
+    &- \frac 1 2 \left[S_+(\vartheta) - S_-(\vartheta) \right],\\
+    \xi_-^{E}(\vartheta) &= \frac 1 2 \left[\xi_+(\vartheta) + \xi_-(\vartheta) + \int_{\vartheta_{\rm min}}^\vartheta \frac{\rm d \theta \theta}{\vartheta^2} \xi_+(\vartheta) \left(4 - \frac{12 \theta^2}{\vartheta^2} \right) \right] \nonumber\\
+    &- \frac 1 2 \left[V_+(\vartheta) + V_-(\vartheta) \right],\\
+    \xi_-^{B}(\vartheta) &= \frac 1 2 \left[\xi_+(\vartheta) - \xi_-(\vartheta) + \int_{\vartheta_{\rm min}}^{\vartheta} \frac{\rm d \theta \theta}{\vartheta^2} \xi_-(\vartheta) \left(4 - \frac{12 \theta^2}{\vartheta^2} \right) \right] \nonumber \\
+    &- \frac 1 2 \left[V_+(\vartheta) - V_-(\vartheta) \right],
+\end{align}
+where $S_\pm(\vartheta)$ and $V_\pm(\vartheta)$ correspond to the contributions of the ambiguous modes. More precisely, $\xi_+^{\rm amb}(\vartheta) = S_+(\vartheta)$ and $\xi_-^{\rm amb}(\vartheta) = V_-(\vartheta)$, from combining Eqs.~\eqref{eq:pure_E_B_xi_+_E} and identifying the mabiguous modes in Eqs.~\eqref{eq:pure_E_B_decomposition}.
 
 \subsection{Higher-order statistics}
 \label{sec: higher-order_statistics}
@@ -449,21 +508,3 @@ A first method relies on the so-called pure $E$ and $B$ mode decomposition of th
 \subsection{Systematic effects in weak lensing measurements}
 \label{sec:systematic_effects_weak_lensing}
 
-
-%-----------------------------------
-%	SECTION 
-%-----------------------------------
-\section{Wide photometric surveys for weak lensing studies}
-\label{sec: wide photometric survey}
-
-\subsection{Stage III surveys}
-\label{sec: stage_iii_surveys}
-
-\subsection{Stage IV surveys}
-\label{sec: stage_iv_surveys}
-
-\subsection{The \glsentrylong{unions}}
-\label{sec: unions}
-
-\subsection{\textit{Euclid} space mission}
-\label{sec: euclid}

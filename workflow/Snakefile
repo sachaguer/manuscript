@@ -10,13 +10,15 @@ rule all:
         "figures/chap1/pm_simulation_vs_lpt_power_spectrum.pdf"
         "figures/chap1/non_linear_power_spectrum.pdf",
         "figures/chap1/hydro_dmo_ratio_flamingo.pdf",
-        "figures/chap1/S8_tension.pdf"
-        "figures/chap2/shear_spin_two.pdf"
+        "figures/chap1/S8_tension.pdf",
+        "figures/chap2/shear_spin_two.pdf",
+        "figures/chap4/corr_tau_{version}.pdf"
     log:
         "logs/all.txt"
 
 # Compute rules
 include: "./chap1.smk"
 include: "./chap2.smk"
+include: "./chap4.sml"
 
 

@@ -12,13 +12,25 @@ rule all:
         "figures/chap1/hydro_dmo_ratio_flamingo.pdf",
         "figures/chap1/S8_tension.pdf",
         "figures/chap2/shear_spin_two.pdf",
-        "figures/chap4/corr_tau_{version}.pdf"
+        "figures/chap4/corr_tau_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/diag_cov_tau_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/contours_lq_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/xi_sys_lq_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/best_fit_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/dependency_alpha_beta_eta.pdf",
+        "figures/chap4/contours_emcee_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/xi_sys_emcee_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/lq_vs_emcee_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/xi_sys_lq_vs_emcee_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/sample_new_tau.pdf",
+        "figures/chap4/contours_new_tau.pdf",
+        "figures/chap4/xi_sys_new_tau.pdf"
     log:
         "logs/all.txt"
 
 # Compute rules
 include: "./chap1.smk"
 include: "./chap2.smk"
-include: "./chap4.sml"
+include: "./chap4.smk"
 
 

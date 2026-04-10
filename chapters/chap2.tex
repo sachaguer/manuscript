@@ -547,9 +547,26 @@ The VIS instrument is built to meet the requirement of a high-accuracy cosmic sh
 
 The NISP provides multiband photometry and slitless grism spectroscopy in the wavelength range 920--2020 nm. NISP has a common optics and detector system for its photometric and spectroscopic channels, with respective filters and grisms in two wheels. The \gls{fpa} consists of a $4 \times 4$ grid of detectors with $2048 \times 2048$ pixels. The work presented in this thesis neither need a good understanding nor can provide feedback to understand instrumental systematic effects of the NISP instrument, as it will be mostly focusing on galaxy shape measurement done on the VIS exposures. It is worth noting that understanding instrumental systematic effects of the NISP instrument remains crucial for weak lensing science as the near-infrared photometry is used to estimate and calibrate the photometric redshifts.
 
-Figure~\ref{} shows two images of the same field observed from the ground (\textit{left panel}, obtained with \gls*{unions} data) and from \textit{Euclid} space-based observations (\textit{right panel}). The reader can appreciate the excellent image quality of \textit{Euclid} that approach the resolution of the \gls{hst} while being able to efficiently scan the sky thanks to its wide \gls*{fov}. This image quality is the starting point to extract the cosmological information required to put stringent constraints on the growth of structures and on the evolution of dark energy. These constraints are derived from images and spectra using different cosmological probes. The main probe of \textit{Euclid} is \emph{weak gravitational lensing}, already widely introduced in this Chapter. The high complementarity of weak gravitational lensing with \emph{galaxy clustering} allows to further constrain cosmology in the so-called \emph{$3 \times 2$ point} analysis, combining cosmic shear, photometric galaxy clustering and galaxy-galaxy lensing. The slitless spectroscopy of \textit{Euclid} is used to measure the \gls*{bao} scale using \emph{spectroscopic galaxy clustering}. The work in this thesis focuses on the quality assessment and development of cosmic shear analysis, but this ultimately contributes to building better $3 \times 2$ point pipelines.
+Figure~\ref{fig:euclid_vs_unions_image} shows two images of the same field observed from the ground (\textit{left panel}, obtained with \gls*{unions} data) and from \textit{Euclid} space-based observations (\textit{right panel}). The reader can appreciate the excellent image quality of \textit{Euclid} that approach the resolution of the \gls{hst} while being able to efficiently scan the sky thanks to its wide \gls*{fov}. This image quality is the starting point to extract the cosmological information required to put stringent constraints on the growth of structures and on the evolution of dark energy. These constraints are derived from images and spectra using different cosmological probes. The main probe of \textit{Euclid} is \emph{weak gravitational lensing}, already widely introduced in this Chapter. The high complementarity of weak gravitational lensing with \emph{galaxy clustering} allows to further constrain cosmology in the so-called \emph{$3 \times 2$ point} analysis, combining cosmic shear, photometric galaxy clustering and galaxy-galaxy lensing. The slitless spectroscopy of \textit{Euclid} is used to measure the \gls*{bao} scale using \emph{spectroscopic galaxy clustering}. The work in this thesis focuses on the quality assessment and development of cosmic shear analysis, but this ultimately contributes to building better $3 \times 2$ point pipelines.
 
 \textit{Euclid} requirements target a \gls*{fom} by primary probes larger than 400 on the dark energy equation of state \autocite{laureijsEuclidDefinitionStudy2011}. This criteria can be backpropagated into stringent requirements on the instrumental design, described above, but also on biases related to systematic effects. This puts stringent constraints on the level of control of \gls*{psf} systematic effects and on the accuracy of photometric redshift estimation.
+
+\begin{figure}
+    \begin{minipage}{0.3\textwidth}
+        \includegraphics[width=\textwidth]{figures/chap2/EDFN_unions.pdf}
+    
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.3\textwidth}
+        \includegraphics[width=\textwidth]{figures/chap2/EDFN_euclid.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.3\textwidth}
+        \includegraphics[width=\textwidth]{figures/chap2/EDFN_euclid_VIS.pdf}
+    \end{minipage}
+    \caption{Cutout of the same field observed from the ground with \gls*{unions} (\textit{left panel}) and from space with \textit{Euclid}. \textit{Middle panel} shows the full \textit{Euclid} image, while \textit{right panel} shows the VIS image only.}
+    \label{fig:euclid_vs_unions_image}
+\end{figure}
 
 %-----------------------------------
 

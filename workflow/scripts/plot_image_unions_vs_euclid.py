@@ -210,9 +210,10 @@ fig = plt.figure(figsize=( 16,  16 ))  # Adjust size as needed
 ax = fig.add_subplot(1, 1, 1, projection = euclid_VIS_wcs )
 
 ax.imshow( euclid_image , origin='lower')
-ax.set_title(r'\textit{Euclid} VIS-$YH$')
-ax.set_xlabel('Right Ascension', fontsize=15)
-ax.set_ylabel('Declination', fontsize=15)
+ax.set_title(r'\textit{Euclid} VIS-$YH$', fontsize=60)
+ax.set_xlabel('Right Ascension', fontsize=60)
+ax.set_ylabel('Declination', fontsize=60)
+ax.tick_params(axis='both', which='major', labelsize=60)
 
 plt.tight_layout()
 # sometimes it does not display properly, so we can save and look at the png
@@ -224,10 +225,10 @@ fig = plt.figure(figsize=( 16,  16 ))  # Adjust size as needed
 ax = fig.add_subplot(1, 1, 1, projection = euclid_VIS_wcs )
 
 ax.imshow( b_scaled , origin='lower', cmap='gray')
-ax.set_title(r'\textit{Euclid} VIS')
-ax.set_xlabel('Right Ascension', fontsize=15)
-ax.set_ylabel('Declination', fontsize=15)
-
+ax.set_title(r'\textit{Euclid} VIS', fontsize=60)
+ax.set_xlabel('Right Ascension', fontsize=60)
+ax.set_ylabel('Declination', fontsize=60)
+ax.tick_params(axis='both', which='major', labelsize=60)
 plt.tight_layout()
 # sometimes it does not display properly, so we can save and look at the png
 plt.savefig('figures/chap2/EDFN_euclid_VIS.pdf')
@@ -277,9 +278,10 @@ fig = plt.figure(figsize=( 16,  16 ))  # Adjust size as needed
 ax = fig.add_subplot(1, 1, 1, projection = unions_wcs )
 
 ax.imshow( unions_image , origin='lower')
-ax.set_title(r'UNIONS $irg$-bands', fontsize=20)
-ax.set_xlabel('Right Ascension', fontsize=15)
-ax.set_ylabel('Declination', fontsize=15)
+ax.set_title(r'UNIONS $irg$-bands', fontsize=60)
+ax.set_xlabel('Right Ascension', fontsize=60)
+ax.set_ylabel('Declination', fontsize=60)
+ax.tick_params(axis='both', which='major', labelsize=60)
 
 plt.tight_layout()
 # sometimes it does not display properly, so we can save and look at the png
@@ -292,9 +294,10 @@ fig = plt.figure(figsize=( 16,  16 ))  # Adjust size as needed
 ax = fig.add_subplot(1, 1, 1, projection = unions_wcs )
 
 ax.imshow( g_scaled , origin='lower', cmap='gray')
-ax.set_title('UNIONS MEGACAM $r$-band', fontsize=20)
-ax.set_xlabel('Right Ascension', fontsize=15)
-ax.set_ylabel('Declination', fontsize=15)
+ax.set_title('UNIONS MEGACAM $r$-band', fontsize=60)
+ax.set_xlabel('Right Ascension', fontsize=60)
+ax.set_ylabel('Declination', fontsize=60)
+ax.tick_params(axis='both', which='major', labelsize=60)
 
 plt.tight_layout()
 # sometimes it does not display properly, so we can save and look at the png

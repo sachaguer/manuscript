@@ -1,0 +1,47 @@
+\begin{tikzpicture}
+    % E/B mode illustration: four panels (E+, E-, B+, B-)
+    \tikzset{stick/.style={line width=1.2pt, cap=round}}
+    \def\len{0.35} % length of each headless line
+    % draw a small grid of sticks around a center (cx,cy)
+    \newcommand{\drawmode}[4]{% mode, sign, cx, cy
+        \def\mode{#1}\def\sign{#2}\def\cx{#3}\def\cy{#4}
+        % small radial rings
+        \foreach \r in {0.8}{
+            \foreach \t in {0,30,...,330}{
+                % position of the stick
+                \pgfmathsetmacro{\x}{\cx+\r*cos(\t)}
+                \pgfmathsetmacro{\y}{\cy+\r*sin(\t)}
+                % angle from center to point is \t (degrees)
+                % base orientation: pointing toward center = \t+180
+                \ifnum`#1=`E
+                    \ifnum\sign=1
+                        \pgfmathsetmacro{\phi}{\t+270} % E+
+                    \else
+                        \pgfmathsetmacro{\phi}{\t+180} % E- (rotated 90)
+                    \fi
+                \else % B mode
+                    \ifnum\sign=1
+                        \pgfmathsetmacro{\phi}{\t+180+45} % B+
+                    \else
+                        \pgfmathsetmacro{\phi}{\t+180-45} % B-
+                    \fi
+                \fi
+                % set color by mode
+                \ifnum`#1=`E \def\col{blue}\else\def\col{red}\fi
+                % compute displacement
+                \pgfmathsetmacro{\dx}{\len*cos(\phi)}
+                \pgfmathsetmacro{\dy}{\len*sin(\phi)}
+                \draw[stick, draw=\col] (\x-\dx/2,\y-\dy/2) -- ({\x+\dx/2},{\y+\dy/2});
+            }
+        }
+        % center marker and label
+        \fill[black] (\cx,\cy) circle (0.06);
+        \node[font=\small, align=center] at (\cx,{\cy+1.30}) {$#1$\ \ifnum#2=1 $>0$\else $<0$\fi};
+    }
+
+    % Panels: positions chosen to fit in the picture
+    \drawmode{E}{1}{-2.6}{2.0}
+    \drawmode{E}{0}{-2.6}{-1.6}
+    \drawmode{B}{1}{2.6}{2.0}
+    \drawmode{B}{0}{2.6}{-1.6}
+\end{tikzpicture}

@@ -24,11 +24,11 @@
     \node (photoz_est) at (-3, -\height){\includegraphics[width=25mm]{figures/chap2/photoz_estimation.png}};
     \node[label, anchor=south] at (photoz_est.north) {Photo-$z$ estimation};
 
-    \node (Sample selection) at (-8, -4.5*\height){}
-    \node[label, anchor=south] at (Sample selection.north) {Sample selection};
+    %\node (Sample selection) at (-8, -4.5*\height){}
+    %\node[label, anchor=south] at (Sample selection.north) {Sample selection};
 
-    %\node (calibration) at (-5, -\height){};
-    %\node[label, anchor=south] at (calibration.north) {Shape and photo-$z$ calibration};
+    \node (calibration) at (-5, -5*\height){\includegraphics[width=30mm]{figures/chap2/histogram_response_v146.pdf}};
+    \node[label, anchor=south] at (calibration.north) {Shape and photo-$z$ calibration};
 
     \draw[->] (Raw_im.east) -- (Reduced_im.west);
     \draw[->] (Reduced_im.east) -- (Masking.west);
@@ -37,6 +37,6 @@
     \draw[->] (psf_est.west) -- (psf_val.east);
     \draw[->] (psf_val.west) -- (shape_meas.east);
     \draw[->] (3, -\height) -- (photoz_est.east);
-    %\draw[->] (photoz_est.west) -- (-9, -\height) -- (-9, -5\height) -- (calibration.west);
-    %\draw[->] (shape_meas.west) -- (-9, -3*\height) -- (-9, -5*\height) -- (calibration.west);
+    \draw[->] (photoz_est.west) -- (-9, -\height) -- (-9, -5*\height) -- (calibration.west);
+    \draw[->] (shape_meas.west) -- (-9, -3*\height) -- (-9, -5*\height) -- (calibration.west);
 \end{tikzpicture} 

@@ -1,25 +1,42 @@
 \begin{tikzpicture}[scale=1.2, font=\small, node distance={40mm}, thick, main/.style = {draw, rectangle, minimum size=7mm, text centered}, label/.style = {align=center, text width=30mm}]
     \pgfmathsetmacro{\height}{1.8}
-    \node[main] (Parameters) at (-9,\height){Parameters $\theta$}; 
-    
-    \node (Observation) at (-9,-\height){\includegraphics[width=30mm]{figures/chap2/gravitational_lensing.png}};
-    \node[label, anchor=north] at (Observation.south) {UNIONS-like Observation $x$};
-    
-    \node (Compressed) at (-5,-\height){};
-    \node[label, anchor=north] at (Compressed.south) {Compressed data $t = \mathcal{F}(x)$};
-    \node[label, anchor=south] at (Compressed.north) {CNN};
-    
-    \node (NDE) at (0,0){};
-    \node[label, anchor=south] at (NDE.north) {Normalizing Flow (NLE, NPE)};
-    
-    \node[main, text width=25mm] (Posterior) [right of=NDE]{Posterior $p(\theta | t_{obs}, M)$}; 
-    \node[main] (UNIONS) at (3.34,-\height){UNIONS data}; 
-    % \node[main, below of = Posterior] (UNIONS) {UNIONS data}; 
-    
-    \draw[->] (Parameters.east) -- (-2.5,\height) -- (-2.5, 0) -- (NDE.west);
-    \draw[->] (Observation.east) -- (Compressed.west);
-    \draw[->] (Parameters.south) -- (Observation.north) node [pos=0.5, right] {Simulation} ;
-    \draw[->] (Compressed.east) -- (-2.5,-\height) -- (-2.5, 0) -- (NDE.west);
-    \draw[->] (NDE.east) -- (Posterior.west);
-    \draw[->] (UNIONS.north) -- (Posterior.south);
+    \node (Raw_im) at (-9,\height){\includegraphics[width=30mm]{figures/chap2/raw_image.jpg}}; 
+    \node[label, anchor=south] at (Raw_im.north) {Raw images};
+
+    \node (Reduced_im) at (-5,\height){\includegraphics[width=30mm]{figures/chap2/EDFN_euclid.pdf}};
+    \node[label, anchor=south] at (Reduced_im.north) {Reduced images};
+
+    \node (Masking) at (-1,\height){\includegraphics[width=20mm]{figures/chap2/masking.png}};
+    \node[label, anchor=south] at (Masking.north) {Masking};
+
+    \node (source_det) at (3,\height){\includegraphics[width=30mm]{figures/chap2/Detection_image.png}};
+    \node[label, anchor=south] at (source_det.north) {Source detection and photometry};
+
+    \node (psf_est) at (1, -3*\height){\includegraphics[width=20mm]{figures/chap2/psf_illustration.png}};
+    \node[label, anchor=south] at (psf_est.north) {\gls*{psf} estimation};
+
+    \node (psf_val) at (-3, -3*\height){\includegraphics[width=20mm]{figures/chap2/focal_plane_e1.png}};
+    \node[label, anchor=south] at (psf_val.north) {\gls*{psf} validation};
+
+    \node (shape_meas) at (-7, -3*\height){\includegraphics[width=20mm]{figures/chap2/conv1.png}};
+    \node[label, anchor=south] at (shape_meas.north) {Shape measurement};
+
+    \node (photoz_est) at (-3, -\height){\includegraphics[width=25mm]{figures/chap2/photoz_estimation.png}};
+    \node[label, anchor=south] at (photoz_est.north) {Photo-$z$ estimation};
+
+    \node (Sample selection) at (-8, -4.5*\height){}
+    \node[label, anchor=south] at (Sample selection.north) {Sample selection};
+
+    %\node (calibration) at (-5, -\height){};
+    %\node[label, anchor=south] at (calibration.north) {Shape and photo-$z$ calibration};
+
+    \draw[->] (Raw_im.east) -- (Reduced_im.west);
+    \draw[->] (Reduced_im.east) -- (Masking.west);
+    \draw[->] (Masking.east) -- (source_det.west);
+    \draw[->] (source_det.south) -- (3, -3*\height) -- (psf_est.east);
+    \draw[->] (psf_est.west) -- (psf_val.east);
+    \draw[->] (psf_val.west) -- (shape_meas.east);
+    \draw[->] (3, -\height) -- (photoz_est.east);
+    %\draw[->] (photoz_est.west) -- (-9, -\height) -- (-9, -5\height) -- (calibration.west);
+    %\draw[->] (shape_meas.west) -- (-9, -3*\height) -- (-9, -5*\height) -- (calibration.west);
 \end{tikzpicture} 

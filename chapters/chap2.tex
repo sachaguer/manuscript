@@ -372,7 +372,13 @@ The previous sections have described the theoretical tools used to model the wea
 
 \subsubsection{Image reduction and coaddition}
 
-
+After a pointing, the collected image is polluted by various instrumental effects degrading the image quality. Essentially, the counts are not directly proportional to the flux incident on the detector.The collected raw images first need to be post-processed to correct for these effects. This step is called \emph{image reduction}. These steps are common to space- and ground-based experiments but the low background and the space weather make some effects more important for experiments like \textit{Euclid} \autocite{cuillandreEuclidEarlyRelease2025}. The main steps of image reduction are the following:
+\begin{itemize}
+    \item \textbf{Overscan correction}:
+    \item \textbf{Bias subtraction}: 
+    \item \textbf{Dark current subtraction}:
+    \item \textbf{Flat-field correction}:
+\end{itemize}
 
 \subsubsection{Masking}
 

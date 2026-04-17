@@ -24,12 +24,26 @@
     \node (photoz_est) at (-3, -\height){\includegraphics[width=25mm]{figures/chap2/photoz_estimation.png}};
     \node[label, anchor=south] at (photoz_est.north) {Photo-$z$ estimation};
 
-    %\node (Sample selection) at (-8, -4.5*\height){}
-    %\node[label, anchor=south] at (Sample selection.north) {Sample selection};
+    \node[rotate=90] at (-9.2, -2*\height) {Sample selection};
 
-    \node (calibration) at (-5, -5*\height){\includegraphics[width=30mm]{figures/chap2/histogram_response_v146.pdf}};
-    \node[label, anchor=south] at (calibration.north) {Shape and photo-$z$ calibration};
+    \node (calibration) at (-9, -5*\height){\includegraphics[width=30mm]{figures/chap2/histogram_response_v146.pdf}};
+    \node[label, anchor=north] at (calibration.south) {Shape and photo-$z$ calibration};
 
+    \node (Science product) at (-3, -5*\height){\includegraphics[width=30mm]{figures/chap2/sky_map_kappaE_healpix.pdf}};
+    \node[label, anchor=north] at (Science product.south) {Science products};
+
+    \node (inference) at (3, -5*\height){\includegraphics[width=30mm]{figures/chap2/contours_OMEGA_M_S8_2D_weak_lensing_all_surveys.pdf}};
+    \node[label, anchor=north] at (inference.south) {Cosmological inference};
+
+    \node[red,font=\Large] at (3.5, -4.3*\height) {Catalog level};
+    \node[green!50!black,font=\Large] at (3.5, -3.7*\height) {Image level};
+
+    \node[purple,font=\Large] at (-7, 2.5*\height) {\textit{Euclid} LE1};
+    \node[purple,font=\Large] at (-7, -0.5*\height) {\textit{Euclid} LE2};
+    \node[purple,font=\Large] at (-7, -4.3*\height) {\textit{Euclid} LE3};
+
+    \draw[dashed] (-10.5, -4*\height) -- (5.5, -4*\height);
+    \draw[dashed] (-10.5, 0.25*\height) -- (5.5, 0.25*\height);
     \draw[->] (Raw_im.east) -- (Reduced_im.west);
     \draw[->] (Reduced_im.east) -- (Masking.west);
     \draw[->] (Masking.east) -- (source_det.west);
@@ -37,6 +51,8 @@
     \draw[->] (psf_est.west) -- (psf_val.east);
     \draw[->] (psf_val.west) -- (shape_meas.east);
     \draw[->] (3, -\height) -- (photoz_est.east);
-    \draw[->] (photoz_est.west) -- (-9, -\height) -- (-9, -5*\height) -- (calibration.west);
-    \draw[->] (shape_meas.west) -- (-9, -3*\height) -- (-9, -5*\height) -- (calibration.west);
+    \draw[->] (photoz_est.west) -- (-9, -\height) -- (calibration.north);
+    \draw[->] (shape_meas.west) -- (-9, -3*\height) -- (calibration.north);
+    \draw[->] (calibration.east) -- (Science product.west);
+    \draw[->] (Science product.east) -- (inference.west);
 \end{tikzpicture} 

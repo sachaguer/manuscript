@@ -7,7 +7,7 @@ rule all:
         "figures/chap1/power_spectrum_eulerian_pt.pdf",
         "figures/chap1/pm_simulation_vs_lpt.pdf",
         "figures/chap1/transfer_function_and_growth.pdf",
-        "figures/chap1/pm_simulation_vs_lpt_power_spectrum.pdf"
+        "figures/chap1/pm_simulation_vs_lpt_power_spectrum.pdf",
         "figures/chap1/non_linear_power_spectrum.pdf",
         "figures/chap1/hydro_dmo_ratio_flamingo.pdf",
         "figures/chap1/S8_tension.pdf",
@@ -15,7 +15,8 @@ rule all:
         "figures/chap2/EDFN_unions.pdf",
         "figures/chap2/EDFN_unions_megacam.pdf",
         "figures/chap2/EDFN_euclid_VIS.pdf",
-        "figures/chap2/EDFN_euclid.pdf"
+        "figures/chap2/EDFN_euclid.pdf",
+        "figures/chap2/C_ell_derivative.pdf",
         "figures/chap4/corr_tau_SP_v1.3_LFmask_8k.pdf",
         "figures/chap4/diag_cov_tau_SP_v1.3_LFmask_8k.pdf",
         "figures/chap4/contours_lq_SP_v1.3_LFmask_8k.pdf",

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.2, font=\small, node distance={40mm}, thick, main/.style = {draw, rectangle, minimum size=7mm, text centered}, label/.style = {align=center, text width=30mm}]
+    \pgfmathsetmacro{\height}{1.8}
+
+    % Create the nodes for each B-mode estimator
+    \node[main] (2PCF) at (-9, \height){\gls*{2pcf} $\xi_\pm(\vartheta)$};
+
+    \node[main] (Cell) at (0, \height){Angular power spectrum $C_\ell$};
+
+    \node[main] (pure_EB) at (-9, -\height){Pure $E/B$ correlation functions $\xi_\pm^{E/B}(\vartheta)$};
+
+    \node[main] (COSEBIs) at (0, -\height){\gls*{cosebis} $E_n$ and $B_n$};
+
+    % Draw the relations between the estimators
+    \draw[<->] (2PCF) -- (Cell) node[midway, above] {Hankel transform};
+    \draw[<->] (2PCF) -- (pure_EB) node[midway, left] {Pure mode decomposition};
+    \draw[<-] (pure_EB) -- (COSEBIs) node[midway, above] {Reconstruction from $E/B_n$};
+    \draw[->] (2PCF) -- (COSEBIs) node[midway, above, rotate=-21.8] {Projection on $T_{\pm n}(\vartheta)$};
+    \draw[->] (Cell) -- (COSEBIs) node[midway, right] {Projection on $W_n(\ell)$};
+\end{tikzpicture} 

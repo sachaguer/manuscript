@@ -224,6 +224,24 @@
   file = {/home/sacha/Zotero/storage/A2MX9H4U/Allys et al. - 2020 - New interpretable statistics for large-scale structure analysis and generation.pdf;/home/sacha/Zotero/storage/PQCFSCTC/PhysRevD.102.html}
 }
 
+@article{almosallamSparseGaussianProcess2016,
+  title = {A Sparse {{Gaussian}} Process Framework for Photometric Redshift Estimation},
+  author = {Almosallam, Ibrahim A. and Lindsay, Sam N. and Jarvis, Matt J. and Roberts, Stephen J.},
+  date = {2016-01-01},
+  journaltitle = {Monthly Notices of the Royal Astronomical Society},
+  volume = {455},
+  pages = {2387--2401},
+  publisher = {OUP},
+  issn = {0035-8711},
+  doi = {10.1093/mnras/stv2425},
+  url = {https://ui.adsabs.harvard.edu/abs/2016MNRAS.455.2387A},
+  urldate = {2026-04-28},
+  abstract = {Accurate photometric redshifts are a lynchpin for many future experiments to pin down the cosmological model and for studies of galaxy evolution. In this study, a novel sparse regression framework for photometric redshift estimation is presented. Synthetic data set simulating the Euclid survey and real data from SDSS DR12 are used to train and test the proposed models. We show that approaches which include careful data preparation and model design offer a significant improvement in comparison with several competing machine learning algorithms. Standard implementations of most regression algorithms use the minimization of the sum of squared errors as the objective function. For redshift inference, this induces a bias in the posterior mean of the output distribution, which can be problematic. In this paper, we directly minimize the target metric ∆z = (zs - zp)/(1 + zs) and address the bias problem via a distribution-based weighting scheme, incorporated as part of the optimization objective. The results are compared with other machine learning algorithms in the field such as artificial neural networks (ANN), Gaussian processes (GPs) and sparse GPs. The proposed framework reaches a mean absolute ∆z = 0.0026(1 + zs), over the redshift range of 0 ≤ zs ≤ 2 on the simulated data, and ∆z = 0.0178(1 + zs) over the entire redshift range on the SDSS DR12 survey, outperforming the standard ANNz used in the literature. We also investigate how the relative size of the training sample affects the photometric redshift accuracy. We find that a training sample of {$>$}30 per cent of total sample size, provides little additional constraint on the photometric redshifts, and note that our GP formalism strongly outperforms ANNz in the sparse data regime for the simulated data set.},
+  keywords = {Astrophysics of Galaxies,Computer Vision and Pattern Recognition,galaxies: distances and redshifts,Instrumentation and Methods for Astrophysics,methods: data analysis},
+  annotation = {ADS Bibcode: 2016MNRAS.455.2387A},
+  file = {/home/sacha/Zotero/storage/9Z7QGCZN/Almosallam et al. - 2016 - A sparse Gaussian process framework for photometric redshift estimation.pdf}
+}
+
 @article{amonConsistentLensingClustering2023,
   title = {Consistent Lensing and Clustering in a Low-{{S8 Universe}} with {{BOSS}}, {{DES Year}} 3, {{HSC Year}} 1, and {{KiDS-1000}}},
   author = {Amon, A. and Robertson, N. C. and Miyatake, H. and Heymans, C. and White, M. and DeRose, J. and Yuan, S. and Wechsler, R. H. and Varga, T. N. and Bocquet, S. and Dvornik, A. and More, S. and Ross, A. J. and Hoekstra, H. and Alarcon, A. and Asgari, M. and Blazek, J. and Campos, A. and Chen, R. and Choi, A. and Crocce, M. and Diehl, H. T. and Doux, C. and Eckert, K. and Elvin-Poole, J. and Everett, S. and Ferté, A. and Gatti, M. and Giannini, G. and Gruen, D. and Gruendl, R. A. and Hartley, W. G. and Herner, K. and Hildebrandt, H. and Huang, S. and Huff, E. M. and Joachimi, B. and Lee, S. and MacCrann, N. and Myles, J. and Navarro-Alsina, A. and Nishimichi, T. and Prat, J. and Secco, L. F. and Sevilla-Noarbe, I. and Sheldon, E. and Shin, T. and Tröster, T. and Troxel, M. A. and Tutusaus, I. and Wright, A. H. and Yin, B. and Aguena, M. and Allam, S. and Annis, J. and Bacon, D. and Bilicki, M. and Brooks, D. and Burke, D. L. and Carnero Rosell, A. and Carretero, J. and Castander, F. J. and Cawthon, R. and Costanzi, M. and family=Costa, given=L. N., prefix=da, useprefix=true and Pereira, M. E. S. and family=Jong, given=J., prefix=de, useprefix=true and De Vicente, J. and Desai, S. and Dietrich, J. P. and Doel, P. and Ferrero, I. and Frieman, J. and García-Bellido, J. and Gerdes, D. W. and Gschwend, J. and Gutierrez, G. and Hinton, S. R. and Hollowood, D. L. and Honscheid, K. and Huterer, D. and Kannawadi, A. and Kuehn, K. and Kuropatkin, N. and Lahav, O. and Lima, M. and Maia, M. A. G. and Marshall, J. L. and Menanteau, F. and Miquel, R. and Mohr, J. J. and Morgan, R. and Muir, J. and Paz-Chinchón, F. and Pieres, A. and Plazas Malagón, A. A. and Porredon, A. and Rodriguez-Monroy, M. and Roodman, A. and Sanchez, E. and Serrano, S. and Shan, H. and Suchyta, E. and Swanson, M. E. C. and Tarle, G. and Thomas, D. and To, C. and Zhang, Y.},
@@ -332,6 +350,20 @@
   abstract = {We present the first analysis of cosmic shear measured in DES Y3 that employs the entire range of angular scales in the data. To achieve this, we built upon recent advances in the theoretical modelling of weak lensing provided by a combination of \mkbibemph{N{$<$}i/{$>$}-body simulations, physical models of baryonic processes, and neural networks. Specifically, we used BACCOemu to model the linear and non-linear matter power spectrum including baryonic physics, allowing us to robustly exploit scales smaller than those used by the DES Collaboration. We show that the additional data produce cosmological parameters that are tighter but consistent with those obtained from larger scales, while also constraining the distribution of baryons. In particular, we measured the mass scale at which haloes have lost half of their gas, , and a parameter that quantifies the weighted amplitudes of the present-day matter inhomogeneities, . Our constraint on \mkbibemph{S{$<$}i/{$>$}\textsubscript{8{$<$}sub/{$>$} is statistically compatible with that inferred from the \mkbibemph{Planck{$<$}i/{$>$} satellite data at the 0.9\mkbibemph{σ{$<$}i/{$>$} level. We find instead a 1.4\mkbibemph{σ{$<$}i/{$>$} shift in comparison to that from the official DES Y3 cosmic shear, because of different choices in the modelling of intrinsic alignment, non-linearities, baryons, and lensing shear ratios. We conclude that small scales in cosmic shear data contain valuable astrophysical and cosmological information and thus should be included in standard analyses.}}}}}}},
   langid = {english},
   file = {/home/sacha/Zotero/storage/KK9PW8S8/Aricò et al. - 2023 - DES Y3 cosmic shear down to small scales Constraints on cosmology and baryons.pdf}
+}
+
+@article{arnoutsLePHAREPhotometricAnalysis2011,
+  title = {{{LePHARE}}: {{Photometric Analysis}} for {{Redshift Estimate}}},
+  shorttitle = {{{LePHARE}}},
+  author = {Arnouts, S. and Ilbert, O.},
+  date = {2011-08-01},
+  journaltitle = {ASCL},
+  pages = {ascl:1108.009},
+  url = {https://ui.adsabs.harvard.edu/abs/2011ascl.soft08009A},
+  urldate = {2026-04-28},
+  abstract = {LePHARE is a set of Fortran commands to compute photometric redshifts and to perform SED fitting. The latest version includes new features with FIR fitting and a more complete treatment of physical parameters and uncertainties based on PÉGASE and Bruzual \& Charlot population synthesis models. The program is based on a simple chi2 fitting method between the theoretical and observed photometric catalogue. A simulation program is also available in order to generate realistic multi-colour catalogues taking into account observational effects.},
+  keywords = {Software},
+  annotation = {ADS Bibcode: 2011ascl.soft08009A}
 }
 
 @article{asgariConsistentCosmicShear2019,
@@ -560,6 +592,25 @@
   abstract = {Preliminary weak lensing results from 0.7 x 0.7 degree subfields of the Deep Lens Survey (DLS) are presented, with an emphasis on decomposing the measured distortion fields in terms of orthogonal gradient-free and curl-free components. To first order, cosmological shear should contribute to only the curl-free mode, allowing us to increase the signal to noise of our shear measurement, as well as to estimate the level of systematic errors in the data through the curl mode. BVRz' color redshift information of the population of source galaxies used to trace the cosmological shear allows us to constrain the redshift evolution of the matter power spectrum. The final DLS catalog is expected to comprise several 3x3 grids of subfields, allowing us to measure the shear signal out to angular scales of 3 degrees, and out to a redshift of z=1.5 along the line of sight.},
   eventtitle = {American {{Astronomical Society Meeting Abstracts}}},
   annotation = {ADS Bibcode: 2002AAS...201.7802B}
+}
+
+@article{benitezBayesianPhotometricRedshift2000,
+  title = {Bayesian Photometric Redshift Estimation},
+  author = {Benitez, Narciso},
+  date = {2000-06-20},
+  journaltitle = {ApJ},
+  volume = {536},
+  number = {2},
+  eprint = {astro-ph/9811189},
+  eprinttype = {arXiv},
+  pages = {571--583},
+  issn = {0004-637X, 1538-4357},
+  doi = {10.1086/308947},
+  url = {http://arxiv.org/abs/astro-ph/9811189},
+  urldate = {2026-04-28},
+  abstract = {Photometric redshift estimation is becoming an increasingly important technique, although the currently existing methods present several shortcomings which hinder their application. Here it is shown that most of those drawbacks are efficiently eliminated when Bayesian probability is consistently applied to this problem. The use of prior probabilities and Bayesian marginalization allows the inclusion of valuable information, e.g. the redshift distributions or the galaxy type mix, which is often ignored by other methods. In those cases when the a priori information is insufficient, it is shown how to `calibrate' the prior distributions, using even the data under consideration. There is an excellent agreement between the 108 HDF spectroscopic redshifts and the predictions of the method, with a rms error Delta z/(1+z\_spec) = 0.08 up to z{$<$}6 and no systematic biases nor outliers. The reliability of the method is further tested by restricting the color information to the UBVI filters. The results thus obtained are shown to be more reliable than those of standard techniques even when the latter include near-IR colors. The Bayesian formalism developed here can be generalized to deal with a wide range of problems which make use of photometric redshifts. Several applications are outlined, e.g. the estimation of individual galaxy characteristics as the metallicity, dust content, etc., or the study of galaxy evolution and the cosmological parameters from large multicolor surveys. Finally, using Bayesian probability it is possible to develop an integrated statistical method for cluster mass reconstruction which simultaneously considers the information provided by gravitational lensing and photometric redshifts.},
+  keywords = {Astrophysics},
+  file = {/home/sacha/Zotero/storage/4HTVWMIA/Benitez - 2000 - Bayesian photometric redshift estimation.pdf;/home/sacha/Zotero/storage/A668HM68/9811189.html}
 }
 
 @article{bernardeauCosmicShearFull2014,
@@ -892,6 +943,25 @@
   journaltitle = {ArXiv e-prints}
 }
 
+@article{carrascokindTPZPhotometricRedshift2013,
+  title = {{{TPZ}}: Photometric Redshift {{PDFs}} and Ancillary Information by Using Prediction Trees and Random Forests},
+  shorttitle = {{{TPZ}}},
+  author = {Carrasco Kind, Matias and Brunner, Robert J.},
+  date = {2013-06-01},
+  journaltitle = {Monthly Notices of the Royal Astronomical Society},
+  volume = {432},
+  pages = {1483--1501},
+  publisher = {OUP},
+  issn = {0035-8711},
+  doi = {10.1093/mnras/stt574},
+  url = {https://ui.adsabs.harvard.edu/abs/2013MNRAS.432.1483C},
+  urldate = {2026-04-28},
+  abstract = {With the growth of large photometric surveys, accurately estimating photometric redshifts, preferably as a probability density function (PDF), and fully understanding the implicit systematic uncertainties in this process, has become increasingly important. In this paper, we present a new, publicly available, parallel, machine learning algorithm that generates photometric redshift PDFs by using prediction trees and random forest techniques, which we have named TPZ.1 This new algorithm incorporates measurement errors into the calculation while also dealing efficiently with missing values in the data. In addition, our implementation of this algorithm provides supplementary information regarding the data being analysed, including unbiased estimates of the accuracy of the technique without resorting to a validation data set, identification of poor photometric redshift areas within the parameter space occupied by the spectroscopic training data, a quantification of the relative importance of the variables used to construct the PDF, and a robust identification of outliers. This extra information can be used to optimally target new spectroscopic observations and to improve the overall efficacy of the redshift estimation. We have tested TPZ on galaxy samples drawn from the Sloan Digital Sky Survey (SDSS) main galaxy sample and from the Deep Extragalactic Evolutionary Probe-2 (DEEP2) survey, obtaining excellent results in each case. We also have tested our implementation by participating in the PHAT1 project, which is a blind photometric redshift contest, finding that TPZ performs comparable to if not better than other empirical photometric redshift algorithms. Finally, we discuss the various parameters that control the operation of TPZ, the specific limitations of this approach and an application of photometric redshift PDFs.},
+  keywords = {Astrophysics - Cosmology and Nongalactic Astrophysics,galaxies: distances and redshift,galaxies: statistics,methods: data analysis,methods: statistical,surveys},
+  annotation = {ADS Bibcode: 2013MNRAS.432.1483C},
+  file = {/home/sacha/Zotero/storage/RCC8KBKS/Carrasco Kind and Brunner - 2013 - TPZ photometric redshift PDFs and ancillary information by using prediction trees and random forest.pdf}
+}
+
 @article{castroWeakLensingAnalysis2005a,
   title = {Weak Lensing Analysis in Three Dimensions},
   author = {Castro, P. G. and Heavens, A. F. and Kitching, T. D.},
@@ -909,6 +979,25 @@
   abstract = {We present a comprehensive full-sky 3-dimensional analysis of the weak-lensing fields and their corresponding power spectra. Using the formalism of spin-weight spherical harmonics and spherical Bessel functions, we relate the two-point statistics of the harmonic expansion coefficients of the weak lensing shear and convergence to the power spectrum of the matter density perturbations, and derive small-angle limits. Such a study is relevant in view of the next generation of large-scale weak lensing surveys which will provide distance information about the sources through photometric redshifts. This opens up the possibility of accurate cosmological parameter estimation via weak lensing, with an emphasis on the equation of state of dark energy.},
   keywords = {Astrophysics},
   file = {/home/sacha/Zotero/storage/B982DK4T/Castro et al. - 2005 - Weak lensing analysis in three dimensions.pdf;/home/sacha/Zotero/storage/WYPPNH98/0503479.html}
+}
+
+@article{centofantiBreakingDegeneracyStellar2025,
+  title = {Breaking the Degeneracy in Stellar Spectral Classification from Single Wide-Band Images},
+  author = {Centofanti, Ezequiel and Farrens, Samuel and Starck, Jean-Luc and Liaudat, Tobias and Szapiro, Alex and Pollack, Jennifer},
+  date = {2025-02},
+  journaltitle = {A\&A},
+  volume = {694},
+  eprint = {2501.16151},
+  eprinttype = {arXiv},
+  eprintclass = {astro-ph},
+  pages = {A228},
+  issn = {0004-6361, 1432-0746},
+  doi = {10.1051/0004-6361/202452224},
+  url = {http://arxiv.org/abs/2501.16151},
+  urldate = {2026-04-28},
+  abstract = {The spectral energy distribution (SED) of observed stars in wide-field images is crucial for chromatic point spread function (PSF) modelling methods, which use unresolved stars as integrated spectral samples of the PSF across the field of view. This is particularly important for weak gravitational lensing studies, where precise PSF modelling is essential to get accurate shear measurements. Previous research has demonstrated that the SED of stars can be inferred from low-resolution observations using machine-learning classification algorithms. However, a degeneracy exists between the PSF size, which can vary significantly across the field of view, and the spectral type of stars, leading to strong limitations of such methods. We propose a new SED classification method that incorporates stellar spectral information by using a preliminary PSF model, thereby breaking this degeneracy and enhancing the classification accuracy. Our method involves calculating a set of similarity features between an observed star and a preliminary PSF model at different wavelengths and applying a support vector machine to these similarity features to classify the observed star into a specific stellar class. The proposed approach achieves a 91\textbackslash\% top-two accuracy, surpassing machine-learning methods that do not consider the spectral variation of the PSF. Additionally, we examined the impact of PSF modelling errors on the spectral classification accuracy.},
+  keywords = {Astrophysics - Instrumentation and Methods for Astrophysics},
+  file = {/home/sacha/Zotero/storage/IC2K3YIC/Centofanti et al. - 2025 - Breaking the degeneracy in stellar spectral classification from single wide-band images.pdf;/home/sacha/Zotero/storage/R7WTE33U/2501.html}
 }
 
 @article{chambersPanSTARRS1Surveys2019,
@@ -1400,6 +1489,22 @@
   urldate = {2025-11-22},
   abstract = {We introduce the simba simulations, the next generation of the mufasa cosmological galaxy formation simulations run with gizmo’s meshless finite mass hydrodynamics. simba includes updates to mufasa’s sub-resolution star formation and feedback prescriptions, and introduces black hole growth via the torque-limited accretion model of Anglés-Alcázar et~al. from cold gas and Bondi accretion from hot gas, along with black hole feedback via kinetic bipolar outflows and X-ray energy. Ejection velocities are taken to be \$\{\textbackslash sim \} 10\textasciicircum 3\textbackslash,\textbackslash,\{\textbackslash rm km\}\textbackslash, \{\textbackslash rm s\}\textasciicircum\{-1\}\$ at high Eddington ratios, increasing to \$\{\textbackslash sim \} 8000\textbackslash,\textbackslash,\{\textbackslash rm km\}\textbackslash, \{\textbackslash rm s\}\textasciicircum\{-1\}\$ at Eddington ratios below 2~per\,cent, with a constant momentum input of 20L/c. simba further includes an on-the-fly dust production, growth, and destruction model. Our simba run with \$(100h\textasciicircum\{-1\}\textbackslash, \{\textbackslash rm Mpc\})\textasciicircum 3\$ and 10243 gas elements reproduces numerous observables, including galaxy stellar mass functions at z~= 0−6, the stellar mass–star formation rate main sequence, H\,i and H2 fractions, the mass–metallicity relation at z ≈ 0, 2, star-forming galaxy sizes, hot gas fractions in massive haloes, and z~= 0 galaxy dust properties. However, simba also yields an insufficiently sharp truncation of the z~= 0 mass function, and too-large sizes for low-mass quenched galaxies. We show that simba’s jet feedback is primarily responsible for quenching massive galaxies.},
   file = {/home/sacha/Zotero/storage/IH9HWD3W/Davé et al. - 2019 - simba Cosmological simulations with black hole growth and feedback.pdf;/home/sacha/Zotero/storage/UBZXABFX/stz937.html}
+}
+
+@article{davisCrosscorrelationRedshiftCalibration2018,
+  title = {Cross-Correlation Redshift Calibration without Spectroscopic Calibration Samples in {{DES Science Verification Data}}},
+  author = {Davis, C and Rozo, E and Roodman, A and Alarcon, A and Cawthon, R and Gatti, M and Lin, H and Miquel, R and Rykoff, E S and Troxel, M A and Vielzeuf, P and Abbott, T M C and Abdalla, F B and Allam, S and Annis, J and Bechtol, K and Benoit-Lévy, A and Bertin, E and Brooks, D and Buckley-Geer, E and Burke, D L and Carnero Rosell, A and Carrasco Kind, M and Carretero, J and Castander, F J and Crocce, M and Cunha, C E and D'Andrea, C B and family=Costa, given=L N, prefix=da, useprefix=true and Desai, S and Diehl, H T and Doel, P and Drlica-Wagner, A and Neto, A Fausti and Flaugher, B and Fosalba, P and Frieman, J and García-Bellido, J and Gaztanaga, E and Gerdes, D W and Giannantonio, T and Gruen, D and Gruendl, R A and Gutierrez, G and Honscheid, K and Jain, B and James, D J and Jeltema, T and Krause, E and Kuehn, K and Kuhlmann, S and Kuropatkin, N and Lahav, O and Li, T S and Lima, M and March, M and Marshall, J L and Martini, P and Melchior, P and Ogando, R L C and Plazas, A A and Romer, A K and Sanchez, E and Scarpine, V and Schindler, R and Schubnell, M and Sevilla-Noarbe, I and Smith, M and Soares-Santos, M and Sobreira, F and Suchyta, E and Swanson, M E C and Tarle, G and Thomas, D and Vikram, V and Walker, A R and Wechsler, R H and {(DES Collaboration)}},
+  date = {2018-06-21},
+  journaltitle = {Mon Not R Astron Soc},
+  volume = {477},
+  number = {2},
+  pages = {2196--2208},
+  issn = {0035-8711},
+  doi = {10.1093/mnras/sty787},
+  url = {https://doi.org/10.1093/mnras/sty787},
+  urldate = {2026-04-28},
+  abstract = {Galaxy cross-correlations with high-fidelity redshift samples hold the potential to precisely calibrate systematic photometric redshift uncertainties arising from the unavailability of complete and representative training and validation samples of galaxies. However, application of this technique in the Dark Energy Survey (DES) is hampered by the relatively low number density, small area, and modest redshift overlap between photometric and spectroscopic samples. We propose instead using photometric catalogues with reliable photometric redshifts for photo-z calibration via cross-correlations. We verify the viability of our proposal using redMaPPer clusters from the Sloan Digital Sky Survey (SDSS) to successfully recover the redshift distribution of SDSS spectroscopic galaxies. We demonstrate how to combine photo-z with cross-correlation data to calibrate photometric redshift biases while marginalizing over possible clustering bias evolution in either the calibration or unknown photometric samples. We apply our method to DES Science Verification (DES SV) data in order to constrain the photometric redshift distribution of a galaxy sample selected for weak lensing studies, constraining the mean of the tomographic redshift distributions to a statistical uncertainty of Δz~∼~±0.01. We forecast that our proposal can, in principle, control photometric redshift uncertainties in DES weak lensing experiments at a level near the intrinsic statistical noise of the experiment over the range of redshifts where redMaPPer clusters are available. Our results provide strong motivation to launch a programme to fully characterize the systematic errors from bias evolution and photo-z shapes in our calibration procedure.},
+  file = {/home/sacha/Zotero/storage/4ZFCDWLK/Davis et al. - 2018 - Cross-correlation redshift calibration without spectroscopic calibration samples in DES Science Veri.pdf;/home/sacha/Zotero/storage/9YN7NJZX/sty787.html}
 }
 
 @article{dawsonBARYONOSCILLATIONSPECTROSCOPIC2012,
@@ -2395,6 +2500,42 @@
   file = {/home/sacha/Zotero/storage/A2MQNPNQ/Hilbert et al. - 2009 - Ray-tracing through the Millennium Simulation Born corrections and lens-lens coupling in cosmic she.pdf}
 }
 
+@article{hildebrandtKiDS450CosmologicalParameter2017,
+  title = {{{KiDS-450}}: Cosmological Parameter Constraints from Tomographic Weak Gravitational Lensing},
+  shorttitle = {{{KiDS-450}}},
+  author = {Hildebrandt, H and Viola, M and Heymans, C and Joudaki, S and Kuijken, K and Blake, C and Erben, T and Joachimi, B and Klaes, D and Miller, L and Morrison, C B and Nakajima, R and Verdoes Kleijn, G and Amon, A and Choi, A and Covone, G and family=Jong, given=J T A, prefix=de, useprefix=true and Dvornik, A and Fenech Conti, I and Grado, A and Harnois-Déraps, J and Herbonnet, R and Hoekstra, H and Köhlinger, F and McFarland, J and Mead, A and Merten, J and Napolitano, N and Peacock, J A and Radovich, M and Schneider, P and Simon, P and Valentijn, E A and family=Busch, given=J L, prefix=van den, useprefix=true and family=Uitert, given=E, prefix=van, useprefix=true and Van Waerbeke, L},
+  date = {2017-02-21},
+  journaltitle = {MNRAS},
+  volume = {465},
+  number = {2},
+  pages = {1454--1498},
+  issn = {0035-8711},
+  doi = {10.1093/mnras/stw2805},
+  url = {https://doi.org/10.1093/mnras/stw2805},
+  urldate = {2026-04-28},
+  abstract = {We present cosmological parameter constraints from a tomographic weak gravitational lensing analysis of ∼450~deg2 of imaging data from the Kilo Degree Survey (KiDS). For a flat Λ cold dark matter (ΛCDM) cosmology with a prior on H0 that encompasses the most recent direct measurements, we find \$S\_8\textbackslash equiv \textbackslash sigma \_8\textbackslash sqrt\{\textbackslash Omega \_\{\textbackslash rm m\}/0.3\}=0.745\textbackslash pm 0.039\$. This result is in good agreement with other low-redshift probes of large-scale structure, including recent cosmic shear results, along with pre-Planck cosmic microwave background constraints. A 2.3σ tension in S8 and ‘substantial discordance’ in the full parameter space is found with respect to the Planck 2015 results. We use shear measurements for nearly 15 million galaxies, determined with a new improved ‘self-calibrating’ version of lensfit validated using an extensive suite of image simulations. Four-band ugri photometric redshifts are calibrated directly with deep spectroscopic surveys. The redshift calibration is confirmed using two independent techniques based on angular cross-correlations and the properties of the photometric redshift probability distributions. Our covariance matrix is determined using an analytical approach, verified numerically with large mock galaxy catalogues. We account for uncertainties in the modelling of intrinsic galaxy alignments and the impact of baryon feedback on the shape of the non-linear matter power spectrum, in addition to the small residual uncertainties in the shear and redshift calibration. The cosmology analysis was performed blind. Our high-level data products, including shear correlation functions, covariance matrices, redshift distributions, and Monte Carlo Markov chains are available at http://kids.strw.leidenuniv.nl.},
+  file = {/home/sacha/Zotero/storage/9QEZSUEJ/Hildebrandt et al. - 2017 - KiDS-450 cosmological parameter constraints from tomographic weak gravitational lensing.pdf}
+}
+
+@article{hirataShearCalibrationBiases2003,
+  title = {Shear Calibration Biases in Weak Lensing Surveys},
+  author = {Hirata, Christopher M. and Seljak, Uros},
+  date = {2003-08},
+  journaltitle = {MNRAS},
+  volume = {343},
+  number = {2},
+  eprint = {astro-ph/0301054},
+  eprinttype = {arXiv},
+  pages = {459--480},
+  issn = {0035-8711, 1365-2966},
+  doi = {10.1046/j.1365-8711.2003.06683.x},
+  url = {http://arxiv.org/abs/astro-ph/0301054},
+  urldate = {2026-04-28},
+  abstract = {We investigate biases induced by the conversion between the observed image shape to shear distortion in current weak lensing analysis methods. Such overall calibration biases cannot be detected by the standard tests such as E/B decomposition or calibration with stars. We find that the non-Gaussianity of point spread function has a significant effect and can lead to up to 15 per cent error on the linear amplitude of fluctuations sigma\_8 depending on the method of analysis. This could explain some of the discrepancies seen in recent amplitude determinations from weak lensing. Using an elliptical Laguerre expansion method we develop a re-Gaussianization method which reduces the error to calibration error of order 1 per cent even for poorly resolved galaxies. We also discuss a new type of shear selection bias which results in up to roughly 8 percent underestimation of the signal. It is expected to scale with redshift, inducing errors in the growth factor extraction if not properly corrected for. Understanding and correcting for such effects is crucial if weak lensing is to become a high precision probe of cosmology.},
+  keywords = {Astrophysics},
+  file = {/home/sacha/Zotero/storage/Y68WPITB/Hirata and Seljak - 2003 - Shear calibration biases in weak lensing surveys.pdf;/home/sacha/Zotero/storage/33CFVFYJ/0301054.html}
+}
+
 @article{hivonMASTERCosmicMicrowave2002,
   title = {{{MASTER}} of the {{Cosmic Microwave Background Anisotropy Power Spectrum}}: {{A Fast Method}} for {{Statistical Analysis}} of {{Large}} and {{Complex Cosmic Microwave Background Data Sets}}},
   shorttitle = {{{MASTER}} of the {{Cosmic Microwave Background Anisotropy Power Spectrum}}},
@@ -2431,6 +2572,23 @@
   abstract = {We present the first measurements of the weak gravitational lensing signal induced by the large scale mass distribution from data obtained as part of the ongoing Canada-France-Hawaii Telescope Legacy Survey (CFHTLS). The data used in this analysis are from the Wide Synoptic Survey, which aims to image \textasciitilde 170 square degree in five filters. We have analysed \textasciitilde 22 deg2 (31 pointings) of i' data spread over two of the three survey fields. These data are of excellent quality and the results bode well for the remainder of the survey: we do not detect a significant `B'-mode, suggesting that residual systematics are negligible at the current level of accuracy. Assuming a Cold Dark Matter model and marginalising over the Hubble parameter h=[0.6,0.8], the source redshift distribution and systematics, we constrain sigma\_8, the amplitude of the matter power spectrum. At a fiducial matter density Omega\_m=0.3 we find sigma\_8=0.85+-0.06. This estimate is in excellent agreement with previous studies. Combination of our results with those from the Deep component of the CFHTLS enables us to place a constraint on a constant equation of state for the dark energy, based on cosmic shear data alone. We find that w\_0{$<$}-0.8 at 68\% confidence.},
   keywords = {Astrophysics},
   file = {/home/sacha/Zotero/storage/2YE3N83D/Hoekstra et al. - 2006 - First cosmic shear results from the Canada-France-Hawaii Telescope Wide Synoptic Legacy Survey.pdf;/home/sacha/Zotero/storage/SKXUA5ZI/0511089.html}
+}
+
+@article{hoggMagnitudesDistanceModuli2022,
+  title = {Magnitudes, Distance Moduli, Bolometric Corrections, and so Much More},
+  author = {Hogg, David W.},
+  date = {2022-09-10},
+  eprint = {2206.00989},
+  eprinttype = {arXiv},
+  eprintclass = {astro-ph},
+  doi = {10.48550/arXiv.2206.00989},
+  url = {http://arxiv.org/abs/2206.00989},
+  urldate = {2026-04-28},
+  abstract = {This pedagogical document about stellar photometry - aimed at those for whom astronomical arcana seem arcane - endeavours to explain the concepts of magnitudes, color indices, absolute magnitudes, distance moduli, extinctions, attenuations, color excesses, K corrections, and bolometric corrections. I include some discussion of observational technique, and some discussion of epistemology, but the primary focus here is on the theoretical or interpretive connections between the observational astronomical quantities and the physical properties of the observational targets.},
+  pubstate = {prepublished},
+  keywords = {Astrophysics - Instrumentation and Methods for Astrophysics,Physics - Popular Physics},
+  file = {/home/sacha/Zotero/storage/2K2DPVNA/Hogg - 2022 - Magnitudes, distance moduli, bolometric corrections, and so much more.pdf;/home/sacha/Zotero/storage/TDUXAYL8/2206.html},
+  journaltitle = {ArXiv e-prints}
 }
 
 @article{horowitzDifferentiableCosmologicalHydrodynamics2025,
@@ -2547,6 +2705,20 @@
   abstract = {We describe here the most ambitious survey currently planned in the optical, the Large Synoptic Survey Telescope (LSST). The LSST design is driven by four main science themes: probing dark energy and dark matter, taking an inventory of the solar system, exploring the transient optical sky, and mapping the Milky Way. LSST will be a large, wide-field ground-based system designed to obtain repeated images covering the sky visible from Cerro Pachón in northern Chile. The telescope will have an 8.4 m (6.5 m effective) primary mirror, a 9.6 deg2 field of view, a 3.2-gigapixel camera, and six filters (ugrizy) covering the wavelength range 320–1050 nm. The project is in the construction phase and will begin regular survey operations by 2022. About 90\% of the observing time will be devoted to a deep-wide-fast survey mode that will uniformly observe a 18,000 deg2 region about 800 times (summed over all six bands) during the anticipated 10 yr of operations and will yield a co-added map to r ∼ 27.5. These data will result in databases including about 32 trillion observations of 20 billion galaxies and a similar number of stars, and they will serve the majority of the primary science programs. The remaining 10\% of the observing time will be allocated to special projects such as Very Deep and Very Fast time domain surveys, whose details are currently under discussion. We illustrate how the LSST science drivers led to these choices of system parameters, and we describe the expected data products and their characteristics.},
   langid = {english},
   file = {/home/sacha/Zotero/storage/YLMASS4C/Ivezić et al. - 2019 - LSST From Science Drivers to Reference Design and Anticipated Data Products.pdf}
+}
+
+@article{jarvisPiffPSFsFull2021,
+  title = {Piff: {{PSFs In}} the {{Full FOV}}},
+  shorttitle = {Piff},
+  author = {Jarvis, Mike and Meyers, Josh and Leget, Pierre-Francois and Davis, Chris},
+  date = {2021-02-01},
+  journaltitle = {ASCL},
+  pages = {ascl:2102.024},
+  url = {https://ui.adsabs.harvard.edu/abs/2021ascl.soft02024J},
+  urldate = {2026-04-28},
+  abstract = {Piff models the point-spread function (PSF) across multiple detectors in the full field of view (FOV). Models can be built in chip coordinates or in sky coordinates if needed to account for the effects of astrometric distortion. The software can fit in either real or Fourier space, and can identify and excise outlier stars that are poor exemplars of the PSF according to some metric.},
+  keywords = {Software},
+  annotation = {ADS Bibcode: 2021ascl.soft02024J}
 }
 
 @article{jarvisScienceVerificationWeak2016,
@@ -3457,26 +3629,6 @@
   file = {/home/sacha/Zotero/storage/MTZG2VIW/Mandelbaum et al. - 2018 - The first-year shear catalog of the Subaru Hyper Suprime-Cam Subaru Strategic Program Survey.pdf}
 }
 
-@article{mandelbaumFirstyearShearCatalog2018a,
-  title = {The First-Year Shear Catalog of the {{Subaru Hyper Suprime-Cam SSP Survey}}},
-  author = {Mandelbaum, Rachel and Miyatake, Hironao and Hamana, Takashi and Oguri, Masamune and Simet, Melanie and Armstrong, Robert and Bosch, James and Murata, Ryoma and Lanusse, François and Leauthaud, Alexie and Coupon, Jean and More, Surhud and Takada, Masahiro and Miyazaki, Satoshi and Speagle, Joshua S. and Shirasaki, Masato and Sifón, Cristóbal and Huang, Song and Nishizawa, Atsushi J. and Medezinski, Elinor and Okura, Yuki and Okabe, Nobuhiro and Czakon, Nicole and Takahashi, Ryuichi and Coulton, Will and Hikage, Chiaki and Komiyama, Yutaka and Lupton, Robert H. and Strauss, Michael A. and Tanaka, Masayuki and Utsumi, Yousuke},
-  date = {2018-01-01},
-  journaltitle = {Publications of the Astronomical Society of Japan},
-  volume = {70},
-  eprint = {1705.06745},
-  eprinttype = {arXiv},
-  eprintclass = {astro-ph},
-  pages = {S25},
-  issn = {0004-6264, 2053-051X},
-  doi = {10.1093/pasj/psx130},
-  url = {http://arxiv.org/abs/1705.06745},
-  urldate = {2026-03-31},
-  abstract = {We present and characterize the catalog of galaxy shape measurements that will be used for cosmological weak lensing measurements in the Wide layer of the first year of the Hyper Suprime-Cam (HSC) survey. The catalog covers an area of 136.9 deg\$\textasciicircum 2\$ split into six fields, with a mean \$i\$-band seeing of \$0.58\$ arcsec and \$5σ\$ point-source depth of \$i\textbackslash sim 26\$. Given conservative galaxy selection criteria for first year science, the depth and excellent image quality results in unweighted and weighted source number densities of 24.6 and 21.8 arcmin\$\textasciicircum\{-2\}\$, respectively. We define the requirements for cosmological weak lensing science with this catalog, then focus on characterizing potential systematics in the catalog using a series of internal null tests for problems with point-spread function (PSF) modeling, shear estimation, and other aspects of the image processing. We find that the PSF models narrowly meet requirements for weak lensing science with this catalog, with fractional PSF model size residuals of approximately \$0.003\$ (requirement: 0.004) and the PSF model shape correlation function \$ρ\_1{$<$}3\textbackslash times 10\textasciicircum\{-7\}\$ (requirement: \$4\textbackslash times 10\textasciicircum\{-7\}\$) at 0.5\$\textasciicircum\textbackslash circ\$ scales. A variety of galaxy shape-related null tests are statistically consistent with zero, but star-galaxy shape correlations reveal additive systematics on \${$>$}1\textasciicircum\textbackslash circ\$ scales that are sufficiently large as to require mitigation in cosmic shear measurements. Finally, we discuss the dominant systematics and the planned algorithmic changes to reduce them in future data reductions.},
-  issue = {SP1},
-  keywords = {Astrophysics - Cosmology and Nongalactic Astrophysics,Astrophysics - Instrumentation and Methods for Astrophysics},
-  file = {/home/sacha/Zotero/storage/BZ6S2QME/Mandelbaum et al. - 2018 - The first-year shear catalog of the Subaru Hyper Suprime-Cam SSP Survey.pdf;/home/sacha/Zotero/storage/6ZZPXY4N/1705.html}
-}
-
 @article{mandelbaumWeakLensingPrecision2018,
   title = {Weak Lensing for Precision Cosmology},
   author = {Mandelbaum, Rachel},
@@ -3665,6 +3817,23 @@
   annotation = {ADS Bibcode: 1994A\&A...288..697M},
   file = {/home/sacha/Zotero/storage/Y8XSAAYB/Mecke et al. - 1994 - Robust morphological measures for large-scale structure in the Universe.pdf},
   journaltitle = {ArXiv e-prints}
+}
+
+@article{melchiorMeansConfusionHow2012,
+  title = {Means of Confusion: How Pixel Noise Affects Shear Estimates for Weak Gravitational Lensing},
+  shorttitle = {Means of Confusion},
+  author = {Melchior, P. and Viola, M.},
+  date = {2012-08-21},
+  journaltitle = {Mon Not R Astron Soc},
+  volume = {424},
+  number = {4},
+  pages = {2757--2769},
+  issn = {0035-8711},
+  doi = {10.1111/j.1365-2966.2012.21381.x},
+  url = {https://doi.org/10.1111/j.1365-2966.2012.21381.x},
+  urldate = {2026-04-28},
+  abstract = {Weak-lensing shear estimates show a troublesome dependence on the apparent brightness of the galaxies used to measure the ellipticity: in several studies, the amplitude of the inferred shear falls sharply with decreasing source significance. This dependence limits the overall ability of upcoming large weak-lensing surveys to constrain cosmological parameters.We seek to provide a concise overview of the impact of pixel noise on weak-lensing measurements, covering the entire path from noisy images to shear estimates. We show that there are at least three distinct layers, where pixel noise not only obscures but also biases the outcome of the measurements: (1) the propagation of pixel noise to the non-linear observable ellipticity; (2) the response of the shape-measurement methods to limited amount of information extractable from noisy images and (3) the reaction of shear estimation statistics to the presence of noise and outliers in the measured ellipticities.We identify and discuss several fundamental problems and show that each of them is able to introduce biases in the range of a few tens to a few per cent for galaxies with typical significance levels. Furthermore, all of these biases do not only depend on the brightness of galaxies but also depend on their ellipticity, with more elliptical galaxies often being harder to measure correctly. We also discuss existing possibilities to mitigate and novel ideas to avoid the biases induced by pixel noise. We present a new shear estimator that shows a more robust performance for noisy ellipticity samples. Finally, we release the open-source python code to predict and efficiently sample from the noisy ellipticity distribution and the shear estimators used in this work at https://github.com/pmelchior/epsnoise.},
+  file = {/home/sacha/Zotero/storage/BCAQ47GH/Melchior and Viola - 2012 - Means of confusion how pixel noise affects shear estimates for weak gravitational lensing.pdf}
 }
 
 @article{mellierEuclidOverviewEuclid2025,
@@ -3871,6 +4040,24 @@
   file = {/home/sacha/Zotero/storage/S74LGDPF/Mpetha et al. - 2025 - Cosmology from UNIONS weak lensing profiles of galaxy clusters.pdf}
 }
 
+@article{ngoleConstraintMatrixFactorization2016,
+  title = {Constraint Matrix Factorization for Space Variant {{PSFs}} Field Restoration},
+  author = {Ngolè, F and Starck, J-L and Okumura, K and Amiaux, J and Hudelot, P},
+  date = {2016-11},
+  journaltitle = {Inverse Problems},
+  volume = {32},
+  number = {12},
+  pages = {124001},
+  publisher = {IOP Publishing},
+  issn = {0266-5611},
+  doi = {10.1088/0266-5611/32/12/124001},
+  url = {https://doi.org/10.1088/0266-5611/32/12/124001},
+  urldate = {2026-04-28},
+  abstract = {In large-scale spatial surveys, the point spread function (PSF) varies across the instrument field of view (FOV). Local measurements of the PSFs are given by the isolated star images. Yet, these estimates may not be directly usable for post-processing because of the observational noise and potentially the aliasing. Given a set of aliased and noisy star images from a telescope, we aim to estimate well-resolved and noise-free PSFs at the observed star positions. In particular, exploiting the spatial correlation of the PSFs across the FOV. We introduce RCA (resolved components analysis) which is a noise-robust dimension reduction and super-resolution method based on matrix-factorization. We propose an original way of using the PSFs spatial correlation in the restoration process through sparsity. The introduced formalism can be applied to correlated data sets with respect to any euclidean parametric space. We tested our method on simulated monochromatic PSFs of Euclid telescope (launch planned for 2020). The proposed method outperforms existing PSFs restoration and dimension reduction methods. We show that a coupled sparsity constraint on individual PSFs and their spatial distribution yields a significant improvement on both the restored PSFs shapes and the PSFs subspace identification, in presence of aliasing. RCA can be naturally extended to account for the wavelength dependency of the PSFs.},
+  langid = {english},
+  file = {/home/sacha/Zotero/storage/IW9U38YL/Ngolè et al. - 2016 - Constraint matrix factorization for space variant PSFs field restoration.pdf}
+}
+
 @article{niikuraMicrolensingConstraintsPrimordial2019,
   title = {Microlensing Constraints on Primordial Black Holes with {{Subaru}}/{{HSC Andromeda}} Observations},
   author = {Niikura, Hiroko and Takada, Masahiro and Yasuda, Naoki and Lupton, Robert H. and Sumi, Takahiro and More, Surhud and Kurita, Toshiki and Sugiyama, Sunao and More, Anupreeta and Oguri, Masamune and Chiba, Masashi},
@@ -3887,6 +4074,23 @@
   abstract = {Primordial black holes (PBHs) have long been suggested as a viable candidate for the elusive dark matter. The abundance of such PBHs has been constrained using a number of astrophysical observations, except for a hitherto unexplored mass window of MPBH\,=\,[10−14, 10−9] solar masses. Here we carry out a dense-cadence, 7-hour-long observation of M31 with the Subaru Hyper Suprime-Cam (HSC) to search for microlensing of stars in M31 by PBHs lying in the halo regions of the Milky Way and M31. Given our simultaneous monitoring of tens of millions of stars in M31, if such light PBHs make up a significant fraction of dark matter, we expect to find many microlensing events. However, we identify only a single candidate event, which translates into stringent upper bounds on the abundance of PBHs in the mass range MPBH\,≃\,[10−11, 10−6] solar masses.},
   langid = {english},
   keywords = {Cosmology,Particle astrophysics}
+}
+
+@article{nollZernikePolynomialsAtmospheric1976,
+  title = {Zernike Polynomials and Atmospheric Turbulence*},
+  author = {Noll, Robert J.},
+  date = {1976-03-01},
+  journaltitle = {JOSA},
+  volume = {66},
+  number = {3},
+  pages = {207--211},
+  publisher = {Optica Publishing Group},
+  doi = {10.1364/JOSA.66.000207},
+  url = {https://opg.optica.org/josa/abstract.cfm?uri=josa-66-3-207},
+  urldate = {2026-04-28},
+  abstract = {This paper discusses some general properties of Zernike polynomials, such as their Fourier transforms, integral representations, and derivatives. A Zernike representation of the Kolmogoroff spectrum of turbulence is given that provides a complete analytical description of the number of independent corrections required in a wave-front compensation system.},
+  langid = {english},
+  keywords = {Atmospheric turbulence,Fourier transforms,Optical aberration,Wavefront aberrations,Wavefronts,Zernike polynomials}
 }
 
 @article{paillassaMaxiMaskMaxiTrackTwo2020,
@@ -4262,6 +4466,24 @@
   abstract = {The idealized cosmological problem, in which the nebulae are considered as particles in homogeneous flow, is analyzed from the standpoint of the operational methodology, allowing the fundamental observers the use only of clocks, theodolites, and light-signals. It is found, as an extension of the Helmholtz-Lie solution of the problem of physical space, that such a space-time necessarily admits the introduction of an invariant Rie- mannian metric of precisely the form and generality of that on which the general rela- tivistic theory of cosmology is based, and in terms of which all given elements can be interpreted in the same way as in the relativistic theory},
   annotation = {ADS Bibcode: 1935ApJ....82..284R},
   file = {/home/sacha/Zotero/storage/V5EZ7AYT/Robertson - 1935 - Kinematics and World-Structure.pdf}
+}
+
+@article{rosterEuclidPhotometricRedshift2026,
+  title = {Euclid: {{Photometric}} Redshift Calibration with Self-Organising Maps},
+  shorttitle = {Euclid},
+  author = {Roster, W. and Wright, A. H. and Hildebrandt, H. and Reischke, R. and Ilbert, O. and family=D, given=W., prefix=d’Assignies, useprefix=false and Manera, M. and Bolzonella, M. and Masters, D. C. and Paltani, S. and Hartley, W. G. and Kang, Y. and Hoekstra, H. and Altieri, B. and Amara, A. and Andreon, S. and Auricchio, N. and Baccigalupi, C. and Baldi, M. and Balestra, A. and Bardelli, S. and Battaglia, P. and Bender, R. and Biviano, A. and Branchini, E. and Brescia, M. and Camera, S. and Cañas-Herrera, G. and Capobianco, V. and Carbone, C. and Cardone, V. F. and Carretero, J. and Casas, R. and Casas, S. and Castander, F. J. and Castellano, M. and Castignani, G. and Cavuoti, S. and Chambers, K. C. and Cimatti, A. and Colodro-Conde, C. and Congedo, G. and Conselice, C. J. and Conversi, L. and Copin, Y. and Costille, A. and Courbin, F. and Courtois, H. M. and Cropper, M. and Silva, A. Da and Degaudenzi, H. and family=Torre, given=S., prefix=de la, useprefix=false and Lucia, G. De and Dubath, F. and Duncan, C. a. J. and Dupac, X. and Dusini, S. and Escoffier, S. and Farina, M. and Farinelli, R. and Farrens, S. and Faustini, F. and Ferriol, S. and Finelli, F. and Fosalba, P. and Fourmanoit, N. and Frailis, M. and Franceschi, E. and Fumana, M. and Galeotta, S. and George, K. and Gillard, W. and Gillis, B. and Giocoli, C. and Gracia-Carpio, J. and Grazian, A. and Grupp, F. and Haugan, S. V. H. and Holmes, W. and Hormuth, F. and Hornstrup, A. and Hudelot, P. and Jahnke, K. and Jhabvala, M. and Joachimi, B. and Keihänen, E. and Kermiche, S. and Kubik, B. and Kurki-Suonio, H. and Brun, A. M. C. Le and Mignant, D. Le and Ligori, S. and Lilje, P. B. and Lindholm, V. and Lloro, I. and Maino, D. and Maiorano, E. and Mansutti, O. and Marggraf, O. and Martinelli, M. and Martinet, N. and Marulli, F. and Massey, R. J. and Medinaceli, E. and Mei, S. and Melchior, M. and Mellier, Y. and Meneghetti, M. and Merlin, E. and Meylan, G. and Mora, A. and Moresco, M. and Moscardini, L. and Nakajima, R. and Neissner, C. and Niemi, S.-M. and Padilla, C. and Pasian, F. and Pedersen, K. and Pettorino, V. and Pires, S. and Polenta, G. and Poncet, M. and Popa, L. A. and Pozzetti, L. and Raison, F. and Rebolo, R. and Renzi, A. and Rhodes, J. and Riccio, G. and Romelli, E. and Roncarelli, M. and Rosset, C. and Rossetti, E. and Saglia, R. and Sakr, Z. and Sapone, D. and Sartoris, B. and Schirmer, M. and Schneider, P. and Schrabback, T. and Scodeggio, M. and Secroun, A. and Sefusatti, E. and Seidel, G. and Serrano, S. and Simon, P. and Sirignano, C. and Sirri, G. and Skottfelt, J. and Stanco, L. and Steinwagner, J. and Tallada-Crespí, P. and Taylor, A. N. and Teplitz, H. I. and Tereno, I. and Tessore, N. and Toft, S. and Toledo-Moreo, R. and Torradeflot, F. and Tutusaus, I. and Valenziano, L. and Valiviita, J. and Vassallo, T. and Kleijn, G. Verdoes and Veropalumbo, A. and Wang, Y. and Weller, J. and Zamorani, G. and Zerbi, F. M. and Zucca, E. and Burigana, C. and Gabarra, L. and Porciani, C. and Scottez, V. and Sereno, M.},
+  date = {2026-03-01},
+  journaltitle = {A\&A},
+  volume = {707},
+  pages = {A277},
+  publisher = {EDP Sciences},
+  issn = {0004-6361, 1432-0746},
+  doi = {10.1051/0004-6361/202556848},
+  url = {https://www.aanda.org/articles/aa/abs/2026/03/aa56848-25/aa56848-25.html},
+  urldate = {2026-04-28},
+  abstract = {The \mkbibemph{Euclid{$<$}i/{$>$} large-scale weak-lensing survey aims to trace the evolution of cosmic structures up to redshift \mkbibemph{z{$<$}i/{$>$} ∼ 3 and beyond. Its success depends critically on obtaining highly accurate mean redshifts for ensembles of galaxies \mkbibemph{n{$<$}i/{$>$}(\mkbibemph{z{$<$}i/{$>$}) in all tomographic bins, essential for deriving robust cosmological constraints. However, photometric redshifts (photo-\mkbibemph{z{$<$}i/{$>$}s) are affected by systematic biases, arising from various sources of uncertainty and dominated by selection effects of the spectroscopic sample used for calibration. To address these challenges, we utilised self-organising maps (SOMs) with mock samples resembling the Euclid Wide Survey (EWS) from the Flagship2 simulation, to validate \mkbibemph{Euclid{$<$}i/{$>$}’s uncertainty requirement of |Δ⟨\mkbibemph{z{$<$}i/{$>$}⟩| = ⟨\mkbibemph{z{$<$}i/{$>$}\textsubscript{est{$<$}sub/{$>$}⟩−⟨\mkbibemph{z{$<$}i/{$>$}⟩≤0.002(1 + \mkbibemph{z{$<$}i/{$>$}) per tomographic bin, assuming DR3-level data. Consequently, we identify the most effective galaxy selection for our tomographic bins, while systematically examining the implementation of quality control cuts to reduce sources of uncertainty. In particular, we observe that defining the redshift tomography using the mean spectroscopic redshift (spec-\mkbibemph{z{$<$}i/{$>$}) per SOM cell, results in none of the ten tomographic redshift bins satisfying the requirement. In contrast, the redshift tomography on the photo-\mkbibemph{z{$<$}i/{$>$}s of the EWS-like sample yields superior results, with eight out of ten bins [0 {$<$} \mkbibemph{z{$<$}i/{$>$} ≤ 2.5] meeting the \mkbibemph{Euclid{$<$}i/{$>$} requirement. To enhance the realism of our study, we morph our calibration sample to mimic the C3R2 survey in incremental steps. In this context, a maximum of six out of ten bins meet the requirement, strongly advocating the adoption of a redshift tomography defined by the photo-\mkbibemph{z{$<$}i/{$>$}s of individual galaxies rather than the commonly used mean spec-\mkbibemph{z{$<$}i/{$>$} of SOM cells. To examine the impact on the expected biases for Ω\textsubscript{m{$<$}sub/{$>$}, \mkbibemph{σ{$<$}i/{$>$}\textsubscript{8{$<$}sub/{$>$}, and Δ\mkbibemph{w{$<$}i/{$>$}\textsubscript{0{$<$}sub/{$>$} measured by \mkbibemph{Euclid{$<$}i/{$>$}, we perform a Fisher forecast for cosmic shear only, based on our redshift uncertainties. Here, we find that even under an evaluation of the uncertainty where the impact of the redshift bias is substantial, most absolute biases remain below 0.1\mkbibemph{σ{$<$}i/{$>$} in the idealised scenario and below 0.3\mkbibemph{σ{$<$}i/{$>$} in the more realistic case.}}}}}}}}}}}}}}}}}}}}}}}}}},
+  langid = {english},
+  file = {/home/sacha/Zotero/storage/HRFKPYEC/Roster et al. - 2026 - Euclid Photometric redshift calibration with self-organising maps.pdf}
 }
 
 @article{roweImprovingPSFModelling2010,
@@ -4664,6 +4886,21 @@
   abstract = {Despite the remarkable success of the Λ Cold Dark Matter (ΛCDM) cosmological model, a growing discrepancy has emerged (currently measured at the level of ∼4−6σ) between the value of the Hubble constant H0 measured using the local distance ladder and the value inferred using the cosmic microwave background and galaxy surveys. While a vast array of ΛCDM extensions have been proposed to explain these discordant observations, understanding the (relative) success of these models in resolving the tension has proven difficult — this is a direct consequence of the fact that each model has been subjected to differing, and typically incomplete, compilations of cosmological data. In this review, we attempt to make a systematic comparison of seventeen different models which have been proposed to resolve the H0 tension (spanning both early- and late-Universe solutions), and quantify the relative success of each using a series of metrics and a vast array of data combinations. Owing to the timely appearance of this article, we refer to this contest as the “H0 Olympics”; the goal being to identify which of the proposed solutions, and more broadly which underlying mechanisms, are most likely to be responsible for explaining the observed discrepancy (should unaccounted for systematics not be the culprit). This work also establishes a foundation of tests which will allow the success of novel proposals to be meaningfully “benchmarked”.},
   keywords = {Dark energy,Dark matter phenomenology,Dark radiation,Early dark energy,Hubble tension,Varying fundamental constants},
   file = {/home/sacha/Zotero/storage/48R9BU5W/Schöneberg et al. - 2022 - The H0Hmn is=true.pdf;/home/sacha/Zotero/storage/Y8J4Y7GZ/S0370157322002538.html}
+}
+
+@article{schuttDarkEnergySurvey2025,
+  title = {Dark {{Energy Survey Year}} 6 {{Results}}: {{Point-Spread Function Modeling}}},
+  shorttitle = {Dark {{Energy Survey Year}} 6 {{Results}}},
+  author = {Schutt, T. and Jarvis, M. and Roodman, A. and Amon, A. and Becker, M. R. and Gruendl, R. A. and Yamamoto, M. and Bechtol, K. and Bernstein, G. M. and Gatti, M. and Rykoff, E. S. and Sheldon, E. and Troxel, M. A. and Abbott, T. M. C. and Aguena, M. and Alarcon, A. and Andrade-Oliveira, F. and Brooks, D. and Rosell, A. Carnero and Carretero, J. and Chang, C. and Choi, A. and Crocce, M. and family=Costa, given=L. N., prefix=da, useprefix=false and Davis, T. M. and Vicente, J. De and Desai, S. and Diehl, H. T. and Dodelson, S. and Doel, P. and Doux, C. and Drlica-Wagner, A. and Ferté, A. and Frieman, J. and García-Bellido, J. and Gaztanaga, E. and Giannini, G. and Gruen, D. and Gutierrez, G. and Hartley, W. G. and Herner, K. and Hinton, S. R. and Hollowood, D. L. and Honscheid, K. and Huterer, D. and Krause, E. and Kuehn, K. and Lahav, O. and Lee, S. and Lima, M. and Marshall, J. L. and Mena-Fernández, J. and Miquel, R. and Mohr, J. J. and Muir, J. and Myles, J. and Ogando, R. L. C. and Pieres, A. and Malagón, A. A. Plazas and Porredon, A. and Raveri, M. and Rodriguez-Monroy, M. and Samuroff, S. and Sanchez, E. and Cid, D. Sanchez and Sevilla-Noarbe, I. and Smith, M. and Suchyta, E. and Tarle, G. and Vikram, V. and Walker, A. R. and Weaverdyck, N. and Zhang, Y. and Collaboration, The DES},
+  date = {2025-03-12},
+  journaltitle = {OpJA},
+  volume = {8},
+  publisher = {Maynooth Academic Publishing},
+  doi = {10.33232/001c.132299},
+  url = {https://astro.theoj.org/article/132299-dark-energy-survey-year-6-results-point-spread-function-modeling},
+  urldate = {2026-04-28},
+  abstract = {We present the point-spread function (PSF) modeling for weak lensing shear measurement using the full six years of the Dark Energy Survey (DES Y6) data. We review the PSF estimation procedure using the PIFF (PSFs In the Full FOV) software package and describe the key improvements made to PIFF and modeling diagnostics since the DES year three (Y3) analysis: (i) use of external \_Gaia\_ and infrared photometry catalogs to ensure higher purity of the stellar sample used for model fitting, (ii) addition of color-dependent PSF modeling, the first for any weak lensing analysis, and (iii) inclusion of model diagnostics inspecting fourth-order moments, which can bias weak lensing measurements to a similar degree as second-order modeling errors. Through a comprehensive set of diagnostic tests, we demonstrate the improved accuracy of the Y6 models evident in significantly smaller systematic errors than those of the Y3 analysis, in which all \$g\$ band data were excluded due to insufficiently accurate PSF models. For the Y6 weak lensing analysis, we include \$g\$ band photometry data in addition to the \$riz\$ bands, providing a fourth band for photometric redshift estimation. Looking forward to the next generation of wide-field surveys, we describe several ongoing improvements to PIFF, which will be the default PSF modeling software for weak lensing analyses for the Vera C. Rubin Observatory's Legacy Survey of Space and Time.},
+  langid = {english}
 }
 
 @article{secrestTestCosmologicalPrinciple2021,
@@ -5117,6 +5354,22 @@
   file = {/home/sacha/Zotero/storage/ZBEB5K9G/Tessore et al. - 2023 - GLASS Generator for Large Scale Structure.pdf}
 }
 
+@article{thedarkenergysurveycollaborationCosmicShearMeasurements2016,
+  title = {Cosmic Shear Measurements with {{Dark Energy Survey Science Verification}} Data},
+  author = {{DES Collaboration} and Becker, M. R. and Troxel, M. A. and MacCrann, N. and Krause, E. and Eifler, T. F. and Friedrich, O. and Nicola, A. and Refregier, A. and Amara, A. and Bacon, D. and Bernstein, G. M. and Bonnett, C. and Bridle, S. L. and Busha, M. T. and Chang, C. and Dodelson, S. and Erickson, B. and Evrard, A. E. and Frieman, J. and Gaztanaga, E. and Gruen, D. and Hartley, W. and Jain, B. and Jarvis, M. and Kacprzak, T. and Kirk, D. and Kravtsov, A. and Leistedt, B. and Peiris, H. V. and Rykoff, E. S. and Sabiu, C. and Sánchez, C. and Seo, H. and Sheldon, E. and Wechsler, R. H. and Zuntz, J. and Abbott, T. and Abdalla, F. B. and Allam, S. and Armstrong, R. and Banerji, M. and Bauer, A. H. and Benoit-Lévy, A. and Bertin, E. and Brooks, D. and Buckley-Geer, E. and Burke, D. L. and Capozzi, D. and Carnero Rosell, A. and Carrasco Kind, M. and Carretero, J. and Castander, F. J. and Crocce, M. and Cunha, C. E. and D’Andrea, C. B. and family=Costa, given=L. N., prefix=da, useprefix=true and DePoy, D. L. and Desai, S. and Diehl, H. T. and Dietrich, J. P. and Doel, P. and Fausti Neto, A. and Fernandez, E. and Finley, D. A. and Flaugher, B. and Fosalba, P. and Gerdes, D. W. and Gruendl, R. A. and Gutierrez, G. and Honscheid, K. and James, D. J. and Kuehn, K. and Kuropatkin, N. and Lahav, O. and Li, T. S. and Lima, M. and Maia, M. A. G. and March, M. and Martini, P. and Melchior, P. and Miller, C. J. and Miquel, R. and Mohr, J. J. and Nichol, R. C. and Nord, B. and Ogando, R. and Plazas, A. A. and Reil, K. and Romer, A. K. and Roodman, A. and Sako, M. and Sanchez, E. and Scarpine, V. and Schubnell, M. and Sevilla-Noarbe, I. and Smith, R. C. and Soares-Santos, M. and Sobreira, F. and Suchyta, E. and Swanson, M. E. C. and Tarle, G. and Thaler, J. and Thomas, D. and Vikram, V. and Walker, A. R.},
+  date = {2016-07-06},
+  journaltitle = {Phys. Rev. D},
+  volume = {94},
+  number = {2},
+  pages = {022002},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevD.94.022002},
+  url = {https://link.aps.org/doi/10.1103/PhysRevD.94.022002},
+  urldate = {2026-04-28},
+  abstract = {We present measurements of weak gravitational lensing cosmic shear two-point statistics using Dark Energy Survey Science Verification data. We demonstrate that our results are robust to the choice of shear measurement pipeline, either ngmix or im3shape, and robust to the choice of two-point statistic, including both real and Fourier-space statistics. Our results pass a suite of null tests including tests for B-mode contamination and direct tests for any dependence of the two-point functions on a set of 16 observing conditions and galaxy properties, such as seeing, airmass, galaxy color, galaxy magnitude, etc. We furthermore use a large suite of simulations to compute the covariance matrix of the cosmic shear measurements and assign statistical significance to our null tests. We find that our covariance matrix is consistent with the halo model prediction, indicating that it has the appropriate level of halo sample variance. We compare the same jackknife procedure applied to the data and the simulations in order to search for additional sources of noise not captured by the simulations. We find no statistically significant extra sources of noise in the data. The overall detection significance with tomography for our highest source density catalog is 9.7⁢𝜎. Cosmological constraints from the measurements in this work are presented in a companion paper [DES et al., Phys. Rev. D 94, 022001 (2016).].},
+  file = {/home/sacha/Zotero/storage/69RLNHLW/DES Collaboration et al. - 2016 - Cosmic shear measurements with Dark Energy Survey Science Verification data.pdf;/home/sacha/Zotero/storage/XER6P3LH/PhysRevD.94.html}
+}
+
 @article{thieleCosmologicalConstraintsHSC2023,
   title = {Cosmological Constraints from {{HSC Y1}} Lensing Convergence {{PDF}}},
   author = {Thiele, Leander and Marques, Gabriela A. and Liu, Jia and Shirasaki, Masato},
@@ -5266,6 +5519,26 @@
   annotation = {ADS Bibcode: 2000A\&A...358...30V}
 }
 
+@article{vicenteDNFGalaxyPhotometric2016,
+  title = {{{DNF}} - {{Galaxy}} Photometric Redshift by {{Directional Neighbourhood Fitting}}},
+  author = {De Vicente, Juan and Sánchez, Eusebio and Sevilla, Ignacio},
+  date = {2016-07-01},
+  journaltitle = {Mon. Not. R. Astron. Soc.},
+  volume = {459},
+  number = {3},
+  eprint = {1511.07623},
+  eprinttype = {arXiv},
+  eprintclass = {astro-ph},
+  pages = {3078--3088},
+  issn = {0035-8711, 1365-2966},
+  doi = {10.1093/mnras/stw857},
+  url = {http://arxiv.org/abs/1511.07623},
+  urldate = {2026-04-28},
+  abstract = {Wide field images taken in several photometric bands allow simultaneous measurement of redshifts for thousands of galaxies. A variety of algorithms to make this measurement have appeared in the last few years, the majority of which can be classified as either template or training based methods. Among the latter, nearest neighbour estimatorsstand out as one of the most successful, in terms of both precision and the quality of error estimation. In this paper we describe the Directional Neighbourhood Fitting (DNF) algorithm based on the following: a new neighbourhood metric (Directional Neighbourhood), a photo-z estimation strategy (Neighbourhood Fitting) and a method for generating the photo-z probability distribution function. We compare DNF with other well-known empirical photometric redshift tools using different public datasets (Sloan Digital Sky Survey, VIMOS VLT Deep Survey and Photo-z Accuracy Testing). DNF achieves high-quality results with reliable error.},
+  keywords = {Astrophysics - Cosmology and Nongalactic Astrophysics},
+  file = {/home/sacha/Zotero/storage/2KK4TH4J/De Vicente et al. - 2016 - DNF - Galaxy photometric redshift by Directional Neighbourhood Fitting.pdf;/home/sacha/Zotero/storage/FGM4LPPF/1511.html}
+}
+
 @article{vicinanzaMinkowskiFunctionalsConvergence2019,
   title = {Minkowski Functionals of Convergence Maps and the Lensing Figure of Merit},
   author = {Vicinanza, Martina and Cardone, Vincenzo F. and Maoli, Roberto and Scaramella, Roberto and Er, Xinzhong and Tereno, Ismael},
@@ -5333,6 +5606,24 @@
   keywords = {Astrophysics - Astrophysics of Galaxies,Astrophysics - Cosmology and Nongalactic Astrophysics},
   annotation = {ADS Bibcode: 2020NatRP...2...42V},
   file = {/home/sacha/Zotero/storage/REANVDFN/Vogelsberger et al. - 2020 - Cosmological simulations of galaxy formation.pdf}
+}
+
+@article{wadadekarEstimatingPhotometricRedshifts2005,
+  title = {Estimating {{Photometric Redshifts Using Support Vector Machines}}},
+  author = {Wadadekar, Yogesh},
+  date = {2005-01-01},
+  journaltitle = {Publications of the Astronomical Society of the Pacific},
+  volume = {117},
+  pages = {79--85},
+  publisher = {IOP},
+  issn = {0004-6280},
+  doi = {10.1086/427710},
+  url = {https://ui.adsabs.harvard.edu/abs/2005PASP..117...79W},
+  urldate = {2026-04-28},
+  abstract = {We present a new approach to obtaining photometric redshifts using a kernel learning technique called ``support vector machines.'' Unlike traditional spectral energy distribution fitting, this technique requires a large and representative training set. When one is available, however, it is likely to produce results that are comparable to the best results obtained using template fitting and artificial neural networks. Additional photometric parameters such as morphology, size, and surface brightness can be easily incorporated. The technique is demonstrated using samples of galaxies from the Sloan Digital Sky Survey Data Release 2 and the hybrid galaxy formation code GalICS. The rms error in redshift estimation is below 0.03 for both samples. The strengths and limitations of the technique are assessed.},
+  keywords = {Astrophysics,Galaxies: Fundamental Parameters,Methods: Statistical},
+  annotation = {ADS Bibcode: 2005PASP..117...79W},
+  file = {/home/sacha/Zotero/storage/IUIUYVD8/Wadadekar - 2005 - Estimating Photometric Redshifts Using Support Vector Machines.pdf}
 }
 
 @article{walkerMilnesTheoryWorldStructure1937,
@@ -5495,6 +5786,24 @@
   file = {/home/sacha/Zotero/storage/IMJAK4RE/von Wietersheim-Kramsta et al. - 2025 - KiDS-SBI Simulation-based inference analysis of KiDS-1000 cosmic shear.pdf}
 }
 
+@article{wilsonPhotometricRedshiftEstimation2020,
+  title = {Photometric {{Redshift Estimation}} with {{Galaxy Morphology Using Self-organizing Maps}}},
+  author = {Wilson, Derek and Nayyeri, Hooshang and Cooray, Asantha and Häußler, Boris},
+  date = {2020-01},
+  journaltitle = {ApJ},
+  volume = {888},
+  number = {2},
+  pages = {83},
+  publisher = {The American Astronomical Society},
+  issn = {0004-637X},
+  doi = {10.3847/1538-4357/ab5a79},
+  url = {https://doi.org/10.3847/1538-4357/ab5a79},
+  urldate = {2026-04-28},
+  abstract = {We use multiband optical and near-infrared photometric observations of galaxies in the Cosmic Assembly Near-infrared Deep Extragalactic Legacy Survey to predict photometric redshifts using artificial neural networks. The multiband observations span from 0.39 to 8.0 μm for a sample of ∼1000 galaxies in the GOODS-S field for which robust size measurements are available from Hubble Space Telescope Wide Field Camera 3 observations. We use self-organizing maps (SOMs) to map the multidimensional photometric and galaxy size observations while taking advantage of existing spectroscopic redshifts at 0 {$<$} z {$<$} 2 for independent training and testing sets. We show that use of photometric and morphological data led to redshift estimates comparable to redshift measurements from modeling of spectral energy distributions and from SOMs without morphological measurements.},
+  langid = {english},
+  file = {/home/sacha/Zotero/storage/8CARFK7G/Wilson et al. - 2020 - Photometric Redshift Estimation with Galaxy Morphology Using Self-organizing Maps.pdf}
+}
+
 @article{wittmanDetectionWeakGravitational2000,
   title = {Detection of Weak Gravitational Lensing Distortions of Distant Galaxies by Cosmic Dark Matter at Large Scales},
   author = {Wittman, David M. and Tyson, J. Anthony and Kirkman, David and Dell'Antonio, Ian and Bernstein, Gary},
@@ -5510,6 +5819,22 @@
   keywords = {Astrophysics},
   annotation = {ADS Bibcode: 2000Natur.405..143W},
   file = {/home/sacha/Zotero/storage/SQ2DDPFX/Wittman et al. - 2000 - Detection of weak gravitational lensing distortions of distant galaxies by cosmic dark matter at lar.pdf}
+}
+
+@article{wittmanOverconfidencePhotometricRedshift2016,
+  title = {Overconfidence in Photometric Redshift Estimation},
+  author = {Wittman, David and Bhaskar, Ramya and Tobin, Ryan},
+  date = {2016-04-21},
+  journaltitle = {MNRAS},
+  volume = {457},
+  number = {4},
+  pages = {4005--4011},
+  issn = {0035-8711},
+  doi = {10.1093/mnras/stw261},
+  url = {https://doi.org/10.1093/mnras/stw261},
+  urldate = {2026-04-28},
+  abstract = {We describe a new test of photometric redshift performance given a spectroscopic redshift sample. This test complements the traditional comparison of redshift differences by testing whether the probability density functions p(z) have the correct width. We test two photometric redshift codes, bpz and eazy, on each of two data sets and find that bpz is consistently overconfident (the p(z) are too narrow) while eazy produces approximately the correct level of confidence. We show that this is because eazy models the uncertainty in its spectral energy distribution templates, and that post-hoc smoothing of the bpz~p(z) provides a reasonable substitute for detailed modelling of template uncertainties. Either remedy still leaves a small surplus of galaxies with spectroscopic redshift very far from the peaks. Thus, better modelling of low-probability tails will be needed for high-precision work such as dark energy constraints with the Large Synoptic Survey Telescope and other large surveys.},
+  file = {/home/sacha/Zotero/storage/D4JHRKCE/Wittman et al. - 2016 - Overconfidence in photometric redshift estimation.pdf;/home/sacha/Zotero/storage/PE32BMR2/stw261.html}
 }
 
 @article{wongH0LiCOWXIII242020,
@@ -5616,6 +5941,23 @@
   keywords = {Cosmology and Nongalactic Astrophysics},
   annotation = {ADS Bibcode: 2025arXiv251023566Y},
   file = {/home/sacha/Zotero/storage/GLUHDKZJ/Yin et al. - 2025 - Dark Energy Survey Year 6 Results Redshift Calibration of the Weak Lensing Source Galaxies.pdf},
+  journaltitle = {ArXiv e-prints}
+}
+
+@article{yoonKiDS1000CosmicShear2025,
+  title = {{{KiDS-1000}} Cosmic Shear Reanalysis Using {{MetaCalibration}}},
+  author = {Yoon, Mijin and Hoekstra, Henk and Li, Shun-Sheng and Kuijken, Konrad and Miller, Lance and Hildebrandt, Hendrik and Heymans, Catherine and Joachimi, Benjamin and Wright, Angus H. and Asgari, Marika and family=Busch, given=Jan Luca, prefix=van den, useprefix=false and Reischke, Robert and Stölzner, Benjamin},
+  date = {2025-10-01},
+  eprint = {2510.01122},
+  eprinttype = {arXiv},
+  eprintclass = {astro-ph},
+  doi = {10.48550/arXiv.2510.01122},
+  url = {http://arxiv.org/abs/2510.01122},
+  urldate = {2026-04-28},
+  abstract = {A number of cosmic shear studies have reported results that are in mild tension with the Planck cosmic microwave measurement. To explore if this can be caused by biases in the shear estimation, we revisit the analysis of data from the Kilo-Degree Survey (KiDS) using an alternative shape measurement pipeline that is more robust to uncertainties in the calibration. To this end, we present an implementation of MetaCalibration, and compare its performance to that of lensfit, which has been used in previous analyses of these data. We find that the multiplicative bias is reduced, especially for the most distant redshifts, as derived from multi-band image simulations designed to match the KiDS data (SURFS-based KiDS-Legacy-Like Simulations: SKiLLS). For all tomographic bins we obtain a multiplicative bias \$|m|{$<$}0.017\$, with negligible additive bias. Importantly, the calibration has a negligible sensitivity to key galaxy properties. The resulting robust shear estimates were used to obtain cosmological parameter constraints. We find that the parameter \$S\_8\textbackslash equiv σ\_8 \textbackslash sqrt\{Ω\_\textbackslash mathrm\{m\}/0.3\} =0.789\_\{-0.024\}\textasciicircum\{+0.020\}\$ is consistent with the previous KiDS-1000 lensfit constraint of \$S\_8=0.776\textasciicircum\{+0.029 +0.002\}\_\{-0.027-0.003\}\$ (statistical + systematic errors). Thanks to the higher effective source density, the constraining power is improved by about 28\%. The difference in \$S\_8\$ with the Planck value remains at a similar level, 1.8\$σ\$, implying that it is not caused by the shear measurements.},
+  pubstate = {prepublished},
+  keywords = {Astrophysics - Cosmology and Nongalactic Astrophysics},
+  file = {/home/sacha/Zotero/storage/TK3MAIQ8/Yoon et al. - 2025 - KiDS-1000 cosmic shear reanalysis using MetaCalibration.pdf;/home/sacha/Zotero/storage/3995EB36/2510.html},
   journaltitle = {ArXiv e-prints}
 }
 

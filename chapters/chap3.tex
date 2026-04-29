@@ -11,13 +11,25 @@ Previous chapters exhaustively presented the physical effects contributing to th
 
 \section{Bayesian inference}
 \label{sec:bayesian_inference}
+
+Given the data collected by the surveys described in Sect.~\ref{sec: wide photometric survey}, we want to validate or rule out the different scenarios describing our universe (see Chapt.~\ref{ch:cosmological_bckgd}). Such task is genuinely a problem of \emph{statistical inference}. Among the different approaches to statistical inference, the Bayesian framework is a powerful one combining prior knowledge of the model parameters, $\bs{\omega} \in \mathbb{R}^n$, with the likelihood of observing some data, $\bs{x} \in \mathbb{R}^d$\footnote{We use the notation $\bs{x}$ as a general notation of the quantity obtained on data used for inference. In most cases, it corresponds to a summary statistic $\bs{s}$ introduced in Eq.~\eqref{eq:summary_statistic}. We will clearly make the distinction when necessary.}, where $n$ is the dimension of the parameter vector and $d$ the dimension of the data vector.
 %-----------%-----------
 %	SOUS-SECTION 
 %-----------%-----------
 \subsection{Bayes' theorem}
 \label{sec:bayes_theorem}
 
-blablabla
+Bayes' theorem \autocite{} relates key probability distributions. The \emph{posterior distribution}, $p(\bs{\omega} \, |\bs{x})$, is the quantity of interest in inference. Given some observation $\bs{x}$, it represents the probability of observing the parameters $\bs{\omega}$. The \emph{prior distribution}, $p(\bs{\omega})$, captures the knowledge we have about the parameters $\bs{\omega}$. An essential tool in inference is the \emph{likelihood function}, $\mathcal{L}(\bs{\omega}) = p(\bs{x} \, | \bs{\omega})$. This function maps the parameters $\bs{\omega}$ to the probability of observing the data $\bs{x}$ if $\bs{\omega}$ is observed. Finally, the evidence, $p(\bs{x}) = \int_{\mathbb{R}^n} {\rm d} \bs{\omega} p(\bs{x} \, |\bs{\omega})p(\bs{\omega})$, is the probability of the observation $\bs{x}$ normalised over all the possible values of the parameters $\bs{\omega}$. These quantities are related through
+%
+\begin{equation}
+\label{eq:bates_theorem}
+p(\bs{\omega} \, | \bs{x}) = \frac{p(\bs{x} \, | \bs{\omega})p(\bs{\omega})}{p(\bs{x})}.
+\end{equation}
+%
+
+
+
+It is common to distinguish `uninformative' prior, assuming a uniform prior distribution of the parameters, from `informative' priors using 
 
 \subsection{Sampling techniques}
 \label{sec:sampling_techniques}

@@ -1,5 +1,6 @@
 plot_style: config/paper.mplstyle
 config_experiment_chain: config/experiment_chain.yaml
+config_wl_experiment: config/config_wl_experiment.yaml
 sns_color_palette: Dark2
 computing_center: candide
 

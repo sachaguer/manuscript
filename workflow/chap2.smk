@@ -6,6 +6,7 @@ rule all_chap2:
         "figures/chap2/EDFN_euclid_VIS.pdf",
         "figures/chap2/EDFN_euclid.pdf",
         "figures/chap2/C_ell_derivative.pdf"
+        "figures/chap2/B_mode_experiment.pdf"
     log:
         "logs/all_chap2.txt"
 
@@ -28,6 +29,7 @@ rule image_unions_vs_euclid:
         "figures/chap2/EDFN_unions_megacam.pdf",
         "figures/chap2/EDFN_euclid_VIS.pdf",
         "figures/chap2/EDFN_euclid.pdf",
+        "figures/chap2/EDFN_euclid.pdf"
     log:
         "logs/chap2/image_unions_vs_euclid.txt"
     script:
@@ -40,3 +42,50 @@ rule c_ell_derivative:
         "logs/chap2/C_ell_derivative.txt"
     script:
         "scripts/plot_C_ell_derivative.py"
+rule B_mode_estimation:
+    output:
+        "data/B_modes/pseudo_cl_DESY3.fits",
+        "data/B_modes/pseudo_cl_KiDS-1000.fits",
+        "data/B_modes/pseudo_cl_HSCY3.fits",
+        "data/B_modes/pseudo_cl_GLASS_mock.fits",
+        "data/B_modes/pseudo_cl_covariance_DESY3.fits",
+        "data/B_modes/pseudo_cl_covariance_KiDS-1000.fits",
+        "data/B_modes/pseudo_cl_covariance_HSCY3.fits",
+        "data/B_modes/pseudo_cl_covariance_GLASS_mock.fits",
+        "data/B_modes/pure_EB_correlation_DESY3.pkl",
+        "data/B_modes/pure_EB_correlation_KiDS-1000.pkl",
+        "data/B_modes/pure_EB_correlation_HSCY3.pkl",
+        "data/B_modes/pure_EB_correlation_GLASS_mock.pkl",
+        "data/B_modes/cosebis_DESY3.pkl",
+        "data/B_modes/cosebis_KiDS-1000.pkl",
+        "data/B_modes/cosebis_HSCY3.pkl",
+        "data/B_modes/cosebis_GLASS_mock.pkl"
+    log:
+        "logs/chap2/B_mode_estimation.txt"
+    script:
+        "scripts/estimate_B_modes.py"
+
+rule plot_B_mode_experiment:
+    input:
+        cl_des="data/B_modes/pseudo_cl_DESY3.fits",
+        cl_kids="data/B_modes/pseudo_cl_KiDS-1000.fits",
+        cl_hsc="data/B_modes/pseudo_cl_HSCY3.fits",
+        cl_glass="data/B_modes/pseudo_cl_GLASS_mock.fits",
+        cov_cl_des="data/B_modes/pseudo_cl_covariance_DESY3.fits",
+        cov_cl_kids="data/B_modes/pseudo_cl_covariance_KiDS-1000.fits",
+        cov_cl_hsc="data/B_modes/pseudo_cl_covariance_HSCY3.fits",
+        cov_cl_glass="data/B_modes/pseudo_cl_covariance_GLASS_mock.fits",
+        pure_eb_des="data/B_modes/pure_EB_correlation_DESY3.pkl",
+        pure_eb_kids="data/B_modes/pure_EB_correlation_KiDS-1000.pkl",
+        pure_eb_hsc="data/B_modes/pure_EB_correlation_HSCY3.pkl",
+        pure_eb_glass="data/B_modes/pure_EB_correlation_GLASS_mock.pkl",
+        cosebis_des="data/B_modes/cosebis_DESY3.pkl",
+        cosebis_kids="data/B_modes/cosebis_KiDS-1000.pkl",
+        cosebis_hsc="data/B_modes/cosebis_HSCY3.pkl",
+        cosebis_glass="data/B_modes/cosebis_GLASS_mock.pkl"
+    output:
+        "figures/chap2/B_mode_experiment.pdf"
+    log:
+        "logs/chap2/plot_B_mode_experiment.txt"
+    script:
+        "scripts/plot_b_modes_experiments.py"

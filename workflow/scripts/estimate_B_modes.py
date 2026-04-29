@@ -146,15 +146,20 @@ def return_calibrated_cols(experiment, config):
         mask = (catalog[config_wl_experiment[experiment]["flag_col"]] == 1)
 
         # Mask B-mode region
+        logging.info(f"Masking {np.sum(~mask)} galaxies for HSC Y3 based on B-mode flag column")
         ra, dec, e1, e2, w = ra[mask], dec[mask], e1[mask], e2[mask], w[mask]
         m, c1, c2, e_rms = m[mask], c1[mask], c2[mask], e_rms[mask]
 
         # Compute the shear responsivity
         r = 1 - np.average(e_rms**2, weights=w)
+        mhat = np.average(m, weights=w)
 
         # Calibrate the ellipticities
-        e1 = (2*r*(1+m))**(-1)*e1 - c1 / (1+m)
-        e2 = (2*r*(1+m))**(-1)*e2 - c2 / (1+m)
+        e1 = (2*r*(1+mhat))**(-1)*e1 - c1 / (1+mhat)
+        e2 = (2*r*(1+mhat))**(-1)*e2 - c2 / (1+mhat)
+
+        e1 -= np.average(e1, weights=w)
+        e2 -= np.average(e2, weights=w)
     elif experiment == "GLASS_mock":
         ra[ra<0] += 360 #Make sure the ra is between 0 and 360
     return ra, dec, e1, e2, w

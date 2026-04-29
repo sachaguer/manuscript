@@ -28,7 +28,6 @@ rule image_unions_vs_euclid:
         "figures/chap2/EDFN_unions.pdf",
         "figures/chap2/EDFN_unions_megacam.pdf",
         "figures/chap2/EDFN_euclid_VIS.pdf",
-        "figures/chap2/EDFN_euclid.pdf",
         "figures/chap2/EDFN_euclid.pdf"
     log:
         "logs/chap2/image_unions_vs_euclid.txt"

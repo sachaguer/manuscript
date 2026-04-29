@@ -811,7 +811,7 @@ Finally, $E/B$-mode decomposition is naturally performed when computing the angu
 
 Altogether, pure $E/B$ correlation functions, \gls*{cosebis}, and angular power spectra are complementary estimators to evaluate the presence of $B$-modes in the data and to understand their origin. The different scales or modes used to assess the $B$-mode contamination and the way it weights the cosmological information make the interpretation of the results complex. I believe that a consistent understanding of the $B$-mode contamination across these different estimators is essential to gain trust in the data analysis process that leads to the cosmological constraints. Cleaning data from $B$-mode contamination is a complex task that does not have a systematic approach to be solved. Stage III surveys have shown different, more or less clean, approaches to handle the $B$-modes \autocite{wrightKiDSLegacyCosmologicalConstraints2025}. The approach we used in the \gls*{unions} first cosmological analysis is presented in \autocite{daleyUNIONS3500WeakLensing2026} and will be summarised in Sect.~\ref{sec:systematic_effects_weak_lensing}.
 
-Figure~\ref{fig:B_mode_estimator_relationship} summarises the relationship between the different $B$-mode estimators. As an illustration of these estimators Fig.~\ref{} shows the $B$-mode estimators measured on a \texttt{GLASS} mock galaxy catalog \autocite{tessoreGLASSGeneratorLarge2023}, blabla
+Figure~\ref{fig:B_mode_estimator_relationship} summarises the relationship between the different $B$-mode estimators. As an illustration of these estimators Fig.~\ref{fig:B_mode_experiment} shows the $B$-mode estimators measured on a \texttt{GLASS} mock galaxy catalog \autocite{tessoreGLASSGeneratorLarge2023}, blabla
 
 \begin{figure}
     \input{figures/chap2/B_mode_estimator_relationship.tex}
@@ -819,8 +819,12 @@ Figure~\ref{fig:B_mode_estimator_relationship} summarises the relationship betwe
     \label{fig:B_mode_estimator_relationship}
 \end{figure}
 
-
-\SG{Maybe move it later when talking about systematic effects.} Note that there is no reason that the scales or modes polluted by $B$-modes by a certain systematic should be the same than the ones polluted in the $E$-modes. These estimators provide a necessary test to evaluate the presence of systematic effects polluting the signal but the most important is, at the end of the day, to identify and remove the source of the $B$-modes, e.g. using forward modelling approaches to understand the $B$-mode signature of some systematic effects \autocite{asgariConsistentCosmicShear2019}. 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/chap2/B_mode_experiment.pdf}
+    \caption{Example of $B$-mode esimations on a \texttt{GLASS} mock galaxy catalog and \gls*{des} Year 3, \gls*{kids}-1000, and \gls*{hsc} Year 3 datasets. \textit{Top panel}: $BB$ angular power spectrum. Error bars obtained with \texttt{NaMaster} (see Sect.~\ref{}). \textit{Middle panel}: pure $E/B$ correlation functions. Errorbars are obtained with a jackknife method. \textit{Bottom panel}: \gls*{cosebis} modes with an integration range of $\vartheta \in [0.5^\prime, 300^\prime]$. Error bars are obtained with a jackknife method. Each dataset considered pass the null tests for $B$-modes \SG{Rerunning the calibration of HSC to confirm this}.}
+    \label{fig:B_mode_experiment}
+\end{figure}
 
 \subsection{Higher-order statistics}
 \label{sec: higher-order_statistics}
@@ -859,10 +863,10 @@ More involved approach can be used to capture more complex topological features 
 \begin{align}
     V_0(\nu) &= \int_{Q_\nu} {\rm d}a, \nonumber\\
     V_1(\nu) &= \frac{1}{4} \int_{\partial Q_\nu} {\rm d}l, \nonumber\\
-    V_2(\nu) &= \frac{1}{2\pi} \int_{\partial Q_\nu} {\rm d}l \, \mathcal{\kappa},
+    V_2(\nu) &= \frac{1}{2\pi} \int_{\partial Q_\nu} {\rm d}l \, \mathcal{K},
 \end{align}
 %
-where ${\rm d}a$ is the area element, ${\rm d}l$ is the line element of the border of the excursion set $\partial Q_{\nu}$, and $\mathcal{\kappa}$ is the geodesic curvature of $\partial Q_\nu$. The evolution of the Minkowski functionals with the threshold $\nu$ captures the topology of the convergence field and is sensitive to cosmology \autocite{vicinanzaMinkowskiFunctionalsConvergence2019}. On the same line of idea, the Betti numbers, $\beta_i(\nu)$, are topological invariantsthat formalise the pure topological information in a given field through the relationship between singularity structure and connectivity. They can be obtained as integrals of peak, trough, and saddle counts of the convergence field \autocite{euclidcollaborationEuclidPreparationXXVIII2023}. Betti numbers measured from persistence diagrams have been used to constrain cosmology in the \gls{des} \autocite{pratDarkEnergySurvey2026} providing 70\% tighter constraints in the $(\Omega_m, S_8)$ plane compared to second-order statistics alone.
+where ${\rm d}a$ is the area element, ${\rm d}l$ is the line element of the border of the excursion set $\partial Q_{\nu}$, and $\mathcal{K}$ is the geodesic curvature of $\partial Q_\nu$. The evolution of the Minkowski functionals with the threshold $\nu$ captures the topology of the convergence field and is sensitive to cosmology \autocite{vicinanzaMinkowskiFunctionalsConvergence2019}. On the same line of idea, the Betti numbers, $\beta_i(\nu)$, are topological invariantsthat formalise the pure topological information in a given field through the relationship between singularity structure and connectivity. They can be obtained as integrals of peak, trough, and saddle counts of the convergence field \autocite{euclidcollaborationEuclidPreparationXXVIII2023}. Betti numbers measured from persistence diagrams have been used to constrain cosmology in the \gls{des} \autocite{pratDarkEnergySurvey2026} providing 70\% tighter constraints in the $(\Omega_m, S_8)$ plane compared to second-order statistics alone.
 
 \subsubsection{Modelling of higher-order statistics}
 
@@ -881,10 +885,53 @@ A recent approach to cosmological parameter inference is to bypass the use of su
 Currently, field-level inference has put constraints on cosmology and initial conditions with galaxy clustering using the 2M++ galaxy catalogue \autocite{mcalpineManticoreProjectDigital2025}. Initial conditions can be used to produce a digital twin of the universe. It provides useful inputs for studies relying on, e.g., peculiar velocities. The fact field-level inference estimates the initial conditions of the universe is unique as no other known methodology constrains this quantity. Naturally, field-level inference extracts cosmological information at the pixel level and will therefore be more sensitive to model misspecification requiring a careful understanding and treatment of systematic effect in the forward modelling.
 
 \SG{WHAT IS BELOW IS BEING FINALISED AND IS NOT YET READY TO BE READ.}
+
 \subsection{Systematic effects in weak lensing measurements}
 \label{sec:systematic_effects_weak_lensing}
 
+The recognised difficulty associated with cosmic shear measurement is the sensitivity to many subtle physical effects that modify the weak gravitational lensing cosmological signal in a systematic manner. These effects can originate from bugs or defaults of the data reduction pipelines (see Sect.~\ref{sec: cosmic shear pipeline}) or from modelling uncertainty related to physical processes that are not fully understood. This leads to a natural distinction between astrophysical and instrumental systematic effects. While the former are accounted for at the inference stage by including nuisance parameters in the model, the latter are usually survey specific. Different choices made in cosmic shear pipeline can lead to different methods to account for instrumental systematic effects. Hence, a good understanding of the data reduction pipeline is required to understand the instrumental systematic effects and how to mitigate them. This section presents the main known source of systematic contributions to cosmic shear measurements and illustrate the impact of these effects on the power spectrum in Fig.~\ref{fig:c_ell_systematic}.
 
+\subsubsection{Shear biases}
+\label{sec:sys_shear_biases}
+
+Shear biases and their calibration strategies have already been introduced in Sect.~\ref{sec: selecting_source_galaxies}. As highlighted in Sect.~\ref{sec: euclid}, the sensitivity of the cosmic shear power spectrum to shear biases puts stringent requirements on the control of shear biases. Indeed, additive biases will contribute constant additive offsets to the angular power spectra and the \gls*{2pcf}. \gls*{psf} effects can add scale-dependence to the additive bias and will be the main topic of Chapt.~\ref{ch:galaxy-PSF correlations}. The component averaged multiplicative bias, $m$, scales the power spectrum by a factor of $(1+m)^2$. Ignoring or misestimating the multiplicative bias thus leads to a direct bias on the amplitude of the growth of structures. It is therefore usual to include the multiplicative bias as a nuisance parameter in the cosmological inference to account for the uncertainty in the calibration process. Usually, no uncertainty is propagated related to the $c$-bias correction. However, the significance of the \gls*{psf} contribution in the \gls*{unions} data analysis led us to include an additive bias nuisance parameter in the cosmological inference (see Chapt.~\ref{ch:UNIONS_cosmology}).
+
+\subsubsection{Redshift distribution uncertainty}
+\label{sec:sys_redshift_distribution}
+
+As mentionned in Sect.~\ref{sec:photometric_redshift_estimation}, estimating accurately the redshift distribution is a complex process. Cosmic shear measurements are mostly sensitive to the mean redshift of the distribution as it is sensitive to the integrated redshift distribution (see Eq.~\eqref{eq:lensing_kernel} and \eqref{eq:angular_power_spectrum_convergence}). Given the uncertainty of the process, it is usual to include a shift of the mean redshift of the distribution as a nuisance parameter in the cosmological inference. This shift directly translates into a shift of the lensing kernel and thus a shift of the amplitude of the power spectrum, similar to the multiplicative bias. The shift and its uncertainty are estimated from $N$-body simulations, in the same spirit than the multiplicative bias with image simulations. However, recent results from \gls*{des} Year 6 have shown that the calibration itself does not provide stable results on the growth of structures \autocite{collaborationDarkEnergySurvey2026a}. Ideally, uncertainty associated to the redshift calibration methodology should be included in that process. It is particularly important to assess the validity of the $S_8$ tension as recent results from \gls*{kids}-Legacy \autocite{wrightKiDSLegacyCosmologicalConstraints2025} have shown improved consistency with \textit{Planck} after improving, namely, the redshift estimation and calibration pipeline. Finally, note that intrinsic alignments (see Sect.~\ref{sec:sys_intrinsic_alignments}) are sensitive to the full shape of the redshift distribution such that marginalising only on the mean redshift shift might not be sufficient to account for the uncertainty in the redshift distribution when constraining cosmic shear data polluted by intrinsic alignment.
+
+\subsubsection{Intrinsic alignments}
+\label{sec:sys_intrinsic_alignments}
+
+In Sect.~\ref{sec: estimating shear from galaxies}, the estimation of the shear from an ensemble average of galaxy shapes rely on the assumption that the intrinsic shape of galaxies average to zero. However, the intrinsic shape of galaxies is correlated with the \gls*{lss} via so-called intrinsic alignments \autocite{joachimiGalaxyAlignmentsOverview2015,lammanIAGuideBreakdown2024,chisariRisingTideIntrinsic2025}, such that the assumption is not valid. Modelling intrinsic alignments of galaxies is a complex task as it depends on the galaxy formation and evolution processes that are not fully understood. The current status of direct measurements \autocite{johnstonKiDS+GAMAIntrinsicAlignment2019,samuroffDarkEnergySurvey2023,fortunaKiDS1000WeakLensing2025,hervaspetersUNIONSDirectMeasurement2025} shows strong intrinsic alignment of red elliptical galaxies and null detections for blue spiral galaxies. The \gls{nla} model is a standard intrinsic alignment model \autocite{hirataIntrinsicAlignmentlensingInterference2004,bridleDarkEnergyConstraints2007} relying on a linear expansion of the galaxy ellipticity but using the full non-linear power spectrum. The typical contribution to the angular power spectrum of such intrinsic alignment model is a negative $E$-mode (see Fig.~\ref{fig:e_and_b_modes}) as intrinsic alignments tend to align galaxies towards the overdensity. Fig.~\ref{fig:c_ell_systematic} shows the contribution of the \gls*{nla} model to the angular power spectrum parametrise by the amplitude of intrinsic alignment $A_{\rm IA}$.
+
+Higher-order models like the \gls{tatt} \autocite[\gls{tatt};][]{blazekLinearGalaxyAlignments2019,samuroffAdvancesConstrainingIntrinsic2021} write the intrinsic shape of galaxies as an expansion of the trace-free tidal field tensor. This allows in particular to model the intrinsic alignment of blue galaxies whose configuration depends on angular momentum rather than being pressure supported. No preference has been found for \gls*{tatt} over \gls*{nla} from direct measurements so far.
+
+Recent cosmic shear analysis complemented the \gls*{nla} model with, e.g., scale dependence, trends in redshift, luminosity or host halo mass. \gls*{kids}-Legacy analysis \autocite{wrightKiDSLegacyCosmologicalConstraints2025} add the dependency on the host halo mass to account for the dichotomy between early- and late-type galaxies and the scaling of the intrinsic alignment amplitude with host halo mass, both of which have solid theoretical underpinning \autocite{joachimiConstraintsIntrinsicAlignment2011,fortunaKiDS1000WeakLensing2025}. Intrinsic aligment remains a challenging source of systematic effects for upcoming Stage IV surveys. Recent work on \textit{Euclid} Flagship simulation \autocite{castanderEuclidFlagshipGalaxy2025} show that the \gls*{tatt} model augmented with redshift dependence is the most flexible while providing a good trade-off between constraining power, bias, and degeneracies with photometric redshift nuisance parameters \autocite{collaborationEuclidPreparationImpact2026a}.
+
+\subsubsection{Baryonic feedback}
+\label{sec:sys_baryonic_feedback}
+
+The way baryonic feedback affects the matter density was discussed in Sect.~\ref{sec:non_linear_growth}. The reduced power in the matter density propagates to the angular power spectrum and \gls*{2pcf} of the shear field. Fig.~\ref{fig:c_ell_systematic} shows the impact of baryonic feedback on the angular power spectrum using \texttt{HMCode2020} with and without baryonic feedback \autocite{meadHmcode2020ImprovedModelling2021}. Because of the projection, the angular power spectrum amplitude can be affected on large scales as well. The amplitude of the impact and the range of $\ell$ affected not only depends on the baryonic feedback amplitude but also on the shape of the redshift distribution.
+
+Two methodologies are used to downplay the impact of baryonic feedback modelling uncertainty. On the one hand, scale cuts are derived to remove the scales where two fits to synthetic data vectors, including one polluted by baryonic feedback from hydrodynamical simulations, show significant bias on cosmological parameters \autocite{sanchez-cidDarkEnergySurvey2026}. On the other hand, nuisance parameters associated to baryonic feedback can be included in the cosmological inference to marginalise over the uncertainty in the modelling of baryonic feedback, e.g. the $T_{\rm AGN}$ parameter of \texttt{HMCode2020}. Conservative approach should exploit both strategies to ensure that the cosmological constraints are robust to the modelling uncertainty of baryonic feedback.
+
+\begin{figure}
+    \centering
+    \caption{blabla}
+    \label{fig:c_ell_systematic}
+\end{figure}
+
+\subsubsection{Higher-order statistics sensitivity to systematic effects}
+\label{sec:sys_higher_order_statistics}
+
+Previous sections mostly focused on the impact of the different systematic effects to the cosmic shear power spectrum, but it appears natural that higher-order statistics introduced in Sect.~\ref{sec: higher-order_statistics} will be affected by these systematic effects as well. However, the precise impact of these systematic effects on higher-order statistics remains to be understood.
+
+\subsubsection{The complexity of $B$-mode null tests}
+\label{sec:sys_B_mode_null_tests}
+
+\SG{Maybe move it later when talking about systematic effects.} Note that there is no reason that the scales or modes polluted by $B$-modes by a certain systematic should be the same than the ones polluted in the $E$-modes. These estimators provide a necessary test to evaluate the presence of systematic effects polluting the signal but the most important is, at the end of the day, to identify and remove the source of the $B$-modes, e.g. using forward modelling approaches to understand the $B$-mode signature of some systematic effects \autocite{asgariConsistentCosmicShear2019}. 
 
 
 

@@ -5,8 +5,9 @@ rule all_chap2:
         "figures/chap2/EDFN_unions_megacam.pdf",
         "figures/chap2/EDFN_euclid_VIS.pdf",
         "figures/chap2/EDFN_euclid.pdf",
-        "figures/chap2/C_ell_derivative.pdf"
-        "figures/chap2/B_mode_experiment.pdf"
+        "figures/chap2/C_ell_derivative.pdf",
+        "figures/chap2/B_mode_experiment.pdf",
+        "figures/chap2/c_ell_systematics.pdf"
     log:
         "logs/all_chap2.txt"
 
@@ -88,3 +89,17 @@ rule plot_B_mode_experiment:
         "logs/chap2/plot_B_mode_experiment.txt"
     script:
         "scripts/plot_b_modes_experiments.py"
+
+rule plot_c_ell_systematics:
+    output:
+        "figures/chap2/c_ell_systematics.pdf"
+    log:
+        "logs/chap2/plot_c_ell_systematics.txt"
+    params:
+        mnu=0.06,
+        log_T_AGN_fid=7.8,
+        c=1e-4,
+        m=2e-2,
+        a_ia=1.0
+    script:
+        "scripts/plot_c_ell_systematics.py"

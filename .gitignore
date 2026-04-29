@@ -7,4 +7,5 @@ logs
 __pycache__
 *.aux
 snakemake
+launch_scripts
 param_values.txt

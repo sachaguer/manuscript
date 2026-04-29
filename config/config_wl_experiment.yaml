@@ -1,0 +1,51 @@
+dataset_directory: "/n09data/guerrini/data/"
+
+GLASS_mock:
+  subdir: "GLASS_mock/"
+  path: "unions_glass_sim_00001_4096.fits"
+  ra_col: "ra"
+  dec_col: "dec"
+  e1_col: "e1"
+  e2_col: "e2"
+  w_col: "w"
+  R11_col: None
+  R22_col: None
+  flag_col: None
+
+DESY3:
+  subdir: "DES/"
+  path: "DES_Y3_cut.fits"
+  ra_col: "ra"
+  dec_col: "dec"
+  e1_col: "e1"
+  e2_col: "e2"
+  w_col: "w"
+  R11_col: "R11"
+  R22_col: "R22"
+  flag_col: None
+
+KiDS-1000:
+  subdir: "KiDS-1000/"
+  path: "KiDS_DR4.1_ugriZYJHKs_SOM_gold_WL_cat.fits"
+  ra_col: "RAJ2000"
+  dec_col: "DECJ2000"
+  e1_col: "e1"
+  e2_col: "e2"
+  w_col: "weight"
+  R11_col: None
+  R22_col: None
+  flag_col: None
+
+HSCY3:
+  subdir: "HSC/"
+  path: "HSCY3_wl_catalog.fits"
+  ra_col: "i_ra"
+  dec_col: "i_dec"
+  e1_col: "i_hsmshaperegauss_e1"
+  e2_col: "i_hsmshaperegauss_e2"
+  w_col: "i_hsmshaperegauss_derived_weight"
+  m_col: "i_hsmshaperegauss_derived_shear_bias_m"
+  c1_col: "i_hsmshaperegauss_derived_shear_bias_c1"
+  c2_col: "i_hsmshaperegauss_derived_shear_bias_c2"
+  e_rms_col: "i_hsmshaperegauss_derived_rms_e"
+  flag_col: "b_mode_mask"

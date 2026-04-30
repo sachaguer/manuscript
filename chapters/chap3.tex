@@ -12,47 +12,168 @@ Previous chapters exhaustively presented the physical effects contributing to th
 \section{Bayesian inference}
 \label{sec:bayesian_inference}
 
-Given the data collected by the surveys described in Sect.~\ref{sec: wide photometric survey}, we want to validate or rule out the different scenarios describing our universe (see Chapt.~\ref{ch:cosmological_bckgd}). Such task is genuinely a problem of \emph{statistical inference}. Among the different approaches to statistical inference, the Bayesian framework is a powerful one combining prior knowledge of the model parameters, $\bs{\omega} \in \mathbb{R}^n$, with the likelihood of observing some data, $\bs{x} \in \mathbb{R}^d$\footnote{We use the notation $\bs{x}$ as a general notation of the quantity obtained on data used for inference. In most cases, it corresponds to a summary statistic $\bs{s}$ introduced in Eq.~\eqref{eq:summary_statistic}. We will clearly make the distinction when necessary.}, where $n$ is the dimension of the parameter vector and $d$ the dimension of the data vector.
+Given the data collected by the surveys described in Sect.~\ref{sec: wide photometric survey}, we want to validate or rule out the different scenarios describing our universe (see Chapt.~\ref{ch:cosmological_bckgd}). Such task is genuinely a problem of \emph{statistical inference}. Among the different approaches to statistical inference, the Bayesian framework is a powerful one combining prior knowledge of the model parameters, $\bs{\omega} \in \mathbb{R}^n$, with the likelihood of observing some data, $\bs{x} \in \mathbb{R}^d$,\footnote{We use the notation $\bs{x}$ as a general notation of the quantity obtained on data used for inference. In most cases, it corresponds to a summary statistic $\bs{s}$ introduced in Eq.~\eqref{eq:summary_statistic}. We will clearly make the distinction when necessary.} where $n$ is the dimension of the parameter vector and $d$ the dimension of the data vector.
 %-----------%-----------
 %	SOUS-SECTION 
 %-----------%-----------
 \subsection{Bayes' theorem}
 \label{sec:bayes_theorem}
 
-Bayes' theorem \autocite{} relates key probability distributions. The \emph{posterior distribution}, $p(\bs{\omega} \, |\bs{x})$, is the quantity of interest in inference. Given some observation $\bs{x}$, it represents the probability of observing the parameters $\bs{\omega}$. The \emph{prior distribution}, $p(\bs{\omega})$, captures the knowledge we have about the parameters $\bs{\omega}$. An essential tool in inference is the \emph{likelihood function}, $\mathcal{L}(\bs{\omega}) = p(\bs{x} \, | \bs{\omega})$. This function maps the parameters $\bs{\omega}$ to the probability of observing the data $\bs{x}$ if $\bs{\omega}$ is observed. Finally, the evidence, $p(\bs{x}) = \int_{\mathbb{R}^n} {\rm d} \bs{\omega} p(\bs{x} \, |\bs{\omega})p(\bs{\omega})$, is the probability of the observation $\bs{x}$ normalised over all the possible values of the parameters $\bs{\omega}$. These quantities are related through
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap3/illustration_bayesian_inference.pdf}
+    \caption{Illustration of the different probability distributions involved in Bayesian inference.}
+    \label{fig:illustration_bayesian_inference}
+\end{wrapfigure}
+
+Bayes' theorem \autocite{bayesLIIEssaySolving1763} relates key probability distributions. The \emph{posterior distribution}, $p(\bs{\omega} \, |\bs{x})$, is the quantity of interest in inference. Given some observation $\bs{x}$, it represents the probability of observing the parameters $\bs{\omega}$. The \emph{prior distribution}, $p(\bs{\omega})$, captures the knowledge we have about the parameters $\bs{\omega}$. An essential tool in inference is the \emph{likelihood function}, $\mathcal{L}(\bs{\omega}) = p(\bs{x} \, | \bs{\omega})$. This function maps the parameters $\bs{\omega}$ to the probability of observing the data $\bs{x}$ if $\bs{\omega}$ is observed. Finally, the \emph{evidence}, $\mathcal{Z} \equiv p(\bs{x}) = \int_{\mathbb{R}^n} {\rm d}\bs{\omega} \, p(\bs{x} \, |\bs{\omega})p(\bs{\omega})$, is the probability of the observation $\bs{x}$ normalised over all the possible values of the parameters $\bs{\omega}$. These quantities are related through
 %
 \begin{equation}
-\label{eq:bates_theorem}
-p(\bs{\omega} \, | \bs{x}) = \frac{p(\bs{x} \, | \bs{\omega})p(\bs{\omega})}{p(\bs{x})}.
+\label{eq:bayes_theorem}
+p(\bs{\omega} \, | \bs{x}) = \frac{p(\bs{x} \, | \bs{\omega})p(\bs{\omega})}{p(\bs{x})}=\frac{p(\bs{x}, \bs{\omega})}{p(\bs{x})},
 \end{equation}
 %
+where $p(\bs{x}, \bs{\omega})$ is the \emph{joint probability distribution} of $\bs{x}$ and $\bs{\omega}$. From this formula, the inference task is depicted as an optimisation of the likelihood function weighted by the prior knowledge. We commonly distinguish `uninformative' prior, assuming a uniform prior distribution of the parameters, from `informative' priors derived from an external dataset, simulations, or theoretical expectations. The evidence appears as a normalisation constant in Eq.~\eqref{eq:bayes_theorem}, as it does not depend on the parameters $\bs{\omega}$. This is a challenging quantity to compute \autocite[see Sect.~\ref{sec:sampling_techniques} for a method to compute it, and ][]{polanskaLearnedHarmonicMean2025}, but it is not necessary for parameter inference. Note that the evidence is a useful quantity to compare models, say $\mathcal{M}_1$ and $\mathcal{M}_2$, through the Bayes factor or evidence ratio, $B_{12} = p(\bs{x} \, | \mathcal{M}_1) / p(\bs{x} \, | \mathcal{M}_2)$. The conditionning with respect to the model will be dropped in the rest of the thesis. Figure~\ref{fig:illustration_bayesian_inference} visually summarises the different probability distributions involved in the inference process in a simple case of a one-dimensional parameter $\omega$ and a one-dimensional data $x$.
 
-
-
-It is common to distinguish `uninformative' prior, assuming a uniform prior distribution of the parameters, from `informative' priors using 
-
-\subsection{Sampling techniques}
-\label{sec:sampling_techniques}
+The likelihood function, as the key quantity to optimise for, must be carefully defined. In weak lensing analysis, it is standard to assume a multivatiate Gaussian likelihood
+%
+\begin{equation}
+\label{eq:gaussian_likelihood}
+\mathcal{L}(\bs{\omega}) = \frac{1}{\sqrt{(2\pi)^d \det \bs{\Sigma}}} \exp \left[ -\frac{1}{2} \underbrace{(\bs{x} - \bs{\mu}(\bs{\omega}))^T \bs{\Sigma}(\bs{\omega})^{-1} (\bs{x} - \bs{\mu}(\bs{\omega}))}_{\chi^2} \right],
+\end{equation}
+%
+where $\bs{\mu}$ and $\bs{\Sigma}$ are the mean and covariance of the data $\bs{x}$ evaluated at parameters $\bs{\omega}$, respectively. The Gaussian likelihood is well motivated as long as the considered statistics is sufficiently well sampled such that the ensemble average follows a Gaussian distribution, following the central limit theorem. Some cases were the assumption does not hold have been identified \autocite{sellentinParameterInferenceEstimated2015,heavensCombiningEstimatedAnalytic2026}, despite the developed debiasing methods \autocite{hartlapWhyYourModel2007}. In such cases, the likelihood function must be modified to account for the non-Gaussianity of the data. \gls*{ili} is a methodology that allows to account for suc non-Gaussianity (see Sect.~\ref{sec:implicit_likelihood_inference}).
 
 \subsection{Nuisance parameters}
 \label{sec:nuisance_parameters}
 
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \input{figures/chap3/illustration_hierarchical_model.tex}
+    \caption{Illustration of a simplified hierarchical model for weak lensing inference. Circular nodes represent random vairables (cosmological parameters, $\bs{\omega}$, and initial conditions, $\bs{z}$). Rectangular nodes represent deterministically derived quantities. The arrows represent the dependencies between the variables.}
+    \label{fig:illustration_hierarchical model}
+\end{wrapfigure}
+
+Not all the parameters are of interest for the inference task. In weak lensing, for example, the observations primarily constrain the growth of structure (see Fig.~\ref{fig:c_ell_derivatives}) but is insensitive to the expansion rate of the universe, $h$. Such parameters are called \emph{nuisance parameters} or \emph{latent variables}: they are require to model the data in its whole complexity but are either unconstrained or not of interest for the inference task. We will note $\bs{z} \in \mathbb{R}^m$ the vector of nuisance parameters, where $m$ is the dimension of the nuisance parameter vector. The extra complexity it adds to the inference task, is that we are now interested by the posterior distribution of the parameters of interest, $\bs{\omega}$, marginalised over the nuisance parameters $\bs{z}$:
+%
+\begin{equation}
+\label{eq:marginalised_posterior}
+p(\bs{\omega} \, | \bs{x}) = \int_{\mathbb{R}^m} {\rm d}\bs{z} \, p(\bs{\omega}, \bs{z} \, | \bs{x}).
+\end{equation}
+%
+This is usually done by describing the inference task in a hierarchical manner \SG{Find a nice citation for hierarchical models} as $p(\bs{x}, \bs{z}, \bs{\omega}) \propto p(\bs{x} \, | \bs{\omega}, \bs{z})p(\bs{z} \, | \bs{\omega})p(\bs{\omega})$. For example, given cosmological parameters $\bs{\omega}$ and the universe initial conditions $\bs{z}$, one can derive the convergence map (given some redshift distribution of galaxies) and the associated summary statistics $\bs{s}$, which is the data used for inference (see Fig.~\ref{fig:illustration_hierarchical model}).
+
+Nuisance parameters are not litterally `nuisance'. They can model secondary physical effects (e.g. intrinsic alignments, baryonic effects), or marginalise on calibrated quantities (e.g., multiplicative bias, \gls*{psf} systematics). Misspecification in the modelling of nuisance parameters can lead to biased inference of cosmological parameters. They also contribute to the uncertainty of the cosmological parameters. In a hierarchical framework, latent variables typically contribute to the variance of the observation. This variance can be implemented directly as a latent variable $\bs{z}$ at inference level, or in the modelling of the covariance $\bs{\Sigma}$ in Eq.~\eqref{eq:gaussian_likelihood}\footnote{Initial conditions are not specified in the modelling of two-point statistics for example. A cosmic variance contribution is thus added to the covariance to account for this effect.}. The main difficulty of inference tasks is to effectively compute the marginalised posterior distribution in Eq.~\eqref{eq:marginalised_posterior} in the presence of a medium to large number of nuisance parameters, which is the case for cosmological analyses. The solution is to rely on sampling techniques presented hereafter. 
+
+\subsection{Sampling techniques}
+\label{sec:sampling_techniques}
+
+Sampling consists in drawing parameter vectors $(\bs{\omega}, \bs{z})$ representative of the posterior distribution $p(\bs{\omega}, \bs{z} \, | \bs{x})$. From these samples, one can compute the marginalised posterior distribution of the parameters of interest $\bs{\omega}$ by simply ignoring the nuisance parameters $\bs{z}$ in the samples. The main sampling techniques used in cosmology are \glsentryfull*{mcmc} and nested sampling.
+
+\subsubsection{\glsentryfull{mcmc}}
+
+\gls*{mcmc} is a class of algorithms that constructs a \emph{Markov chain} whose stationary distribution is the target posterior distribution $p(\bs{\omega} \, | \bs{x})$\footnote{dropping the nuisance parameters for simplicity.}. A Markov chain is stochastic process, $\{ X_t \}_{t \in \mathbb{N}}$, that has no memory, i.e.,
+%
+\begin{equation}
+\label{eq:markov_property}
+\mathbb{P}(X_{t+1}=x_{t+1} \, | X_t=x_t, \ldots, X_0=x_0) = \mathbb{P}(X_{t+1}=x_{t+1} \, | X_t=x_t),
+\end{equation}
+%
+where $x_t$ belongs to a given state space. The ergodic theorem garanties that the Markov chain converges to a stationary distribution $\pi$. \gls*{mcmc} algorithms are designed to construct Markov chains whose stationary distribution is a target posterior distribution, whose `unnormalised' probability density can be evaluated.
+
+The most standard algorithm is the \gls{mh} algorithm \autocite{metropolisEquationStateCalculations1953,hastingsMonteCarloSampling1970}. It relies on a proposal $Q(\bs{\omega}_{t+1} \, | \bs{\omega}_t)$ describing the dynamics of the Markov chain from one sample to the other. The proposal generates a candidate $\bs{\omega}^\prime$ at each steap. If the probability of the candidate is higher than the current sample, i.e., $p(\bs{\omega}^\prime \, | \bs{x}) > p(\bs{\omega}_t \, | \bs{x})$, the candidate is accepted as the next sample of the chain. Otherwise, it is accepted with a probability 
+%
+\begin{equation}
+\label{eq:acceptance_probability}
+    \alpha(\bs{\omega}^\prime, \bs{\omega}_t) = \min \left( 1, \frac{p(\bs{\omega}^\prime \, | \bs{x}) Q(\bs{\omega}_t \, | \bs{\omega}^\prime)}{p(\bs{\omega}_t \, | \bs{x}) Q(\bs{\omega}^\prime \, | \bs{\omega}_t)} \right).
+\end{equation}
+%
+Note that the acceptance rate does not depend on the evidence, hence why the unnormalised posterior distribution is sufficient for \gls*{mcmc} sampling. A commonly used proposal distribution is the Gaussian distribution centred on $\bs{\omega}_t$ and a step size $\varepsilon$. Altogether, the proposal distribution and the acceptance-rejection scheme control the exploration of the parameter space. The broader the proposal distribution, the more exploration at the cost of lower acceptance rate. The narrower the proposal distribution, the higher the acceptance rate at the cost of a more local exploration. The convergence of \gls*{mh} is not a well-defined criteria and is usually assessed by monitoring the acceptance rate and the autocorrelation time of the Markov chain \autocite{foreman-mackeyEmceeMCMCHammer2013}, or use multiple chain \autocite{gelmanInferenceIterativeSimulation1992}. 
+
+\gls*{mh} algorithm is an efficient algorithm to sample parameter spaces of dimension less than about 10. Higher-dimensions require virtually infinite time to reach convergence of the Markov chain. Several methods allow to improve the sampling efficiency of this baseline algorithm, such as \emph{importance sampling} \autocite{elviraAdvancesImportanceSampling2021,kilbingerCosmoPMCCosmologyPopulation2012} or \gls{hmc} \autocite{beskosOptimalTuningHybrid2010,nealMCMCUsingHamiltonian2011,betancourtConceptualIntroductionHamiltonian2018}. \gls*{hmc}, in particular, describes the dynamics of the Markov chain as a physical system. Hamiltonian dynamics \autocite{arnoldMathematicalMethodsClassical1989} is used to propose new samples. A Hamiltonian $H(\bs{\omega}, \bs{\rho})$ encodes the dynamics of a particle described by its position $\bs{\omega}$ and momentum $\bs{\rho}$ and writes
+%
+\begin{equation}
+\label{eq:hamiltonian}
+    H(\bs{\omega}, \bs{\rho}) = U(\bs{\omega}) + K(\bs{\omega},\bs{\rho}),
+\end{equation}
+%
+where $U(\bs{\omega})$ is the potential energy and $K(\bs{\omega},\bs{\rho})$ is the kinetic energy of the particle. The dynamics of the particle is described by the Hamilton equations
+%
+\begin{align}
+\label{eq:hamilton_equations}
+    \frac{{\rm d} \bs{\omega}}{{\rm d} t} &= \frac{\partial H}{\partial \bs{\rho}}, \nonumber\\
+    \frac{{\rm d} \bs{\rho}}{{\rm d} t} &= -\frac{\partial H}{\partial \bs{\omega}}.
+\end{align}
+%
+To properly probe the target posterior distribution, the potential energy is defined as $U(\bs{\omega}) = -\log p(\bs{\omega} \, | \bs{x})$ and the kinetic energy is defined as $K(\bs{\omega},\bs{\rho}) = \frac{1}{2} \bs{\rho}^T \mat{M}^{-1} \bs{\rho} + \log \det \mat{M} + \mathrm{const.}$, where $\mat{M}$ is a symmetric positive-definite mass matrix. This corresponds to a centred Gaussian velocity distribution with covariance $\mat{M}$. With this formalism, new sample candidates, $\bs{\omega}^\prime$, are proposed by solving the Hamilton equations for a given time $t$ and a random initial momentum $\bs{\rho}^\prime$. The proposed sample is then accepted or rejected with a probability
+%
+\begin{equation}
+\label{eq:hmc_acceptance_probability}
+    \alpha_{\rm HMC}(\bs{\omega}^\prime, \bs{\omega}_t) = \min \left( 1, \exp \left[ H(\bs{\omega}_t, \bs{\rho}) - H(\bs{\omega}^\prime, \bs{\rho}^\prime) \right] \right).
+\end{equation}
+%
+Nautrally, the knowledge of the gradient of the log-posterior with respect to parameters, $\nabla_{\bs{\omega}} \log p(\bs{\omega} \, | \bs{x})$, is required to use \gls*{hmc} sampling. The efficiency of \gls*{hmc} sampling depends on the appropriate choice of three hyperparameters: the step size $\varepsilon$ used in the numerical integration of the Hamiltonian equations, the number of steps $N$ used in the numerical integration, and the mass mastric $\mat{M}$. A large step size leads to non-negligible numerical errors while a small step size requires more computation time. A too small step size leads to high correlations between the samples, while a too large step size create loops in the trajectories. The latter issue is addressed in the \glsentrylong{nuts} \autocite[\gls*{nuts};][]{hoffmanNoUTurnSamplerAdaptively2011}. A mass matrix corresponding to the inverse covariane of the target posterior simplifies the exploration of parameter space. These hyperparameters are estimated during a \emph{warmup} phase to ensure a decent acceptance rate. \gls*{hmc} methods are well-understood and widely implemented algorithms \autocite{phanComposableEffectsFlexible2019}. The main challenge for cosmological applications is the computation of the gradient of the log-posterior. This is considerably eased by the use of \emph{autodifferentiation} \autocite{baydinAutomaticDifferentiationMachine2018} implemented in libraries like \texttt{jax}\footnote{\nolinkurl{https://docs.jax.dev/en/latest/}}, \texttt{pytorch}\footnote{\nolinkurl{https://docs.pytorch.org/}}, or \texttt{tensorflow}\footnote{\nolinkurl{https://www.tensorflow.org/api_docs}}. Nevertheless, the implementation of the differentiable theoretical models has not been widely adopted yet for cosmological inference despite the existing implementatations \autocite{hahnDISCODJDifferentiableEinsteinBoltzmann2024,ruiz-zapateroLimberJackjlAutodifferentiableMethods2024}.
+
+\subsubsection{Nested sampling}
+
+Nested sampling \autocite{skillingNestedSamplingGeneral2006} is an alternative sampling technique to \gls*{mcmc} that has the advantage to compute the evidence in addition to the posterior distribution. It relies on a set of $n_{\rm live}$ `live points' within a region of parameter space. The points are sequentially updated to contract upon the peaks of the posterior distribution. Starting from $n_{\rm live}$ points drawn from the prior distribution, $p(\bs{\omega})$, the point with the lowest posterior probability is replaced by a new point drawn from the prior distribution with the constraint that its posterior probability is higher than the one of the removed point. Let the \emph{prior volume} be defined as
+%
+\begin{equation}
+\label{eq:prior_volume}
+    X(\mathcal{L}) = \int_{\mathcal{L}(\bs{\omega}) > \mathcal{L}} {\rm d}\bs{\omega} \, p(\bs{\omega}).
+\end{equation}
+%
+The update of the live points contracts the prior volume exponentially leaving behind a set of \emph{dead points} associated to parameters $\bs{\omega}_i$, a likelihood $\mathcal{L}_i$, and an astimated prior volume $X_i$. Rewriting the variable as an integral of the likelihood over the prior volume, the evidence can be estimated as
+%
+\begin{align}
+    \mathcal{Z}  &= \int_0^1 {\rm d}X \, \mathcal{L}(X) \nonumber\\
+    &\approx \sum_{i=1}^{n_{\rm dead}} \mathcal{L}_i w_i,
+\end{align}
+%
+where $w_i = X_{i-1} - X_i$ is the weight associated to the dead point $i$. Likewise, the posterior distribution samples can be obtained from the importance weighted dead and live points following
+%
+\begin{equation}
+\label{eq:nested_sampling_posterior_samples}
+    p_i = \frac{w_i \mathcal{L}_i}{\mathcal{Z}},
+\end{equation}
+%
+where $w_i$ is the prior volume of the shell in which the $i$-th point was sampled. Tha algorithm terminates when the remaining posterior mass estimated from the live points is a small fraction of the currently estimated evidence.
+
+The most challenging aspect of nested sampling is to draw points from the prior distribution with the likelihood constraint. The \texttt{MultiNest} \autocite{ferozMultiNestEfficientRobust2009} implementation of the algorithm uses the live points to construct a set of intersecting ellipsoids to encircle the likelihood contours and use rejection sampling within the ellipsoids. While this is efficient in low-dimensional space, rejection sampling becomes inefficient in higher dimensions. The use of Markov Chains is much better in terms of complexity but does not exploit the information from correlated intermediary points sampled to generate new live points. The \texttt{PolyChord} \autocite{handleyPolyChordNextgenerationNested2015,handleyPolyChordNestedSampling2015} augments the Markov Chain with slice sampling \autocite{nealSliceSampling2000} to uniformly sample within an iso-likelihood contour. The algorithm can be parallelised with \texttt{OpenMPI} using a master slave structure where a master process organises the live points and the `slave' processes take the job of finding the new live points with slice sampling. The efficiency of this algorithm made it our primary choice for the cosmological analysis presented in Chapt.~\ref{ch:UNIONS_cosmology}. 
+
+Further speed-up of the nested sampling approach is possible using \gls{dl}. \texttt{Nautilus} \autocite{langeNautilusBoostingBayesian2023} combines importance sampling and deep learning to efficiently estimate a proposal distribution, effectively reducing the number of likelihood evaluations.
+
 \subsection{Challenges in high dimensions}
 \label{sec:challenges_high_dimensions}
+
+Previous sections show how the development of sampling technique is tightly related with the need to cope with the \emph{curse of dimensionality} associated with the increase of the parameter space dimension. With upcoming Stage IV surveys, the number of nuisance parameters will significantly increase. The increase of the number of tomographic bins and of the modelling complexity of astrophysical effects like instrinsic alignments will require additional parameters to be included in the inference process. This is expected to bring the computation time from a few hours to a few days and even a few weeks for the heaviest models \autocite{collaborationEuclidPreparationCosmology2025}. For models with up to about 50 parameters, \texttt{Nautilus} still performs optimally but additional care must be taken to implement optimised likelihood evaluation. \gls*{gpu} powered likelihood evaluation with \gls{jit} compilation with \texttt{jax} is a promising avenue to speed up the inference.
+
+Nevertheless, with the growing interest for field-level inference (see Sect.~\ref{sec: field_level_inference}), the number of sampled parameters is of the order of $10^6$ dominated by the contribution from initial conditions. In such cases, \gls*{hmc} sampling or its derivative is the currently only viable solution but it requires to push the capabilities of the algorithm to its limit running on several \gls*{gpu}s in parallel for several weeks. It requires to build fast, accurate, and differentiable forward models of the universe, which is altogether a major challenge. This thesis does not present efforts in this direction but contributed to \gls*{dl} powered inference methods aiming, similarly, to constrain cosmological parameters using the pixel information. We will take care to present what \gls*{ili} can and cannot do compared to field-level inference.
 
 %----------------------------------------------------------------------------------------
 %	SECTION 
 %----------------------------------------------------------------------------------------
-\section{Implicit likelihood inference}
+\section{\glsentryfull{ili}}
 \label{sec:implicit_likelihood_inference}
+
+The previous section introduced the standard Bayesian inference framework. The likelihood function appeared to be a key quantity to define with the possibility to define it with a hierarchical structure relating the parameters of interest, the nuisance parmaeters, and the observation (see Fig.~\ref{fig:illustration_hierarchical model}). In that context, the likelihood is either analytic or explicitly constrained by its herarchical model, such that we will refer to it as an \emph{explicit likelihood}. The development of \gls*{dl} generative models introduced a new class of inference methods: \glsentryfull{ili}, that do not require to explictly define the likelihood function. This section aims to present the \gls*{ili} framework and related methods.
 
 \subsection{Conceptual framework}
 \label{sec:conceptual_framework}
 
-\subsection{Approximate Bayesian computation (ABC)}
+The core idea of \gls*{ili} is quite simple: if you know how to simulate data $\bs{x}$ given parameters $\bs{\omega}$, run simulations and weight the input parameters by their similarity with the observed data $\bs{x}_{\rm obs}$. In other words, the likelihood function is implicitly defined by the forward model of the data. Naturally, the key property of the simulator is that it is \emph{stochastic}. For a given set of parameters $\bs{\omega}$, the simulator must reproduce the stochasticity of the data $\bs{x}$ via latent variables $\bs{z}$. But contrary to explicit inference, we do not need to know their relationship with the parameters $\bs{\omega}$ and the data $\bs{x}$. Stated in a Bayesian manner, our simulator draws pairs $(\bs{\omega}, \bs{x})$ from the joint distribution $p(\bs{\omega}, \bs{x})$. The inference problem is then reformulated as the estimation of the posterior distribution $p(\bs{\omega} \, | \bs{x}_{\rm obs})$ given a set of samples $\{ (\bs{\omega}_i, \bs{x}_i) \}_{i=1}^N$ drawn from the joint distribution. Note that the mathematical background is the same for explicit and implicit inference such that solving the same inference problem with the two approaches should lead to the same results, albeit caveats in the \gls*{ili} methodologies. Section~\ref{sec:abc} presents the \gls{abc} method, a straightforward and historical approach to \gls*{ili}. Section~\ref{sec:neural_density_estimation} presents the more recent and widely used \gls{nde} approach. Figure~\ref{fig:illustration_implicit_vs_explicit} summarises the different inference approaches.
+
+\begin{figure}
+    \centering
+    \input{figures/chap3/illustration_implicit_vs_explicit.tex}
+    \caption{blablabla}
+    \label{fig:illustration_implicit_vs_explicit}
+\end{figure}
+
+\subsection{\glsentryfull{abc}}
 \label{sec:abc}
 
-\subsection{Neural density estimation}
+\subsection{\glsentryfull{nde}}
 \label{sec:neural_density_estimation}
 
 

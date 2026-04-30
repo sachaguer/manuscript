@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.2, font=\small, node distance={40mm}, thick, main/.style = {draw, rectangle, minimum size=7mm, text centered}, label/.style = {align=center, text width=30mm}]
+    \pgfmathsetmacro{\height}{1.8}
+
+    % Create the nodes for each B-mode estimator
+    \node[circle,draw] (cosmo_params) at (0, \height){$\bs{\omega}$};
+
+    \node[circle,draw] (initial_cond) at (0, -\height){$\bs{z}$};
+
+    \node[main] (convergence) at (3, 0){Convergence $\kappa$};
+
+    \node[circle,draw] (data) at (6, 0){$\bs{s}$};
+
+    % Draw the relations between the estimators
+    \draw[->] (cosmo_params) -- (convergence);
+    \draw[->] (initial_cond) -- (convergence);
+    \draw[->] (convergence) -- (data);
+\end{tikzpicture} 

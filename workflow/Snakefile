@@ -18,6 +18,7 @@ rule all:
         "figures/chap2/EDFN_euclid.pdf",
         "figures/chap2/C_ell_derivative.pdf",
         "figures/chap2/B_mode_experiment.pdf",
+        "figures/chap3/illustration_bayesian_inference.pdf",
         "figures/chap4/corr_tau_SP_v1.3_LFmask_8k.pdf",
         "figures/chap4/diag_cov_tau_SP_v1.3_LFmask_8k.pdf",
         "figures/chap4/contours_lq_SP_v1.3_LFmask_8k.pdf",
@@ -37,6 +38,7 @@ rule all:
 # Compute rules
 include: "./chap1.smk"
 include: "./chap2.smk"
+include: "./chap3.smk"
 include: "./chap4.smk"
 
 

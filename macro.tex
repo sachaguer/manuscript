@@ -5,10 +5,17 @@
 \usepackage{bm}
 \usepackage{mathtools}
 \usepackage{xcolor}
+\usepackage[normalem]{ulem}
 
 % Comment and maintain macros
 \newcommand{\sg}[1]{\textcolor{blue}{#1}}
 \newcommand{\SG}[1]{\textcolor{blue}{[SG: #1]}}
+
+\newcommand{\mk}[1]{\textbf{\textcolor{green}{#1}}}
+\newcommand{\MK}[1]{\mk{MK: #1}}
+\newcommand{\mksout}[1]{\sout{\mk{#1}}}
+\newcommand{\mkrepl}[2]{\sout{\mk{#1}}\mk{#2}}
+
 
 \newcommand{\btt}[1]{\textcolor{magenta}{#1}}
 \newcommand{\BTT}[1]{\textcolor{magenta}{[BTT: #1]}}

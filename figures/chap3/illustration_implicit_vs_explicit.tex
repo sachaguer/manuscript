@@ -1,7 +1,7 @@
 % ---------------------------------------------------------------
 % tikz import
 % ---------------------------------------------------------------
-\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds, calc}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds, calc}%, tikzmark, decorations.pathreplacing}
 
 % ---------------------------------------------------------------
 % Style definitions
@@ -43,12 +43,17 @@
 \node[font=\tiny, anchor=north] at (sim1box.north) {Simulator};
 % Internal graph nodes
 \node[simnode] (s1a) at ($(sim1box.center)+(-0.45, 0.25)$) {};
-\node[simnode] (s1b) at ($(sim1box.center)+(0.0,  0.35)$) {};
+\node[simnode] (s1b) at ($(sim1box.center)+(0.0,  0.30)$) {};
 \node[simnode] (s1c) at ($(sim1box.center)+(0.45, 0.20)$) {};
 \node[simnode] (s1d) at ($(sim1box.center)+(-0.35,-0.25)$) {};
 \node[simnode] (s1e) at ($(sim1box.center)+(0.10,-0.30)$) {};
 % Internal edges
-\draw[->,thin,gray!70] (s1b)->(s1a) (s1b)--(s1c) (s1a)--(s1d) (s1d)--(s1e) (s1c)->(s1e) (s1e)--(sim1box.south);
+\draw[->,thin,gray!70] (s1b)--(s1a);
+\draw[->,thin,gray!70] (s1b)--(s1c);
+\draw[->,thin,gray!70] (s1a)--(s1d);
+\draw[->,thin,gray!70] (s1d)--(s1e);
+\draw[->,thin,gray!70] (s1c)->(s1e);
+\draw[->,thin,gray!70] (s1e)--(sim1box.south);
 
 \node[mainnode, below=0.9cm of sim1box] (x1) {$\bs{x}_1$};
 
@@ -59,15 +64,22 @@
       below=0.9cm of theta2, fill=gray!8] (sim2box) {};
 \node[font=\tiny, anchor=north] at (sim2box.north) {Simulator};
 \node[simnode] (s2a) at ($(sim2box.center)+(-0.45, 0.25)$) {};
-\node[simnode] (s2b) at ($(sim2box.center)+(0.0,  0.35)$) {};
+\node[simnode] (s2b) at ($(sim2box.center)+(0.0,  0.30)$) {};
 \node[simnode] (s2c) at ($(sim2box.center)+(0.45, 0.20)$) {};
 \node[simnode] (s2d) at ($(sim2box.center)+(-0.35,-0.25)$) {};
 \node[simnode] (s2e) at ($(sim2box.center)+(0.10,-0.30)$) {};
-\draw[->,thin,gray!70] (s2b)->(s2a) (s2b)--(s2c) (s2a)--(s2d) (s2d)--(s2e) (s2c)->(s2e) (s2e)--(sim2box.south);
+\draw[->,thin,gray!70] (s2b)->(s2a);
+\draw[->,thin,gray!70] (s2b)--(s2c);
+\draw[->,thin,gray!70] (s2a)--(s2d);
+\draw[->,thin,gray!70] (s2d)--(s2e);
+\draw[->,thin,gray!70] (s2c)->(s2e);
+\draw[->,thin,gray!70] (s2e)--(sim2box.south);
 \node[mainnode, below=0.9cm of sim2box] (x2) {$\bs{x}_2$};
 
 % Dots
-\node[below=0.4cm of x2, font=\large] (ldots) {$\vdots$};
+\node[right=1.5cm of theta2, font=\large] (anchor_round_3) {};
+\node[right=1.5cm of sim2box, font=\large, anchor=west] (ldots) {$\vdots$};
+\node[right=1.5cm of x2, font=\large] (anchor_round_3b) {};
 
 % --- Arrows left column ---
 \draw[arr] (theta1) -- (sim1box);
@@ -76,12 +88,44 @@
 \draw[arr] (x1.east) -- ++(0.75,0) |- (theta2.west);
 \draw[arr] (theta2) -- (sim2box);
 \draw[arr] (sim2box) -- (x2);
-\draw[arr] (x2.east) -- ++(0.75,0) |- (ldots.east);
+\draw[arr] (x2.east) -- ++(0.75,0) |- (anchor_round_3.west);
+
+% --- Round N ---
+\node[mainnode, right=1.5cm of anchor_round_3] (thetaN) {$\bs{\omega}_N$};
+
+\node[draw, rounded corners=6pt, minimum width=1.8cm, minimum height=1.5cm,
+      below=0.9cm of thetaN, fill=gray!8] (simNbox) {};
+\node[font=\tiny, anchor=north] at (simNbox.north) {Simulator};
+\node[simnode] (sNa) at ($(simNbox.center)+(-0.45, 0.25)$) {};
+\node[simnode] (sNb) at ($(simNbox.center)+(0.0,  0.30)$) {};
+\node[simnode] (sNc) at ($(simNbox.center)+(0.45, 0.20)$) {};
+\node[simnode] (sNd) at ($(simNbox.center)+(-0.35,-0.25)$) {};
+\node[simnode] (sNe) at ($(simNbox.center)+(0.10,-0.30)$) {};
+\draw[->,thin,gray!70] (sNb)->(sNa);
+\draw[->,thin,gray!70] (sNb)--(sNc);
+\draw[->,thin,gray!70] (sNa)--(sNd);
+\draw[->,thin,gray!70] (sNd)--(sNe);
+\draw[->,thin,gray!70] (sNc)->(sNe);
+\draw[->,thin,gray!70] (sNe)--(simNbox.south);
+\node[mainnode, below=0.9cm of simNbox] (xN) {$\bs{x}_N$};
+
+% --- Arrows and feedback for round N ---
+\draw[arr] (thetaN) -- (simNbox);
+\draw[arr] (simNbox) -- (xN);
+\draw[arr] (anchor_round_3b.east) -- ++(0.75,0) |- (thetaN.west);
+
+% Add a big underbrace below everything pointing to p(omega | x)
+%\draw [
+%  decorate,
+%  decoration = {brace, amplitude=6pt, mirror}
+%]
+%([yshift=-8pt]x1.south west) -- ([yshift=-8pt]xN.south east)
+%node [midway, below=10pt] {p($\bs{\omega} \, | \bs{x}$)};
 
 % Enclosing rectangle (dotted)
 \begin{scope}[on background layer]
   \node[draw, dotted, thick, rounded corners=8pt,
-        fit=(theta1)(sim1box)(x1)(theta2)(sim2box)(x2)(ldots),
+        fit=(theta1)(sim1box)(x1)(theta2)(sim2box)(x2)(ldots)(thetaN)(simNbox)(xN),
         inner sep=10pt, label={[sectitle]above:Explicit Likelihood Inference}]
         (leftbox) {};
 \end{scope}
@@ -90,83 +134,61 @@
 %  RIGHT COLUMN — Implicit Likelihood Inference
 % ================================================================
 
-% Horizontal offset from left column
-\coordinate (rightshift) at ($(leftbox.east)+(2.2cm,0)$);
+% Vertical offset from left column
+\coordinate (bottomshift) at ($(leftbox.south)+(0,-2.2cm)$);
 
 % --- Round 1 ---
-\node[mainnode, right=5.8cm of theta1] (rtheta1) {$\bs{\omega}_1$};
+\node[mainnode, below=6.0cm of theta1] (rtheta1) {$\{\bs{\omega}_i\}_{i \in [1, N]}$};
 
 % Black-box simulator
 \node[draw, rounded corners=6pt, minimum width=1.8cm, minimum height=1.5cm,
-      below=0.9cm of rtheta1, fill=black!85] (bb1) {};
+      right=1.2cm of rtheta1, fill=black!85] (bb1) {};
 \node[font=\tiny\bfseries, text=white, anchor=north] at (bb1.north) {Black Box};
-% A few black internal nodes for texture
-\foreach \dx/\dy in {-0.4/0.2, 0/0.3, 0.4/0.15, -0.3/-0.2, 0.1/-0.28, 0.42/-0.1}{
-  \node[bbnode] at ($(bb1.center)+(\dx,\dy)$) {};
-}
 
-\node[mainnode, below=0.9cm of bb1] (rx1) {$\bs{x}_1$};
-
-% --- Round 2 ---
-\node[mainnode, below=0.65cm of rx1] (rtheta2) {$\bs{\omega}_2$};
-
-\node[draw, rounded corners=6pt, minimum width=1.8cm, minimum height=1.5cm,
-      below=0.9cm of rtheta2, fill=black!85] (bb2) {};
-\node[font=\tiny\bfseries, text=white, anchor=north] at (bb2.north) {Black Box};
-\foreach \dx/\dy in {-0.4/0.2, 0/0.3, 0.4/0.15, -0.3/-0.2, 0.1/-0.28, 0.42/-0.1}{
-  \node[bbnode] at ($(bb2.center)+(\dx,\dy)$) {};
-}
-
-\node[mainnode, below=0.9cm of bb2] (rx2) {$\bs{x}_2$};
-
-\node[below=0.4cm of rx2, font=\large] (rdots) {$\vdots$};
+\node[mainnode, right=1.2cm of bb1] (rx1) {$\{\bs{x}_i\}_{i \in [1, N]}$};
 
 % --- Arrows right column (internal) ---
 \draw[arr] (rtheta1) -- (bb1);
 \draw[arr] (bb1) -- (rx1);
-\draw[arr] (rx1.east) -- ++(0.5,0) |- (rtheta2.east);
-\draw[arr] (rtheta2) -- (bb2);
-\draw[arr] (bb2) -- (rx2);
-\draw[arr] (rx2.east) -- ++(0.5,0) |- (rdots.east);
 
 % Neural network placeholder (to the right of the right column)
 \node[draw, thick, fill=orange!10, rounded corners=6pt,
-      minimum width=2.0cm, minimum height=3.5cm,
-      right=2.5cm of bb1, yshift=-1.2cm,
+      minimum width=3.5cm, minimum height=2.0cm,
+      below=1.5cm of bb1, %xshift=-1.2cm,
       label={[font=\tiny\bfseries]above:Neural Network}] (nn) {};
 % Draw a simple 3-layer neural network inside
-\foreach \y in {0.9, 0.3, -0.3, -0.9}{
-  \node[simnode, fill=orange!60] (il\y) at ($(nn.center)+(-0.55,\y)$) {};
+\foreach \x in {0.9, 0.3, -0.3, -0.9}{
+  \node[simnode, fill=orange!60] (il\x) at ($(nn.center)+(\x,0.55)$) {};
 }
-\foreach \y in {0.6, 0.0, -0.6}{
-  \node[simnode, fill=orange!60] (hl\y) at ($(nn.center)+(0.0,\y)$) {};
+\foreach \x in {0.6, 0.0, -0.6}{
+  \node[simnode, fill=orange!60] (hl\x) at ($(nn.center)+(\x,0.0)$) {};
 }
-\foreach \y in {0.4, -0.4}{
-  \node[simnode, fill=orange!60] (ol\y) at ($(nn.center)+(0.55,\y)$) {};
+\foreach \x in {0.4, -0.4}{
+  \node[simnode, fill=orange!60] (ol\x) at ($(nn.center)+(\x,-0.55)$) {};
 }
 % Connections input -> hidden
-\foreach \yi in {0.9, 0.3, -0.3, -0.9}{
-  \foreach \yh in {0.6, 0.0, -0.6}{
-    \draw[thin, orange!40] ($(nn.center)+(-0.55,\yi)$) -- ($(nn.center)+(0.0,\yh)$);
+\foreach \xi in {0.9, 0.3, -0.3, -0.9}{
+  \foreach \xh in {0.6, 0.0, -0.6}{
+    \draw[thin, orange!40] ($(nn.center)+(\xi,0.55)$) -- ($(nn.center)+(\xh,0.0)$);
   }
 }
 % Connections hidden -> output
-\foreach \yh in {0.6, 0.0, -0.6}{
-  \foreach \yo in {0.4, -0.4}{
-    \draw[thin, orange!40] ($(nn.center)+(0.0,\yh)$) -- ($(nn.center)+(0.55,\yo)$);
+\foreach \xh in {0.6, 0.0, -0.6}{
+  \foreach \xo in {0.4, -0.4}{
+    \draw[thin, orange!40] ($(nn.center)+(\xh,0.0)$) -- ($(nn.center)+(\xo,-0.55)$);
   }
 }
 
 % Arrows from theta1 and x1 towards neural network
 \draw[arr, dashed, blue!70]
-  (rtheta1.east) -- ++(0.3,0) -- ($(nn.west)+(0,0.9)$);
+  (rtheta1.south) -- ++(0,-0.3) -- ($(nn.north)+(-0.9,0)$);
 \draw[arr, dashed, blue!70]
-  (rx1.east)     -- ++(0.3,0) -- ($(nn.west)+(0,-0.9)$);
+  (rx1.south)     -- ++(0,-0.3) -- ($(nn.north)+(0.9,0)$);
 
 % Enclosing rectangle (dotted)
 \begin{scope}[on background layer]
   \node[draw, dotted, thick, rounded corners=8pt,
-        fit=(rtheta1)(bb1)(rx1)(rtheta2)(bb2)(rx2)(rdots)(nn),
+        fit=(rtheta1)(bb1)(rx1)(nn),
         inner sep=10pt,
         label={[sectitle]above:Implicit Likelihood Inference}]
         (rightbox) {};

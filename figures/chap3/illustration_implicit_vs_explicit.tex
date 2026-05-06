@@ -1,7 +1,7 @@
 % ---------------------------------------------------------------
 % tikz import
 % ---------------------------------------------------------------
-\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds, calc}%, tikzmark, decorations.pathreplacing}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds, calc, decorations.pathreplacing}
 
 % ---------------------------------------------------------------
 % Style definitions
@@ -94,7 +94,7 @@
 \node[mainnode, right=1.5cm of anchor_round_3] (thetaN) {$\bs{\omega}_N$};
 
 \node[draw, rounded corners=6pt, minimum width=1.8cm, minimum height=1.5cm,
-      below=0.9cm of thetaN, fill=gray!8] (simNbox) {};
+      below=0.85cm of thetaN, fill=gray!8] (simNbox) {};
 \node[font=\tiny, anchor=north] at (simNbox.north) {Simulator};
 \node[simnode] (sNa) at ($(simNbox.center)+(-0.45, 0.25)$) {};
 \node[simnode] (sNb) at ($(simNbox.center)+(0.0,  0.30)$) {};
@@ -107,7 +107,7 @@
 \draw[->,thin,gray!70] (sNd)--(sNe);
 \draw[->,thin,gray!70] (sNc)->(sNe);
 \draw[->,thin,gray!70] (sNe)--(simNbox.south);
-\node[mainnode, below=0.9cm of simNbox] (xN) {$\bs{x}_N$};
+\node[mainnode, below=0.85cm of simNbox] (xN) {$\bs{x}_N$};
 
 % --- Arrows and feedback for round N ---
 \draw[arr] (thetaN) -- (simNbox);
@@ -115,17 +115,17 @@
 \draw[arr] (anchor_round_3b.east) -- ++(0.75,0) |- (thetaN.west);
 
 % Add a big underbrace below everything pointing to p(omega | x)
-%\draw [
-%  decorate,
-%  decoration = {brace, amplitude=6pt, mirror}
-%]
-%([yshift=-8pt]x1.south west) -- ([yshift=-8pt]xN.south east)
-%node [midway, below=10pt] {p($\bs{\omega} \, | \bs{x}$)};
+\draw [
+  decorate,
+  decoration = {brace, amplitude=6pt, mirror}
+]
+([yshift=-8pt]x1.south west) -- ([yshift=-8pt]xN.south east)
+node [midway, below=10pt] (posterior_explicit){$p(\bs{\omega} \, | \bs{x})$};
 
 % Enclosing rectangle (dotted)
 \begin{scope}[on background layer]
   \node[draw, dotted, thick, rounded corners=8pt,
-        fit=(theta1)(sim1box)(x1)(theta2)(sim2box)(x2)(ldots)(thetaN)(simNbox)(xN),
+        fit=(theta1)(sim1box)(x1)(theta2)(sim2box)(x2)(ldots)(thetaN)(simNbox)(xN)(posterior_explicit),
         inner sep=10pt, label={[sectitle]above:Explicit Likelihood Inference}]
         (leftbox) {};
 \end{scope}
@@ -138,7 +138,7 @@
 \coordinate (bottomshift) at ($(leftbox.south)+(0,-2.2cm)$);
 
 % --- Round 1 ---
-\node[mainnode, below=6.0cm of theta1] (rtheta1) {$\{\bs{\omega}_i\}_{i \in [1, N]}$};
+\node[mainnode, below=6.8cm of theta1] (rtheta1) {$\{\bs{\omega}_i\}_{i \in [1, N]}$};
 
 % Black-box simulator
 \node[draw, rounded corners=6pt, minimum width=1.8cm, minimum height=1.5cm,
@@ -184,6 +184,9 @@
   (rtheta1.south) -- ++(0,-0.3) -- ($(nn.north)+(-0.9,0)$);
 \draw[arr, dashed, blue!70]
   (rx1.south)     -- ++(0,-0.3) -- ($(nn.north)+(0.9,0)$);
+
+% --- Add a label of the NN representing the posterior
+\node[right=0.2cm of nn] (posterior) {$p(\bs{\omega} \, | \bs{x})$};
 
 % Enclosing rectangle (dotted)
 \begin{scope}[on background layer]

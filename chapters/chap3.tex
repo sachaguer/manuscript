@@ -5,7 +5,6 @@
 %----------------------------------------------------------------------------------------
 %	SECTION 
 %----------------------------------------------------------------------------------------
-\SG{WHAT IS BELOW IS BEING FINALISED AND IS NOT YET READY TO BE READ.}
 
 Previous chapters exhaustively presented the physical effects contributing to the cosmic shear measurement and the data we manipulate to extract this signal. This chapter focuses on the tools used to combine the modelling of the  physical effects and the data to extract cosmological constraints. In Sect.~\ref{sec:bayesian_inference}, we present the standard Bayesian inference framework used in cosmology, the associated mainstream algorithms, and the current related challenges. Section~\ref{sec:implicit_likelihood_inference} introduces the \gls*{ili}, which is particularly relevant for cosmological analyses relying on complex forward models. Finally, Sect.~\ref{sec:data_compression} discusses data compression techniques, which is necessary to apply \gls*{ili} to high-dimensional data. A particular emphasis will be put on the current stakes in the context of weak lensing cosmology.
 
@@ -166,19 +165,116 @@ The core idea of \gls*{ili} is quite simple: if you know how to simulate data $\
 \begin{figure}
     \centering
     \input{figures/chap3/illustration_implicit_vs_explicit.tex}
-    \caption{blablabla}
+    \caption{Illustration of the explicit and implicit inference techniques. \textit{Top panel}: Explicit inference relying on sequential sampling of the parameters until convergence. \textit{Bottom panel}: Implicit inference using parameters-observations pairs from the simulator. Plot illustrates the approach with \gls*{nde} (see Sect.~\ref{sec:neural_density_estimation}).}
     \label{fig:illustration_implicit_vs_explicit}
 \end{figure}
 
 \subsection{\glsentryfull{abc}}
 \label{sec:abc}
 
+\gls*{abc} is the historic approach to implicit likelihood inference \autocite{rubinBayesianlyJustifiableRelevant1984}. First described as a thought experiment, it lead to a simulation-based rejection scheme used namely in cosmology \autocite{linNewModelPredict2015}. \gls*{abc} shines by its algorithmic simplicity relying on three ingredients: a forward-model, a distance metric, and a rejection threshold $\varepsilon$. The forward model is used to generate a set of parameters-observations pairs $\{ (\bs{\omega}_i, \bs{x}_i) \}_{i=1}^N$. The distance metric, $d(\bs{x}, \bs{x}_{\rm obs})$, quantifies the similarity between the simulated data $\bs{x}$ and the observed data $\bs{x}_{\rm obs}$. The rejection threshold $\varepsilon$ is used to accept or reject the parameters $\bs{\omega}_i$ based on the distance between the simulated and observed data. The accepted parameters are those for which $d(\bs{x}_i, \bs{x}_{\rm obs}) < \varepsilon$. As $\varepsilon$ approaches zero, the sampled distribution $p_{\varepsilon}(\bs{\omega} \, | \bs{x}_{\rm obs})$ converges to the true posterior distribution $p(\bs{\omega} \, | \bs{x}_{\rm obs})$ \autocite{barberRateConvergenceApproximate2014}.
+The weakness of \gls*{abc}, in particular in cosmological context, lies in its low acceptance rate of the order of a few percent and decreasing with the threshold $\varepsilon$. Cosmological simulations are costly to generate such that the inference is limited by the number of simulations $N$ affordable. Furthermore, the rejection scheme can lead to a significant waste of computational resources, as many simulations may be run without contributing to the final posterior estimate. This lead the cosmology community to develop alternative approaches to estimate the posterior in such implicit approaches.
+
 \subsection{\glsentryfull{nde}}
 \label{sec:neural_density_estimation}
 
+\gls*{nde} is a successful approach born from the progress of \gls*{dl} generative models. Generative models are neural network based models that learn a distribution from a given training set. Such models have been particularly successful in the recent years for image generation \autocite{goodfellowGenerativeAdversarialNetworks2014,sohl-dicksteinDeepUnsupervisedLearning2015} or text generation \autocite{radfordLanguageModelsAre2019} tasks. 
 
+\subsubsection{Variational inference}
+
+Such estimation is possible using \gls{vi}, i.e., casting the inference problem to an optimisation one. Let $\mathcal{C} = \{ q_\varphi(\bs{\omega}) \, {\rm :} \, \varphi \in \Phi \}$ a family of distributions over the parameters $\bs{\omega}$ parameterised by a set of free variational parameters $\varphi$ from a space $\Phi$. In \gls*{vi}, we aim to find the variational parameters $\varphi^*$ such that the distribution $q_{\varphi^*}(\bs{\omega})$ is as close as possible to the target distribution, here the true posterior distribution $p(\bs{\omega} \, | \bs{x}_{\rm obs})$. The inference problem is thus equivalent to the optimisation of the variational objective function:
+%
+\begin{equation}
+    q_{\varphi^*}(\bs{\omega}) = \underset{\varphi \in \Phi}{\argmin} \, D(q_\varphi(\bs{\omega}),p(\bs{\omega} \, | \bs{x}_{\rm obs})),
+\end{equation}
+%
+where $D(\cdot,\cdot)$ is a divergence measure quantifying the distance between the two distributions. In this thesis, we will rely the \gls{kld}, $D_{\rm KL}(q || p)$, as our metric to quantify how much distributions $q$ and $p$ differ. The \gls*{kld} is defined for $p$ and $q$, two continuous probability densities, as
+%
+\begin{equation}
+    D_{\rm KL}(q||p) = \int q(x) \log \frac{q(x)}{p(x)} {\rm d}x = \mathbb{E}_{q(x)}\left( \log \frac{q(x)}{p(x)}\right).
+\end{equation}
+%
+The \gls*{kld} behaves like a distance, albeit the symmetry property $D_{\rm KL}(q||p) \neq D_{\rm KL}(p||q)$ generally does not hold. Hence, the \gls*{kld} is positive and equals zero if and only if the two distributions are identical.
+
+From the practical point of view, the evaluation of the \gls*{kld} requires samples from the variational or the target distribution, depending on the order in which they are given. Neglecting the conditionning for now, our black-box simulator provides samples from $p(\bs{\omega})$ such that
+%
+\begin{align}
+\label{eq:vi}
+    \varphi^* &= \underset{\varphi \in \Phi}{\argmin} \, D_{\rm KL}(p(\bs{\omega})||q_{\varphi}(\bs{\omega})) \nonumber\\
+    &= \underset{\varphi \in \Phi}{\argmin} \, \mathbb{E}_{p(\bs{\omega})}\left[ \log \frac{p(\bs{\omega})}{q_{\varphi}(\bs{\omega})} \right] \nonumber\\
+    &= \underset{\varphi \in \Phi}{\argmin} \, \underbrace{\mathbb{E}_{p(\bs{\omega})}\left[ \log p(\bs{\omega}) \right]}_{\mathbb{H}(p) \text{ cst w.r.t $\varphi$}} - \mathbb{E}_{p(\bs{\omega})}\left[ \log q_{\varphi}(\bs{\omega}) \right] \nonumber\\
+    &= \underset{\varphi \in \Phi}{\argmin} \, -\mathbb{E}_{p(\bs{\omega})}\left[ \log q_{\varphi}(\bs{\omega}) \right].
+\end{align}
+%
+$\mathbb{H}(p)$ is the entropy of the distribution $p$ and does not depend on the variational parameters $\varphi$. This leads to the \gls{nll} as a loss function
+%
+\begin{equation}
+\label{eq:nll}
+    \mathcal{L}(\varphi) = -\mathbb{E}_{p(\bs{\omega})}\left[ \log q_{\varphi}(\bs{\omega}) \right].
+\end{equation}
+%
+Given a batch of $N_{\rm batch}$ samples from the true posterior, this loss is approximated using Monte Carlo method
+%
+\begin{equation}
+\label{eq:nll_mc}
+    \mathcal{L}(\varphi) \approx -\frac{1}{N_{\rm batch}} \sum_{i=1}^{N_{\rm batch}} \log q_{\varphi}(\bs{\omega}_i).
+\end{equation}
+%
+Note that given Eq.~\eqref{eq:vi}, the minimum of the \gls*{nll} is given by the entropy of the true posterior distribution and is thus unknown. The variational distributions $q_\varphi \in \mathcal{C}$ can typically be modeled using neural networks. The model should allow to both sample and evaluate the log-likelihood of $q_\varphi(\bs{\omega})$. A straightforward approach is to parameterise a mixture of Gaussians. Alternatively, generative models based on \gls{nf} can build more expressive distributions.
+
+\subsubsection{\glsentryfull{nf}}
+
+\gls*{nf} are a class of generative models that apply several layers of transport to a simple distribution to turn it to a complex one \autocite{rezendeVariationalInferenceNormalizing2016}. The transport is designed to be invertible and differentiable such that one can easily sample and evaluate the log-probability from the modelled distribution. The cornerstone to build \gls*{nf}s is the change of variable formula. Let $z$ and $x$ be two continuous random variables of the same dimensions with distribution $p_z(z)$ and $p_x(x)$, and related by the transformation $x = f(z)$, where $f$ is a diffeomorphism. The change of variable formula writes
+%
+\begin{equation}
+\label{eq:integral_change_variable}
+    \int_A p_x(x) {\rm d}x = \int_A p_z(f^{-1}(x)) \left| \det \frac{\partial f^{-1}(x)}{\partial x} \right| {\rm d}x,
+\end{equation}
+%
+for any measurable set $A$. Equation~\eqref{eq:integral_change_variable} holds for all measurable sets $A$ such that the point-wise equality holds everywhere\footnote{This shows that it holds \emph{almost everywhere} but as $f$ is a diffeomorphism, it is also true everywhere.}
+%
+\begin{equation}
+\label{eq:change_variable_formula}
+    p_x(x) = p_z(f^{-1}(x)) \left| \det \frac{\partial f^{-1}(x)}{\partial x} \right|.
+\end{equation}
+%
+The Jacobian appearing in Eq.~\eqref{eq:change_variable_formula} is crucial to preserve volumes when the transformation is applied. A \gls*{nf} builds a transport $\mathcal{T}_\varphi$ by stacking multiple layers of these transformations $f_{i,\varphi_i}$ such that a simple latent distribution $p_z(z)$ maps to a complex distribution $p_x(x)$ via $x = \mathcal{T}_\varphi (z)$. Figure~\ref{illustration_nf} illustrates this process \SG{TODO:make the figure}. The transformations $f_{i, \varphi_i}$ are modelled with neural networks and designed to easily evaluate the Jacobian of the transformation, typically imposing a triangular Jacobian matrix. Multiple architectures exist in the litterature and among the most popular are the \gls{maf} \autocite{papamakariosMaskedAutoregressiveFlow2018} or the \gls{realnvp} \autocite{dinhDensityEstimationUsing2017}. They are trained optimising the \gls*{nll} in Eq.~\eqref{eq:nll_mc} with samples from the true posterior distribution. Once trained, they can be used to generate new samples from the learned distribution.
+
+\begin{figure}
+    \centering
+    \input{figures/chap3/illustration_nf.tex}
+    \caption{Illustration of the normalising flow process. A simple distribution $p_z(z)$ is transformed into a complex distribution $p_x(x)$ by applying a series of invertible and differentiable transformations $f_{i, \varphi_i}$, where $\varphi_i$ are the parameters of the transformation. The Jacobian of the transformation is used to preserve volumes during the transport.}
+    \label{fig:illustration_nf}
+\end{figure}
+
+\subsubsection{Neural posterior and likelihood estimations}
+
+The inference problem we aim to solve in cosmology targets the estimation of the posterior distribution, $p(\bs{\omega} \, | \bs{x}_{\rm obs})$. The black-box simulator samples pairs $(\bs{\omega}, \bs{x})$ from the joint distribution $p(\bs{\omega}, \bs{x})$. The \gls*{nf}s introduced in the previous section can be employed to model the posterior distribution. This however requires to train \emph{conditional} \gls*{nf}s on the observed data $\bs{x}$. The conditionning is trivially imposed in the neural network architecture adding connections between the observation $\bs{x}$ and the neural network nodes. The variational distributions obtained are thus conditional distributions, $q_{\varphi}(\bs{\omega} \, | \bs{x})$. The \gls*{nll} for \gls{npe} becomes
+%
+\begin{equation}
+    \mathcal{L}_{\rm NPE}(\varphi) = \mathbb{E}_{p(\bs{\omega}, \bs{x})}\left[ -\log q_{\varphi}(\bs{\omega} \, | \bs{x}) \right].
+\end{equation}
+%
+Such that $q_{\varphi}(\bs{\omega} \, | \bs{x}_{\rm obs})$ is an approximation of the true posterior distribution $p(\bs{\omega} \, | \bs{x}_{\rm obs})$. Alternatively, one can model the likelihood function with a conditional \gls*{nf} to obtain an approximation of the likelihood function $q_{\varphi}(\bs{x} \, | \bs{\omega})$. This approach is called \gls{nle}. Similarly, the \gls*{nle} loss function writes
+%
+\begin{equation}
+    \mathcal{L}_{\rm NLE}(\varphi) = \mathbb{E}_{p(\bs{\omega}, \bs{x})}\left[ -\log q_{\varphi}(\bs{x} \, | \bs{\omega}) \right].
+\end{equation}
+%
+Note that \gls*{nle} does not provide direct access to the posterior. One must sample using techniques detailed in Sect.~\ref{sec:sampling_techniques} to obtain samples from the posterior distribution. An advantage of \gls*{npe} and \gls*{nle} are amortised. It means that a single trained model can be used to infer the posterior or likelihood for different observations without retraining. More techniques exist to get the posterior distribution from \gls*{ili} and are review in \cite{lueckmannBenchmarkingSimulationBasedInference2021}.
+
+
+\SG{WHAT IS BELOW IS BEING FINALISED AND IS NOT YET READY TO BE READ.}
 %-----------------------------------
 %	SECTION 
 %-----------------------------------
 \section{Data compression}
 \label{sec:data_compression}
+
+In the previous section, we describe the use of \gls*{nf}s to perform posterior or likelihood estimation without discussing the dimensionality of the considered data. In practice, \gls*{nf}s perform well to estimate distributions in spaces with $\mathcal{O}(10)$ dimensions. However, for the statistics described in Sect.~\ref{sec: galaxy catalog information}, the dimensionality can reach the $\mathcal{O}(100)$ for tomographic two-point statistics, $\mathcal{O}(10^3)$ for higher-order statistics, and up to $\mathcal{O}(10^6)$ when working at the pixel level. Hence data compression is usually required to make the problem tractable. From now on, the notation $\bs{x}$ will refer to the pixel-based data, i.e. the projection of the shear field on sky from the galaxy catalog. The notation $\bs{s}$ will refer to the summary statistics extracted from the galaxy catalog or the pixellised map (see Sect.~\ref{sec: galaxy catalog information}) and $\bs{t}$ will refer to the compressed representation of $\bs{x}$ or $\bs{s}$ depending on the context. $\mathcal{C_\psi}$ will refer to the compression function parameterised by $\psi$ such that $\bs{t} = \mathcal{C_\psi}(\bs{x})$ or $\bs{t} = \mathcal{C_\psi}(\bs{s}) = \mathcal{C}_\psi \circ \mathcal{F}(\bs{x})$. The goal of data compression is to find a function $\mathcal{C_\psi}$ that maps the high-dimensional data $\bs{x}$ or $\bs{s}$ to a low-dimensional representation $\bs{t}$ while preserving as much information as possible about the parameters of interest $\bs{\omega}$.
+
+\subsubsection{Sufficient statistics}
+
+\subsubsection{Regression-based compression}
+
+\subsubsection{Mutual Information Maximisation}

@@ -1,0 +1,150 @@
+\chapter{Appendix to Chapter 4}\label{app:chap4}
+
+\section{Derivation of the two-point spin-2 correlators}\label{sec:terms_der}
+
+Here we detail the derivation of the relations Eq.~\eqref{eq:terms_ab}.
+We first define the parity-violating correlation function $\xi_\times$, which
+mixes tangential and cross components. Another parity-variant function exists, which we call $\xi_\ast$. Their expressions are
+%
+\begin{align}\label{eq: xi_star_cross}
+    \xi_\ast^{ab}(\vartheta)
+    &
+    = - \left\langle a_\textrm{t} b_\times \right\rangle(\vartheta)
+        + \left\langle a_\times b_\textrm{t} \right\rangle(\vartheta)
+    \nonumber \\
+    &=
+    - \left\langle a_1 b_2 \right\rangle(\vartheta) + \left\langle a_2 b_1 \right\rangle(\vartheta)
+    \nonumber\\
+    &=
+    \Im \left[
+    \left\langle a b^\ast \right\rangle(\vartheta)
+    \right] ;
+    \nonumber \\
+    %
+    \xi_\times^{ab}(\vartheta)
+    & = 
+    \left\langle a_\textrm{t} b_\times \right\rangle(\vartheta) 
+    + \left\langle a_\times b_\textrm{t} \right\rangle(\vartheta)
+    \nonumber \\
+    &=
+    \left\langle
+    \left[
+    - \left(a_1 b_1 \right)(\vec \vartheta)
+    + \left( a_2 b_2 \right)(\vec \vartheta)
+    \right] \sin 4 \phi
+    \right\rangle
+    \nonumber\\
+    & \quad +
+    \left\langle
+    \left[
+    \left(a_1 b_2 \right)(\vec \vartheta)
+    + \left( a_2 b_1 \right)(\vec \vartheta)
+    \right] \cos 4 \phi
+    \right\rangle
+    \nonumber \\
+    &= \Im \left\langle
+        \left( ab \right) (\vec \vartheta) e^{-4 \textrm{i} \phi}
+    \right\rangle
+    .
+\end{align}
+%
+The four real-valued correlation functions defined in Eqs.~\eqref{eq: xi_plus_minus} and \eqref{eq: xi_star_cross} can be combined into two complex correlation 
+functions between the field $a_\textrm{t} + \textrm{i} a_\times = a \exp(-2 \textrm{i} \phi)$ 
+and the field $b_\textrm{t} + \textrm{i} b_\times$ and its complex conjugate $b_\textrm{t} - 
+\textrm{i} b_\times$, respectively; these fields are well-defined given a direction with polar angle $\phi$. The two complex correlation functions $\left\langle a b^\ast \right\rangle(\vartheta)$ and
+$\left\langle (a b)(\vec \vartheta) \exp(-4 \textrm{i} \phi) \right\rangle$ were introduced in \cite{JBJ04} as the natural components of the shear two-point correlation function. Combining Eq.~\eqref{eq:a_tx} into a complex quantity $\tilde a = a_\textrm{t} + \textrm{i} a_\times$, we can write these natural components as
+%
+\begin{align}
+    \xi_+^{ab}(\vartheta) + \textrm{i} \, \xi_\ast^{ab}(\vartheta)
+        & = \left\langle a b^\ast \right\rangle(\vartheta)
+        = \left\langle \tilde a \tilde b^\ast \right\rangle(\vartheta) ;
+        \nonumber \\
+    \xi_-^{ab}(\vartheta) + \textrm{i} \, \xi_\times^{ab}(\vartheta)
+        & = \left\langle a b \textrm{e}^{-4 \textrm{i} \phi} \right\rangle(\vartheta)
+        = \left\langle \tilde a \tilde b \right\rangle(\vartheta) .
+\end{align}
+
+Getting back to Eqs.~\eqref{eq:terms_ab},
+for the first two equal component equations, we expanded
+%
+\begin{align}
+    \left\langle a_{i \alpha} b_{j \alpha} \right\rangle
+    = \frac 1 2
+        \left(
+        \left\langle a_{i \alpha} b_{j \alpha} \right\rangle
+        + \left\langle a_{i \beta} b_{j \beta} \right\rangle
+        \right)
+        + \frac 1 2
+        \left[
+        \left\langle a_{i \alpha} b_{j \alpha} \right\rangle
+        - \left\langle a_{i \beta} b_{j \beta} \right\rangle
+        \right] .
+\end{align}
+%
+With $\alpha \neq \beta$ sum in the first round bracket
+is $\xi_+^{ab}(\vartheta_{ij})$. For the difference in the second bracket we note that
+when forming the combination $\xi_-^{ab}(\vartheta_{ij}) \cos 4 \phi_{ij} - \xi_\times(\vartheta_{ij}) \sin 4 \phi_{ij}$ all mixed-component terms vanish, leaving the difference of the products of equal components. The difference between $\alpha=1$ (and thus $\beta=2$) and $\alpha =2$ is a minus sign, and we recover the first two equations of Eq.~\eqref{eq:terms_ab}.
+
+For the third and fourth mixed-component equations, we expanded in a similar manner:
+%
+\begin{align}
+    \left\langle a_{i \alpha} b_{j \beta} \right\rangle
+    = \frac 1 2
+        \left(
+        \left\langle a_{i \alpha} b_{j \beta} \right\rangle
+        + \left\langle a_{i \beta} b_{j \alpha} \right\rangle
+        \right)
+        + \frac 1 2
+        \left(
+        \left\langle a_{i \alpha} b_{j \beta} \right\rangle
+        - \left\langle a_{i \beta} b_{j \alpha} \right\rangle
+        \right) .
+\end{align}
+%
+The second bracket is $\xi_\ast(\vartheta_{ij})$ if $\alpha=1$, and with an additional minus sign for $\alpha=2$. The first term is symmetrical in $\alpha$ and $\beta$, and equal to
+$\xi_-^{ab}(\vartheta_{ij}) \sin 4 \phi_{ij} + \xi_\times^{ab}(\vartheta_{ij}) \cos 4 \phi_{ij}$.
+
+\section{Gaussianity test of the $\tau$ statistics}\label{seq:gauss_test}
+%
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap4/transcovariances.pdf}
+    \caption{Transcovariance matrices $\mat S^+$, $\mat S^*$ and $\mat S^{\div}$ obtained from the $\tau$ statistics samples from \texttt{GLASS} simulations. Each matrix coefficient $(e,f)$ measures the amount of non-Gaussianity in the correlation between the $e$-th and the $f$-th entry of the data vector.}
+    \label{fig:transcovariances}
+\end{figure}
+%
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap4/total_non_gaussianity.pdf}
+    \caption{Total non-Gaussianity contamination at each entry of the data vector for each test. The blue region represents the shot noise due to the finite number of samples $N$ and the limited amount of bins $B$. The red lines show the non-Gaussianity obtained for the $\tau$ statistics that are not significantly above the shot noise.}
+    \label{fig:total_non_gaussianity}
+\end{figure}
+%
+One of the main hypothesis underlying the expression of the semi-analytical covariance matrix in Eq.~\eqref{eq: Covariance} is that the fields considered to compute the $\tau$ statistics are Gaussian. It allows us to apply Wick's theorem in Eq.~\eqref{eq:wick} to expand the four-point correlators in a sum of two-point correlators that we are able to measure easily. To test this hypothesis, we apply the methodology of \cite{sellentinInsufficiencyArbitrarilyPrecise2018} with similar notations. That work introduced three `transcovariance' matrices to detect non-Gaussianities in the likelihood. These matrices help to examine whether the sum, the ratio, and the product of two independently drawn samples of the data are distributed differently from a Gaussian distribution, a Cauchy distribution, and two linearly superposed $\chi^2_1$-random variables,\ respectively. Those distributions are expected for samples drawn from independent unit Gaussians. As we simulated $300$ independent realisations of the $\tau$ statistics using \texttt{GLASS} (see Sect.~\ref{seq:sim}), we can use them to compute the transcovariance matrices of the $\tau$ statistics.
+
+We note with $x_i^e$ the $i^{\textrm{th}}$ realisation of element $e$ of the $\tau$ statistics data vector ($= e^\textrm{th}$ row in Eq.~\eqref{eq:tau_matrix}).
+Our goal is to test whether two $\tau$ values $x^e$ and $x^f$ pass the Gaussianity tests. To that end, we first remove the Gaussian correlation between both variables with a mean-subtraction and whitening step. The whitening step is applied to the two-dimensional covariance matrix between $x^e$ and $x^f$, $C_{\alpha\beta} = \left\langle x^\alpha x^\beta \right\rangle$, for $\alpha, \beta = 1, 2$, with $x^1 = x^e$, $x^2 = x^f$.
+%
+If the data was indeed Gaussian, the sum, ratio and product of the samples should have the distributions as stated above. To test if the distributions match, we use the $N=300$ simulated and whitened $\tau$ statistics to estimate the sum, ratio and product for each pair $(e,f)$ of data vector entry. We then bin their distribution into $B$ histogram values $\mathcal{H}_b, b=1 \ldots B$. The distance from the histogram to the expected distribution is computed using the so-called Mean Integrated Squared Errors (MISE). As an example, for the sum
+%
+\begin{align}
+    s_i^{e,f} = x_i^e+x_i^f,
+\end{align}
+%
+the target distribution is a Gaussian with a variance of two. It allows the `transcovariance' for the sum to be defined:
+%
+\begin{align}
+    \mat S^+_{e,f} = \frac{1}{B}\sum\limits_{b=1}^{B}[\mathcal{H}_b(s_i^{e,f})-\mathcal{G}(0,2)]^2.
+\end{align}
+%
+In the limit where the number of samples $N$ and the number of bins $B$ go to infinity, the weak law of great numbers ensures the convergence of the histogram to $\mathcal{G}(0,2)$ if the data only contains Gaussian correlations. In that case, $\mat S^+$ should be null. One can define in the same way transcovariance matrices $\mat S^*$ and $\mat S^{\div}$ for the product and the ratio of the samples. In the case of the product, the probability distribution function has no closed form as the two $\chi^2_1$ linearly superposed are not independent. It is however easy to sample from this distribution and therefore we will compute the MISE for $\mat S^*$ using a histogram sampled from the correct distribution. Fig.~\ref{fig:transcovariances} shows those transcovariance matrices obtained using \texttt{GLASS} simulations. Each matrix coefficient $(e,f)$ corresponds to the amount of non-Gaussianity in the correlation between $x^e$ and $x^f$. Because we only have access to a finite amount of samples $N$ and number of bins $B$, the estimate of the total non-Gaussian contamination $\epsilon_e^{\rm tot,+}$ is polluted by a shot noise. To characterise the noise, we draw $N$ Gaussian distributed samples with the same covariance as our dataset. From those $N$ Gaussian distributed samples, we compute calibration matrices $\mat S_{\rm cal}^+$, $\mat S_{\rm cal}^*$ and $\mat S_{\rm cal}^{\div}$. In particular, this calibration set allows us to choose the number of bins to compute the histogram that minimises the amount of structure observed in the transcovariances $\mat S^*$ and $\mat S^{\div}$ as their distribution is peaked and can thus introduce spurious structures in the Gaussian samples transcovariances.
+
+We can therefore use those matrices to define the total non-Gaussian contamination of the $e$-th data point as the sum over the column of the transcovariance matrix, for example, for the sum
+%
+\begin{align}\label{eq:total_non_gaussian}
+    \epsilon_e^{\rm tot,+} = \sum\limits_{f \ne e}\mat S^+_{e,f}.
+\end{align}
+%
+One can then define a threshold, for the total non-Gaussian contamination defined in Eq.~\eqref{eq:total_non_gaussian}, beyond which the distribution of the data point is considered non-Gaussian. %
+To characterise if this value is significant and points at non-Gaussian correlation, it has to be compared with the shot noise due to the limited amount of samples $N$ and bins $B$ computed using data sampled from a multivariate Gaussian distribution as described above. Fig.~\ref{fig:total_non_gaussianity} shows the total non-Gaussian contamination for each data vector entry against the shot noise computed on the Gaussian samples. We note that the contamination obtained is noisier when using the product or ratio transcovariance matrices as the Cauchy and $\chi^2_1$ are more peaked. We see that the total non-Gaussian contamination is not significantly higher than the shot noise and we thus do not detect deviations from Gaussianity in the distribution of the data. The Gaussian approximation used in the analysis in Sect.~\ref{seq:tau_stats} is thus justified.
+%

@@ -2,11 +2,9 @@
 \label{ch:galaxy-PSF correlations}
 \minitoc
 
-This Chapter is a reproduction of the paper \cite{guerriniGalaxyPointSpread2025}, accepted in A\&A from Sect.~\ref{Section 1: Introduction} to Sect.~\ref{seq: Conclusions}. It explores the use of galaxy-\gls*{psf} cross-correlations, dubbed $\tau$-statistics, to characterise the level of \gls*{psf} systematic error on the cosmic shear \gls*{2pcf}. The introduction has been edited to fit in the manuscript. Section~\ref{} shows how this method has been used within \gls*{unions} to understand systematic effects related to the \gls*{psf}. \btt{Section~\ref{} presents preliminary results of the application of this method to the \textit{Euclid} data.}
+This Chapter is a reproduction of the paper \cite{guerriniGalaxyPointSpread2025}, accepted in A\&A from Sect.~\ref{Section 1: Introduction} to Sect.~\ref{seq: Conclusions}. It explores the use of galaxy-\gls*{psf} cross-correlations, dubbed $\tau$-statistics, to characterise the level of \gls*{psf} systematic error on the cosmic shear \gls*{2pcf}. The introduction has been edited to fit in the manuscript. Section~\ref{sec:galaxy-PSF application unions} shows how this method has been used within \gls*{unions} to understand systematic effects related to the \gls*{psf}. \btt{Section~\ref{sec:psf_diagnostics_euclid} presents preliminary results of the application of this method to the \textit{Euclid} data.}
 
 \SG{TO DOs:
-%
-Rewrite the introduction/
 %
 Format the figures/
 %
@@ -673,68 +671,6 @@ However, because of the relatively small number of patches, the covariance is se
 
 \section{Data and simulations}\label{seq: data and simulations}
 
-\begin{figure*}
-    \centering
-    \includegraphics[width=0.9\linewidth]{figures/chap4/corr_tau_SP_v1.3_LFmask_8k.pdf}
-    \caption{Correlation matrices of the $\tau$ statistics for different methods. The panels, from left to right, correspond to the analytical expressions from Eq.~\eqref{eq: Covariance}, jackknife resampling, and simulations, respectively.}
-    \label{fig:corr_matrix_tau}
-\end{figure*}
-
-
-\begin{figure}
-    \centering
-    \includegraphics[width=\linewidth]{figures/chap4/diag_cov_tau_SP_v1.3_LFmask_8k.pdf}
-    \caption{Diagonal component of the three $\tau$ statistics covariances for the different methods used to estimate the covariance. \textit{Upper panel}: Diagonal of the $\tau_0$-$\tau_0$ covariance. \textit{Middle panel}: Diagonal of the $\tau_2$-$\tau_2$ covariance. \textit{Lower panel}: Diagonal of the $\tau_5$-$\tau_5$ covariance. Black and grey lines correspond to the individual contribution of each term in the covariance in Eq.~\eqref{eq: Covariance}. Small scales are shot noise dominated. We observed a good agreement between the three methods, and in particular, we validated the shot noise estimate of the semi-analytical covariance obtained from \texttt{TreeCorr} (see Section \ref{seq:derivation_covariance}).} 
-    \label{fig:diag_cov}
-\end{figure} 
-
-\begin{figure*}
-    \centering
-    \includegraphics[width=0.45\linewidth]{figures/chap4/contours_lq_SP_v1.3_LFmask_8k.pdf}
-    \includegraphics[width=0.45\linewidth]{figures/chap4/contours_emcee_SP_v1.3_LFmask_8k.pdf}
-    \caption{Constraints obtained on parameters $\vec \Omega = (\alpha, \beta, \eta)^\textrm{T}$ of the \gls*{psf} error model. \textit{Left panel:} Constraints obtained using the least-square method. \textit{Right panel:} Constraints obtained using MCMC.}
-    \label{fig:contours_lq_sp_v1.4}
-\end{figure*}
-
-\begin{table*}\label{tab:parameter values}
-    \caption{Summary of the constraints obtained on $\alpha$, $\beta$, and $\eta$ for the different sampling methods and covariance estimates. The errors are given at the 68\% confidence level. The reduced chi-square is given for a number of degrees of freedom, i.e. 57 (60 angular bins in total and 3 parameters).}
-    \centering
-        \begin{tabular}{c|c|c|c|c|c|c}
-            \hline
-            \hline
-            Covariance estimate & Sampling method & $\alpha$ & $\beta$ & $\eta$ & $\chi^2$ & $\chi^2_{\rm red}$\\ \hline
-            Semi-Analytical & Least-Squares & $0.014^{+0.008}_{-0.008}$ & $0.96^{+0.19}_{-0.19}$ & $-0.389^{+1.6}_{-1.7}$ & $93$ & $1.63$\\
-            Semi-Analytical & MCMC & $0.016^{+0.007}_{-0.008}$ & $1.0^{+0.18}_{-0.19}$ & $-0.243^{+1.5}_{-1.5}$ & $93$ & $1.63$\\
-            Jackknife & Least-Squares & $0.011^{+0.006}_{-0.006}$ & $1.0^{+0.18}_{-0.18}$ & $-1.4^{+1.3}_{-1.3}$ & $49$ & $0.86$\\
-            Jackknife & MCMC & $0.012^{+0.008}_{-0.008}$ & $1.1^{+0.22}_{-0.21}$ & $-1.4^{+1.5}_{-1.5}$ & $49$ & $0.86$\\
-            Simulation & Least-Squares& $0.014^{+0.008}_{-0.008}$ & $1.1^{+0.18}_{-0.18}$ & $-0.81^{+1.7}_{-1.7}$ & $67$ & $1.18$\\
-            Simulation & MCMC & $0.014^{+0.008}_{-0.008}$ & $1.1^{+0.18}_{-0.18}$ & $-0.75^{+1.6}_{-1.7}$ & $68$ & $1.19$\\
-            \hline
-        \end{tabular}
-\end{table*}
-
-\begin{figure*}
-    \centering
-    \includegraphics[width=0.8\linewidth]{figures/chap4/best_fit_SP_v1.3_LFmask_8k.pdf}
-    \caption{Observed data with error bars and best fit (solid line) of the $\tau$ statistics at the 68\% confidence level (dashed lines) for the three different methods used to estimate the covariance matrix of the $\tau$ statistics. The $\tau$ statistics were estimated using parameters $(\alpha, \beta, \eta)$ sampled with least-squares. We note that $\tau_2$ and $\tau_5$ are multiplied by $\vartheta$ in the middle and right panels.}
-    \label{fig:best_fit}
-\end{figure*}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.8\linewidth]{figures/chap4/xi_sys_lq_SP_v1.3_LFmask_8k.pdf}
-    \includegraphics[width=0.8\linewidth]{figures/chap4/xi_sys_emcee_SP_v1.3_LFmask_8k.pdf}
-    \caption{Level of systematic error for the different methods to estimate the covariance matrices. We show the confidence interval for the level of systematics at the 68\% confidence level (dashed lines). \textit{Top panel:} Using least-squares to estimate the parameters. \textit{Bottom panel:} Using MCMC to estimate the parameters. The dotted-dashed line corresponds to the $\xi_{+}$ two-point correlation function to which the level of systematics has to be compared.}
-    \label{fig:systematic error level}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=\linewidth]{figures/chap4/dependency_alpha_beta_eta.pdf}
-    \caption{Dependency of the level of systematics on the parameters $\alpha$, $\beta$, and $\eta$ of the \gls*{psf} error model. \textit{Upper panel:} Dependency on $\eta$ with $\alpha$ and $\beta$ fixed. It follows the dotted line in the left panel. \textit{Middle upper panel:} Dependency on $\alpha$ with $\beta$ and $\eta$ fixed. It follows the dash dotted line in the left panel. \textit{Middle lower panel:} Dependency following the degeneracy (solid line in the left panel) in the $(\alpha, \eta)$ plane with $\beta$ fixed. \textit{Lower panel:} Dependency on $\beta$ with $\alpha$ and $\eta$ fixed.}
-    \label{fig:xi_sys_dependency}
-\end{figure}
-
 In this section, we first describe the weak-lensing catalogue used in this study together with its characteristics (see Sect.~\ref{seq:wl_catalog}). We then provide insights into the simulations used to estimate the covariance for comparison with our semi-analytical method (see Sect.~\ref{seq:sim}).
 
 \subsection{Weak-lensing catalogues}\label{seq:wl_catalog}
@@ -765,6 +701,21 @@ Here we present our results for the estimation of \gls*{psf} systematics. We com
 
 \subsection{Comparison of the correlation matrices for different methods}
 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/chap4/corr_tau_SP_v1.3_LFmask_8k.pdf}
+    \caption{Correlation matrices of the $\tau$ statistics for different methods. The panels, from left to right, correspond to the analytical expressions from Eq.~\eqref{eq: Covariance}, jackknife resampling, and simulations, respectively.}
+    \label{fig:corr_matrix_tau}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap4/diag_cov_tau_SP_v1.3_LFmask_8k.pdf}
+    \caption{Diagonal component of the three $\tau$ statistics covariances for the different methods used to estimate the covariance. \textit{Upper panel}: Diagonal of the $\tau_0$-$\tau_0$ covariance. \textit{Middle panel}: Diagonal of the $\tau_2$-$\tau_2$ covariance. \textit{Lower panel}: Diagonal of the $\tau_5$-$\tau_5$ covariance. Black and grey lines correspond to the individual contribution of each term in the covariance in Eq.~\eqref{eq: Covariance}. Small scales are shot noise dominated. We observed a good agreement between the three methods, and in particular, we validated the shot noise estimate of the semi-analytical covariance obtained from \texttt{TreeCorr} (see Section \ref{seq:derivation_covariance}).} 
+    \label{fig:diag_cov}
+\end{figure} 
+
 First, we discuss a comparison of the different covariance matrices obtained using semi-analytical, jackknife resampling, and simulations modelling (see Fig.~\ref{fig:corr_matrix_tau}). The three correlation matrices are in good agreement. The jackknife resampling covariance matrix displays the largest amount of noise. The simulation-based covariance seems to contain additional correlations between $\tau_2$ and $\tau_5$ as well as anti-correlations between $\tau_0$ and $\tau_2$ on large scales. This might be because we did not simulate stars to estimate the covariance. As the galaxy and star catalogues used to compute the galaxy-\gls*{psf} correlations are independent, the terms $\xi_\pm^{\gamma b}(ik) \xi_{\pm}^{\gamma c}(jl)$ in Eq.~\eqref{eq:cov_abcd} are consistent with zero.
 
 
@@ -781,35 +732,86 @@ Figure \ref{fig:best_fit} shows the best-fit curves of the $\tau$ statistics for
 
 \subsection{Comparison of the predicted level of systematics for the different covariance matrices}\label{sec:xi_sys_level}
 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\linewidth]{figures/chap4/contours_lq_SP_v1.3_LFmask_8k.pdf}
+    \includegraphics[width=0.49\linewidth]{figures/chap4/contours_emcee_SP_v1.3_LFmask_8k.pdf}
+    \caption{Constraints obtained on parameters $\vec \Omega = (\alpha, \beta, \eta)^\textrm{T}$ of the \gls*{psf} error model. \textit{Left panel:} Constraints obtained using the least-square method. \textit{Right panel:} Constraints obtained using MCMC.}
+    \label{fig:contours_lq_sp_v1.4}
+\end{figure}
+
+\begin{table}\label{tab:parameter values}
+    \caption{Summary of the constraints obtained on $\alpha$, $\beta$, and $\eta$ for the different sampling methods and covariance estimates. The errors are given at the 68\% confidence level. The reduced chi-square is given for a number of degrees of freedom, i.e. 57 (60 angular bins in total and 3 parameters).}
+    \centering
+        \begin{tabular}{c|c|c|c|c|c|c}
+            \hline
+            \hline
+            Covariance estimate & Sampling method & $\alpha$ & $\beta$ & $\eta$ & $\chi^2$ & $\chi^2_{\rm red}$\\ \hline
+            Semi-Analytical & Least-Squares & $0.014^{+0.008}_{-0.008}$ & $0.96^{+0.19}_{-0.19}$ & $-0.389^{+1.6}_{-1.7}$ & $93$ & $1.63$\\
+            Semi-Analytical & MCMC & $0.016^{+0.007}_{-0.008}$ & $1.0^{+0.18}_{-0.19}$ & $-0.243^{+1.5}_{-1.5}$ & $93$ & $1.63$\\
+            Jackknife & Least-Squares & $0.011^{+0.006}_{-0.006}$ & $1.0^{+0.18}_{-0.18}$ & $-1.4^{+1.3}_{-1.3}$ & $49$ & $0.86$\\
+            Jackknife & MCMC & $0.012^{+0.008}_{-0.008}$ & $1.1^{+0.22}_{-0.21}$ & $-1.4^{+1.5}_{-1.5}$ & $49$ & $0.86$\\
+            Simulation & Least-Squares& $0.014^{+0.008}_{-0.008}$ & $1.1^{+0.18}_{-0.18}$ & $-0.81^{+1.7}_{-1.7}$ & $67$ & $1.18$\\
+            Simulation & MCMC & $0.014^{+0.008}_{-0.008}$ & $1.1^{+0.18}_{-0.18}$ & $-0.75^{+1.6}_{-1.7}$ & $68$ & $1.19$\\
+            \hline
+        \end{tabular}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/chap4/best_fit_SP_v1.3_LFmask_8k.pdf}
+    \caption{Observed data with error bars and best fit (solid line) of the $\tau$ statistics at the 68\% confidence level (dashed lines) for the three different methods used to estimate the covariance matrix of the $\tau$ statistics. The $\tau$ statistics were estimated using parameters $(\alpha, \beta, \eta)$ sampled with least-squares. We note that $\tau_2$ and $\tau_5$ are multiplied by $\vartheta$ in the middle and right panels.}
+    \label{fig:best_fit}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/chap4/xi_sys_lq_SP_v1.3_LFmask_8k.pdf}
+    \includegraphics[width=1.0\linewidth]{figures/chap4/xi_sys_emcee_SP_v1.3_LFmask_8k.pdf}
+    \caption{Level of systematic error for the different methods to estimate the covariance matrices. We show the confidence interval for the level of systematics at the 68\% confidence level (dashed lines). \textit{Top panel:} Using least-squares to estimate the parameters. \textit{Bottom panel:} Using MCMC to estimate the parameters. The dotted-dashed line corresponds to the $\xi_{+}$ two-point correlation function to which the level of systematics has to be compared.}
+    \label{fig:systematic error level}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap4/dependency_alpha_beta_eta.pdf}
+    \caption{Dependency of the level of systematics on the parameters $\alpha$, $\beta$, and $\eta$ of the \gls*{psf} error model. \textit{Upper panel:} Dependency on $\eta$ with $\alpha$ and $\beta$ fixed. It follows the dotted line in the left panel. \textit{Middle upper panel:} Dependency on $\alpha$ with $\beta$ and $\eta$ fixed. It follows the dash dotted line in the left panel. \textit{Middle lower panel:} Dependency following the degeneracy (solid line in the left panel) in the $(\alpha, \eta)$ plane with $\beta$ fixed. \textit{Lower panel:} Dependency on $\beta$ with $\alpha$ and $\eta$ fixed.}
+    \label{fig:xi_sys_dependency}
+\end{figure}
+
+
 In the previous subsection, we described how the fitted values of $\alpha$, $\beta$, and $\eta$ are consistent between the different covariance matrices used for the $\tau$ statistics. There are, however, slight shifts in the contours, and it is therefore important to check whether those shifts yield significantly different estimates of the level of systematic error using Eq.~\eqref{eq:xi_sys}. Figure \ref{fig:systematic error level} shows the level of systematic due to the \gls*{psf} for the `+' component of the two-point correlation function $\xi^{\gamma \gamma}_+(\vartheta)$ using both the least-squares solution and MCMC. The error bars correspond to the 68\% level of confidence. Using both methods, we observed that the systematic levels are in agreement, particularly on large scales. A slight difference can be observed on small scales between the three methods. This difference can be explained by the slight shift in the value of $\beta$ between the three methods. Indeed, as can be seen in Figure \ref{fig:xi_sys_dependency}, the level of systematics on small scales is sensitive to the value of $\beta$ (see the lower panel). As a result, an offset in the estimated value of $\beta$ will result in more or less systematics on those scales. However, the slight shift in $\alpha$ and $\eta$ cannot be observed when looking at the level of systematics, $\xi_{\rm \gls*{psf}, sys}$. 
 
 From the contours in Figure \ref{fig:contours_lq_sp_v1.4}, we observed that $\alpha$ and $\eta$ are positively correlated. This correlation is expected because $\alpha$ corresponds to the leakage term $\ep$ and $\eta$ corresponds to the size residual. To make the latter a spin-2 quantity, it is multiplied by $e^*$, which due to the small size of the residuals also carries information on the leakage. The third panel of the Figure \ref{fig:xi_sys_dependency} shows that along this degeneracy in the $(\alpha, \eta)$ plane, the estimated level of systematics, $\xi_{\rm \gls*{psf}, sys}$, is similar. The upper panels of Figure \ref{fig:xi_sys_dependency} show that $\alpha$ and $\eta$ mostly influence the level of systematics on large scales when their degeneracy in the $(\alpha, \eta)$ plane is not followed. 
 
 A redefinition of the error model \eqref{eq:xi_sys} is explored in Section \ref{seq:new_tau}. There, we show that it can break the degeneracy between $\alpha$ and $\eta$ with no significant modification of the estimated level of systematic error, $\xi_{\rm \gls*{psf}, sys}$. Finally, we emphasise that the dependence on the systematic level drawn in this section might be survey specific, as it depends on the amplitude of the $\rho$ statistics. As the choice of \gls*{psf} model and shape measurement methods vary from one survey to the other, $\rho$ statistics might show different amplitudes associated with the leakage or the residuals, thus leading to a different interpretation. Nevertheless, we deem it to be important to \gls*{psf} systematics and their scale dependence, which we demonstrate here using \gls*{unions} data and making use of $\rho$ and $\tau$ statistics.
 
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap4/lq_vs_emcee_SP_v1.3_LFmask_8k.pdf}
+    \caption{Constraints obtained on $\alpha$, $\beta$, and $\eta$ using least-squares (black) and MCMC (brown). The covariance used to perform the fit is from \texttt{GLASS} simulations.}
+    \label{fig:lq_vs_emcee}
+\end{wrapfigure}
+
+
 \subsection{Comparison of the least-squares and MCMC methods}\label{seq:comparison LQ MCMC}
 
 Here, we investigate the differences between the contours obtained using least-squares and MCMC. Figure \ref{fig:lq_vs_emcee} shows the constraints for $\alpha$, $\beta$, and $\eta$, and Figure \ref{fig:xi_sys_lq_vs_emcee} shows the corresponding level of systematic error. We performed a comparison of the inference methods using the covariance matrix obtained from simulations. We observed that the contours are very similar, and the corresponding level of systematic error is in very good agreement. We underline, however, that the least-square method relies on a frequentist approach in the sense that the parameters are sampled by solving the least-square problem sampling a $\rho$ and $\tau$ statistics realisation from their respective covariances. We stress that our work addresses the issue of covariance estimation for the $\tau$ statistics but not for the $\rho$ statistics. In our case, we used the covariance matrix obtained from jackknife resampling to sample the $\rho$ statistics and checked that the contours were not very sensitive to the noise in the covariance estimate. However, we observed differences in the size of the error bars compared to the method using least-squares, and therefore relying on the covariance estimate of the $\rho$ statistics, and the method using MCMC. Least-squares and MCMC give similar results when using the semi-analytical or jackknife covariance matrices. The difference in the size of the error bars between MCMC and least-squares is more pronounced when using a jackknife covariance.
-
-\begin{figure}
-    \centering
-    \includegraphics[width=\linewidth]{figures/chap4/lq_vs_emcee_SP_v1.3_LFmask_8k.pdf}
-    \caption{Constraints obtained on $\alpha$, $\beta$, and $\eta$ using least-squares (black) and MCMC (brown). The covariance used to perform the fit is from \texttt{GLASS} simulations.}
-    \label{fig:lq_vs_emcee}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=\linewidth]{figures/chap4/xi_sys_lq_vs_emcee_SP_v1.3_LFmask_8k.pdf}
-    \caption{Level of systematics obtained using a covariance matrix computed from simulations for parameter estimation using least-squares (black) and MCMC (brown).}
-    \label{fig:xi_sys_lq_vs_emcee}
-\end{figure}
 
 \section{Discussion}\label{seq:discussion}
 
 \subsection{A semi-analytical $\tau$ covariance for fast and accurate diagnostics}
 
-In the previous sections, we demonstrated that the semi-analytical covariance introduced in this work can provide a similarly precise estimate of the level of systematic error as when using a covariance computed from simulations or with jackknife resampling. Despite showing a larger $\chi^2$ for the best-fit parameters than the other two methods, the semi-analytical covariance provides a similar fit to the data (See Figure \ref{fig:best_fit}) and contours consistent with the other two methods (See Figure \ref{fig:contours_lq_sp_v1.4}). The main advantage of the semi-analytical covariance compared to simulations or jackknife resampling is its reduced computation time. It does not require simulations for each catalogue, and therefore allows one to save a significant amount of computation time and storage. This is particularly important in a tomographic analysis, where the size of the $\tau$ data vector and therefore the amount of simulations required to estimate the covariance can be very large. For example, the time required to compute the semi-analytical covariance matrix used in this paper on 48 cores of an Intel Xeon-G 5220R processor is 27 minutes, compared to 227 minutes when using jackknife resampling. Our analytical approach also explicitly contains cross-correlation terms between galaxies and stars that are not contained in the \texttt{GLASS} simulations. Moreover, it does not depend on the way the sky is patched, in contrast to jackknife resampling. It can also be used on small sky areas where jackknife resampling becomes complicated due to the small number of objects in each patch and the difficulty of finding a trade-off between the number of patches and the number of objects per patch. Our approach thus allows one to compute local estimates of \gls*{psf} systematics and, for example, to compare the level of systematics in different patches of a survey. In a nutshell, the semi-analytical covariance for the $\tau$ statistics is a powerful tool to perform \gls*{psf} diagnostics on several galaxy and star catalogues obtained with, for example, different signal-to-noise ratios or size cuts.
+In the previous sections, we demonstrated that the semi-analytical covariance introduced in this work can provide a similarly precise estimate of the level of systematic error as when using a covariance computed from simulations or with jackknife resampling. Despite showing a larger $\chi^2$ for the best-fit parameters than the other two methods, the semi-analytical covariance provides a similar fit to the data (See Figure \ref{fig:best_fit}) and contours consistent with the other two methods (See Figure \ref{fig:contours_lq_sp_v1.4}). The main advantage of the semi-analytical covariance compared to simulations or jackknife resampling is its reduced computation time. It does not require simulations for each catalogue, and therefore allows one to save a significant amount of computation time and storage.
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap4/xi_sys_lq_vs_emcee_SP_v1.3_LFmask_8k.pdf}
+    \caption{Level of systematics obtained using a covariance matrix computed from simulations for parameter estimation using least-squares (black) and MCMC (brown).}
+    \label{fig:xi_sys_lq_vs_emcee}
+\end{wrapfigure}
+
+This is particularly important in a tomographic analysis, where the size of the $\tau$ data vector and therefore the amount of simulations required to estimate the covariance can be very large. For example, the time required to compute the semi-analytical covariance matrix used in this paper on 48 cores of an Intel Xeon-G 5220R processor is 27 minutes, compared to 227 minutes when using jackknife resampling. Our analytical approach also explicitly contains cross-correlation terms between galaxies and stars that are not contained in the \texttt{GLASS} simulations. Moreover, it does not depend on the way the sky is patched, in contrast to jackknife resampling. It can also be used on small sky areas where jackknife resampling becomes complicated due to the small number of objects in each patch and the difficulty of finding a trade-off between the number of patches and the number of objects per patch. Our approach thus allows one to compute local estimates of \gls*{psf} systematics and, for example, to compare the level of systematics in different patches of a survey. In a nutshell, the semi-analytical covariance for the $\tau$ statistics is a powerful tool to perform \gls*{psf} diagnostics on several galaxy and star catalogues obtained with, for example, different signal-to-noise ratios or size cuts.
 
 \subsection{Towards a redefinition of the $\tau$ statistics}\label{seq:new_tau}
 
@@ -821,6 +823,13 @@ In Section \ref{sec:xi_sys_level}, we shed light on the degeneracy between the l
 \end{align}
 %
 where $\delta \tilde T^{\rm p} = f (T^* -\Tp)/T^*$.
+%
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap4/sample_new_tau.pdf}
+    \caption{Best-fit model of the $\tau$  and $\tilde \tau$ statistics obtained using a least-squares sampling method. We show the 68\% confidence region.}
+    \label{fig:best_fit_new_tau}
+\end{figure}
 %
 The field, $f$, is implicitly defined with respect to the pairs such that when computing the $\rho$ and $\tau$ correlations, only the tangential direction contributes at star positions and for a given polar angle $\phi$. Thus, $f$ reverts to the unit vector in the tangential direction, $f = \hat e_\textrm{t}$. The correlation function between a spin-2 field $a$ and the product of $f$ with a scalar field $s$ is therefore obtained as follows:
 %
@@ -851,28 +860,16 @@ With this new definition, $\tilde \tau_5$ provides a null test related to the qu
 %
 Figures \ref{fig:best_fit_new_tau} and \ref{fig:contours_new_tau} show that the $\tilde \tau$ statistics provide an accurate fit to the data and remove the degeneracy between the leakage parameter $\alpha$ and the size residuals parameter $\eta$. In the figures, $\tilde \tau_5$ is the only modified $\tau$ statistic, and it provides a null test to check if the size residuals contribute significantly to an additive bias. With our data, it seems to show that the leakage is the main contributor to the correlation between the shape of galaxies and stars, whereas the correlation with the size residuals is consistent with zero (see right panel in Fig.~\ref{fig:best_fit_new_tau}). 
 
-The covariance matrix of the $\tilde \tau$ statistics was estimated using jackknife resampling. Figure \ref{fig:xi_sys_new_tau} shows that the level of systematics obtained with the $\tilde \tau$ statistics matches the one obtained from the standard $\tau$ statistics at the 68\% confidence level. With the $\tilde \tau$ statistics, we are thus able to break the degeneracy between $\alpha$ and $\eta$ by disentangling the information carried by $\tau_0$ and $\tau_5$. Hence, we advocate that $\tilde \tau$ statistics provide a more interpretable description of \gls*{psf} systematics, particularly when the size residuals are not very small, and argue that it should be preferred over standard $\tau$ statistics when a strong degeneracy between $\alpha$ and $\eta$ is observed. The semi-analytical covariance matrix introduced in Sect.~\ref{seq: analytical covariance} can be revised to compute the auto- and cross-correlations involving $\tilde \tau_5$. However, we leave this for future work.
+\newpage
 
-\begin{figure*}
+\begin{wrapfigure}{r}{0.5\textwidth}
     \centering
-    \includegraphics[width=1\linewidth]{figures/chap4/sample_new_tau.pdf}
-    \caption{Best-fit model of the $\tau$  and $\tilde \tau$ statistics obtained using a least-squares sampling method. We show the 68\% confidence region.}
-    \label{fig:best_fit_new_tau}
-\end{figure*}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=\linewidth]{figures/chap4/contours_new_tau.pdf}
+    \includegraphics[width=0.5\textwidth]{figures/chap4/contours_new_tau.pdf}
     \caption{Constraints obtained on $\alpha$, $\beta$, and $\eta$ using least-squares with the redefined $\tilde \tau$ statistics.}
     \label{fig:contours_new_tau}
-\end{figure}
+\end{wrapfigure}
 
-\begin{figure}
-    \centering
-    \includegraphics[width=\linewidth]{figures/chap4/xi_sys_new_tau.pdf}
-    \caption{Level of systematics obtained using the least-squares sampling method with standard $\tau$ statistics and the redefined $\tilde \tau$ statistics (see Eq.~\eqref{eq:tilde tau}).}
-    \label{fig:xi_sys_new_tau}
-\end{figure}
+The covariance matrix of the $\tilde \tau$ statistics was estimated using jackknife resampling. Figure \ref{fig:xi_sys_new_tau} shows that the level of systematics obtained with the $\tilde \tau$ statistics matches the one obtained from the standard $\tau$ statistics at the 68\% confidence level. With the $\tilde \tau$ statistics, we are thus able to break the degeneracy between $\alpha$ and $\eta$ by disentangling the information carried by $\tau_0$ and $\tau_5$. Hence, we advocate that $\tilde \tau$ statistics provide a more interpretable description of \gls*{psf} systematics, particularly when the size residuals are not very small, and argue that it should be preferred over standard $\tau$ statistics when a strong degeneracy between $\alpha$ and $\eta$ is observed. The semi-analytical covariance matrix introduced in Sect.~\ref{seq: analytical covariance} can be revised to compute the auto- and cross-correlations involving $\tilde \tau_5$. However, we leave this for future work.
 
 \section{Conclusions}
 \label{seq: Conclusions}
@@ -886,6 +883,29 @@ We note that the semi-analytical covariance contains galaxy-\gls*{psf} cross-cor
 The inferred \gls*{psf} systematics parameters are in excellent agreement between all three covariance matrix inputs, even though with the semi-analytical covariance the reduced $\chi^2$ value of the best-fit model is the highest of the three. 
 We found excellent agreement of our least-square parameter estimation and exploration with MCMC sampling, at an order of three times lower computation time. The total gain in computing time using least-squares with the semi-analytical covariance over MCMC sampling using jackknife or simulations is a factor of 8.2. 
 
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap4/xi_sys_new_tau.pdf}
+    \caption{Level of systematics obtained using the least-squares sampling method with standard $\tau$ statistics and the redefined $\tilde \tau$ statistics (see Eq.~\eqref{eq:tilde tau}).}
+    \label{fig:xi_sys_new_tau}
+\end{wrapfigure}
+
 We also observed that our analysis finds an important degeneracy between the parameter $\alpha$, measuring the amplitude of the `\gls*{psf} leakage', and the parameter $\eta$ associated with the size residuals of the \gls*{psf} (Section \ref{seq:discussion}). This degeneracy arises naturally, as the size residual is multiplied by the ellipticity of stars to yield a spin-2 field. We explored a redefinition of the $\tau$ statistics that considers the size residuals as a scalar field to disentangle the \gls*{psf} systematics coming from \gls*{psf} leakage and from the size residuals. We argue that even though the error model loses physical consistency, it allows results similar to the standard $\tau$ statistics to be recovered without the degeneracy in the $(\alpha, \eta)$ plane. In cases where this degeneracy appears, one should prefer the use of this redefinition to know whether leakage or size residuals dominate the \gls*{psf} systematics. We also highlight that we only considered \gls*{psf} second moments, whereas previous work have shown that fourth moments can carry significant information on \gls*{psf} systematics that is not taken into account in our context \autocite[See e.g.][for more information]{zhangGeneralFrameworkRemoving2023}. We emphasise that the mathematical framework to compute a semi-analytical covariance matrix with $\tau$ statistics extended to the fourth moment is analogous to the one introduced in this work and can be easily transposed if needed.
 
 This work provides useful tools to perform the analysis of the ongoing \gls*{unions} survey but also for future surveys (e.g. \textit{Euclid} or \gls*{lsst}). The semi-analytical covariance can be a useful tool in the era of Stage IV large-scale structure surveys for performing fast \gls*{psf} diagnostics on catalogues obtained either on different patches of the sky or with different cuts that could influence \gls*{psf} systematics. It will be crucial to understand those systematics correctly, as the wide area coverage and increased depth of such surveys will likely yield statistical errors that are negligible compared to the systematics for the shear-shear two-point correlation function. In the context of the \textit{Euclid} mission, it will also be a useful tool to validate the shape measurement algorithm and the \gls*{psf} model. Finally, as soon as the analysis pipeline is frozen, it provides a useful estimate of the \gls*{psf} systematics, which can be taken into account in the modelling when performing MCMC estimations of the cosmological parameters or calibrated for beforehand \autocite{liKiDSLegacyCalibrationUnifying2023}. This methodology will also be useful in a context where forward models become essential tools to validate analysis pipelines, such as for 3x2 point statistics \autocite{amonConsistentLensingClustering2023}, or to perform inference using simulation-based methods \autocite{wietersheim-kramstaKiDSSBISimulationbasedInference2025, jeffreyDarkEnergySurvey2025, darkenergysurveyDarkEnergySurvey2025,pratDarkEnergySurvey2026}, where all systematics must be forward modelled correctly to avoid model misspecification and guarantee an unbiased inference \autocite{cannonInvestigatingImpactModel2022}.
+
+\SG{WHAT IS BELOW IS BEING FINALISED AND IS NOT YET READY TO BE READ.}
+
+\section{Application to \gls*{unions}}
+\label{sec:galaxy-PSF application unions}
+
+This section presents concrete usage of the methodology developed in \cite{guerriniGalaxyPointSpread2025} for the purpose of \gls*{unions} cosmic shear data analysis. We motivate and show a comparison between \texttt{PSFEx} an \gls*{mccd} \gls*{psf} models in Sect.~\ref{sec:psf_models_comparison_unions} and present how the methodology helps setting up analysis choices for cosmological inference in Sect.~\ref{sec:analysis_choices_unions}.
+
+\subsection{Comparison between \gls*{psf} models}
+\label{sec:psf_models_comparison_unions}
+
+\subsection{Analysis choices for cosmological inference}
+\label{sec:analysis_choices_unions}
+
+\section{\gls*{psf} diagnostics in \textit{Euclid}}
+\label{sec:psf_diagnostics_euclid}

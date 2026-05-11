@@ -904,6 +904,40 @@ This section presents concrete usage of the methodology developed in \cite{guerr
 \subsection{Comparison between \gls*{psf} models}
 \label{sec:psf_models_comparison_unions}
 
+The first weak lensing publications using \gls*{unions} data relied on the state-of-the-art \texttt{PSFEx} model for the \gls*{psf} characterisation \autocite{guinotShapePipeNewShape2022}. The recent development of the \gls*{mccd} \gls*{psf} model lead to further development relying on the latter. In particular, the previous publications was written using a version of the \texttt{ShapePipe} catalogue relying on \gls*{mccd}. Early in the data validation, significant \gls*{psf} leakage was identified as a potential issue which was not seen with previous versions of the catalogue. This motivated the collaboration to perform a reprocessing of the full dataset relying on the better understood \texttt{PSFEx} software. Note that the decision of the reprocessing was taken based on a comparison between two runs of the pipeline from different tagged versions. The \gls*{psf} model was not the only thing involving between the two runs. This makes the comparison between the two runs complex as it was unclear whether the difference in the leakage amplitude was due to the \gls*{psf} model only. At a late stage of the processing, after stabilising the pipeline, we were able to produce two versions of the catalogue using respectively \gls*{mccd} and \texttt{PSFEx} for the \gls*{psf} modelling. Both catalogues are produced from the same tagged version of \texttt{ShapePipe} and are obtained from consistent cuts described in Sect.~\ref{sec: unions}. This section has two purposes: first, show the potential of the galaxy-PSF correlation to provide quantative comparisons of \gls*{psf} models\footnote{or alternatively shape measurement} on the level of \gls*{psf} systematics, and second, to perform a comparison as fair as possible between the two models to assess whether the observed leakage originates from one model or the other.
+
+A first comparison can be done between the \gls*{psf} models using the PSF-PSF correlations (See $\rho$-statistics in Eq.~\eqref{eq:rho_stats}). Figure~\ref{fig:MCCD_vs_PSFEx_rho_stats} shows the six $\rho$-statistics for the two \gls*{psf} models. Two things are relevant to note. On the one hand, \gls*{mccd} has lower statistics for almost all the cross-correlations considered. More precisely, all the correlators involving \gls*{psf} residuals are lower by up to an order of magnitude difference compared to \texttt{PSFEx}. \gls*{mccd} shows lower \gls*{psf} residuals than \texttt{PSFEx} \autocite{liaudatMultiCCDModellingPoint2021} so this observation is consistent with what we expect from pixel level metrics. It is also expected that there should be less correlated structures beyond the chip scale for \gls*{mccd} which fits for the \gls*{psf} on the full focal plane (see Sect.~\ref{sec:psf_estimation_and_shape_measurement}). On the other hand, the amplitude of the autocorrelation of the \gls*{psf} ellipticity, $\rho_0$, remains unchanged. This is not necesseraly surprising as both models are expected to accurately capture the variations of the \gls*{psf} shape across the \gls*{fov}. Said otherwise, $\rho_0$ is a fixed template that does not depend on the performance of the \gls*{psf}, i.e. on residuals. But $\rho_0$ is one of the contributors to the leakage in Eq.~\eqref{eq:linear_system}, and therefore the fact that it is unchanged between the two models means that the leakage can be similar even if the residuals are lower for \gls*{mccd}. The galaxy-PSF correlations are the correct tools to check this.
+
+Figure~\ref{fig:MCCD_vs_PSFEx_tau_stats} shows the $\tau$-statistics for the two \gls*{psf} models, using uncalibrated and calibrated shapes for leakage. The leakage calibration follows \cite{liKiDSLegacyCalibrationUnifying2023} and removes the leakage estimated from linear regression in bins of \gls*{snr} and size ratio. The advantage of this object-wise correction is that it accounts for object properties and corrects per component. This particularly relevant as the leakage varies from minus a few percent to a few percent depending on objects' size and magnitudes. The detailed procedure is described in \cite{hervaspeteretal}. Independent of the \gls*{psf} model, note the object-wise leakage calibration decreses the amplitude of $\tau_0$ by about a factor of two on all scales, effectively reducing the impact of leakage on the two-point statistics (see Eq.~\eqref{eq:xi_sys}).
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/chap4/MCCD_vs_PSFEx_rho_stats.pdf}
+    \caption{}
+    \label{fig:MCCD_vs_PSFEx_rho_stats}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/chap4/MCCD_vs_PSFEx_tau_stats.pdf}
+    \caption{}
+    \label{fig:MCCD_vs_PSFEx_tau_stats}
+\end{figure}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap4/MCCD_vs_PSFEx_contours.pdf}
+    \caption{}
+    \label{fig:MCCD_vs_PSFEx_contours}
+\end{wrapfigure}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/chap4/MCCD_vs_PSFEx_xi_sys.pdf}
+    \caption{}
+    \label{fig:MCCD_vs_PSFEx_xi_sys}
+\end{wrapfigure}
+
 \subsection{Analysis choices for cosmological inference}
 \label{sec:analysis_choices_unions}
 

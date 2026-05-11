@@ -27,7 +27,11 @@ rule cov_comparison:
         "figures/chap4/contours_emcee_SP_v1.3_LFmask_8k.pdf",
         "figures/chap4/xi_sys_emcee_SP_v1.3_LFmask_8k.pdf",
         "figures/chap4/lq_vs_emcee_SP_v1.3_LFmask_8k.pdf",
-        "figures/chap4/xi_sys_lq_vs_emcee_SP_v1.3_LFmask_8k.pdf"
+        "figures/chap4/xi_sys_lq_vs_emcee_SP_v1.3_LFmask_8k.pdf",
+        "figures/chap4/MCCD_vs_PSFEx_rho_stats.pdf",
+        "figures/chap4/MCCD_vs_PSFEx_tau_stats.pdf",
+        "figures/chap4/MCCD_vs_PSFEx_contours.pdf",
+        "figures/chap4/MCCD_vs_PSFEx_xi_sys.pdf"
     log:
         "logs/chap4/cov_comparison.txt"
     script:
@@ -50,3 +54,14 @@ rule tau_non_gaussian:
         "logs/chap4/tau_non_gaussian.txt"
     script:
         "scripts/tau_non_gaussian.py"
+
+rule MCCD_vs_PSFex:
+    output:
+        "figures/chap4/MCCD_vs_PSFEx_rho_stats.pdf",
+        "figures/chap4/MCCD_vs_PSFEx_tau_stats.pdf",
+        "figures/chap4/MCCD_vs_PSFEx_contours.pdf",
+        "figures/chap4/MCCD_vs_PSFEx_xi_sys.pdf"
+    log:
+        "logs/chap4/MCCD_vs_PSFex.txt"
+    script:
+        "scripts/MCCD_vs_PSFex.py"

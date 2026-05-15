@@ -65,3 +65,12 @@ rule MCCD_vs_PSFex:
         "logs/chap4/MCCD_vs_PSFex.txt"
     script:
         "scripts/MCCD_vs_PSFex.py"
+
+rule unions_analysis_choice:
+    output:
+        "figures/chap4/ratio_xi_plus_xi_sys.pdf",
+        "figures/chap4/ratio_errorbar_xi_sys.pdf"
+    log:
+        "logs/chap4/unions_analysis_choice.txt"
+    script:
+        "scripts/unions_analysis_choice.py"

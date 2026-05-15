@@ -1,0 +1,156 @@
+\chapter{Appendix to Chapter 5}\label{app:chap5}
+
+\section{Impact of the point spread function on the cosmic shear power spectrum}
+\label{app:PSF_impact}
+%
+The primary source of PSF systematics in configuration space is associated with PSF leakage, which corresponds to a non-zero correlation between galaxy and PSF ellipticities. We assume that the observed ellipticities, defined in Sect.~\ref{sec:pseudo_cl}, follow
+%
+\begin{align}
+    e^\mathrm{obs} = e^\mathrm{s} + \gamma + \alpha e^\mathrm{PSF},
+\end{align}
+%
+where $e^\mathrm{s}$ is the intrinsic ellipticity of the galaxy, $e^\mathrm{PSF}$ is the ellipticity of the PSF at the galaxy position and $\alpha$ quantifies the amplitude of the PSF leakage and is modelled as a scalar quantity. We can then compute the equivalent of $\rho_0(\vartheta)$ and $\tau_0(\vartheta)$ \autocite{jarvisDarkEnergySurvey2021, gattiDarkEnergySurvey2021},
+%
+\begin{align}
+    C_\ell^{\rho_0} &= \langle e^\mathrm{PSF} e^\mathrm{PSF} \rangle_\ell,\\
+    \label{eq:tau_0_cl}
+    C_\ell^{\tau_0} &= \langle e^\mathrm{obs} e^\mathrm{PSF} \rangle_\ell.
+\end{align}
+%
+Following the configuration-space methodology in \cite{hervas-petersUNIONS3500WeakLensing2026}, we can estimate the amplitude of the contribution of PSF systematics to the observed cosmic shear power spectrum,
+%
+\begin{align}
+    \label{eq:cl_sys}
+    C_\ell^\mathrm{sys} \equiv \frac{({C_\ell^{\tau_0}})^2}{C_\ell^{\rho_0}}.
+\end{align}
+%
+Figure~\ref{fig:tau_0_cell} shows the galaxy-PSF power spectrum $C_\ell^{\tau_0}$. We see that most of the signal is located on large scales (small multipoles), which corresponds to the behaviour of the leakage in configuration space \autocite[see][]{hervas-petersUNIONS3500WeakLensing2026,gohUNIONS3500WeakLensing2026}. The $EE$ and $BB$ parts of the power spectrum are represented for raw ellipticities in the shape catalogue and for the object-wise leakage-corrected ellipticities using the methodology in \cite{liKiDSLegacyCalibrationUnifying2023}. We can note two things. First, the object-wise correction tends to reduce the amplitude of $C_\ell^{\tau_0}$ in both $E$ and $B$ modes, which shows the positive effect of the leakage calibration. Second, we see that the galaxy-PSF signal, concentrated in the `$+$' component of the correlation function in configuration space, splits into $E$ and $B$ modes with comparable amplitude. This means that PSF systematic effects generate some $B$-mode signal, but at the same time, the amplitude of PSF systematics present in the fitted $EE$ signal is reduced. This can be seen from Fig.~\ref{fig:ratio_cell_cell_sys}, showing the ratio between the estimated additive PSF systematics contribution, $C_\ell^\mathrm{sys}$ and the cosmological signal. We observe that after applying the leakage correction, the amplitude of the systematic contribution remains below 5\% on almost all scales and below 2.5\% for most of the multipoles, while the significance of this additive bias exceeded 10\% on large scales \autocite[see][]{gohUNIONS3500WeakLensing2026}. In addition, we can note two peaks in the $EE$ part of $C_\ell^{\tau_0}$ (see Figure~\ref{fig:tau_0_cell}) and equivalently in $C_\ell^\mathrm{sys}$ at $\ell=400$ and $\ell=1000$. These correspond to peaks in the Bessel function of the Hankel transform at $\theta \sim 27'$ and $\theta \sim 10'$, respectively. We highlight that this excess at $\ell=1000$ corresponds to the excess observed in the two-point correlation function $\xi_+$ at $\theta=10'$ in \cite{gohUNIONS3500WeakLensing2026}. This peak is, however, not seen in the configuration-space $\tau_0$ correlation function \autocite{hervas-petersUNIONS3500WeakLensing2026}.  Uncertainties for $C_\ell^{\tau_0}$ are estimated from the iNKA estimator and are used to derive error bars of the additive systematic contribution, $C_\ell^\mathrm{sys}$. For the latter, the size of the error bars is underestimated because the estimation of $C_\ell^{\rho_0}$ covariance matrix is too unstable to be used. The error bars shown in Fig.~\ref{fig:ratio_cell_cell_sys} are then only informative, to give the reader an idea of the order of magnitude of the uncertainty.
+
+From the above analysis, we consider that the amplitude of the PSF systematics contribution, $C_\ell^\mathrm{sys}$, is small enough to be neglected in modelling. In Sect.~\ref{sec:robustness_modelling_psf}, we perform verification inference runs to validate that the PSF systematics do not have a substantial impact on the inference.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/tau_0_cl.pdf}
+    \caption{Galaxy-PSF power spectrum introduced in Eq.~\eqref{eq:tau_0_cl}. The $EE$ and $BB$ parts of the power spectrum are shown for raw ellipticities in the shape catalogue and for the object-wise leakage-corrected ellipticities using the methodology in \cite{liKiDSLegacyCalibrationUnifying2023} and described in Hervas-Peters et al., in prep. The signal mostly appears on large scales, which is consistent with configuration space leakage measurements. The leakage correction reduces the amplitude of the galaxy-PSF correlation in both $E$ and $B$ modes. Data points are slightly offset for visualisation purposes.}
+    \label{fig:tau_0_cell}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/leakage_bias_fraction_ee.pdf}
+    \caption{Ratio between the estimated additive PSF systematics contribution, $C_\ell^\mathrm{sys}$ (see Eq.~\eqref{eq:cl_sys}), and the cosmological signal $C_\ell^{EE}$. The ratio is shown for raw ellipticities in the shape catalogue and for the object-wise leakage-corrected ellipticities. The leakage correction reduces the amplitude of the systematic contribution to below 5\% on almost all scales and below 2.5\% for most multipoles. Data points for the leakage-corrected case are slightly offset for visualisation purposes.}
+    \label{fig:ratio_cell_cell_sys}
+\end{figure}
+
+
+\section{Density variation and covariance estimation}
+\label{app:density_variation_covariance}
+
+In Sect.~\ref{sec:cov_modelling}, we showed that the iNKA covariance used in this work overestimates by around $20\%$ the uncertainty compared to what is obtained from \texttt{OneCovariance} and \texttt{GLASS} simulations. Among the differences between the three methods, iNKA differs in its treatment of the noise. An underlying assumption in \texttt{OneCovariance} and \texttt{GLASS} mocks is that the noise is stationary. This is not true if the object density varies strongly across the sky. By randomly rotating galaxies in the UNIONS lensing sample and projecting this on the sphere, we account for such variations in the noise bias term.
+
+We test the impact of density variation on the covariance estimation by running iNKA on a \texttt{GLASS} mock where the galaxy sampling is homogeneous and does not suffer from depth variations. Figure~\ref{fig:density_map_comparison} shows a comparison of the density map of UNIONS data and a \texttt{GLASS} mock. We observe that the density of galaxies near the Galactic plane is lower in UNIONS data. This effect may be due to crowding from the high stellar density in this region of the sky or to dust extinction.
+
+Figure~\ref{fig:density_variation_effect} shows the uncertainty obtained from iNKA with the noise bias estimated from UNIONS data and from a \texttt{GLASS} mock with homogeneous density. The about $20\%$ discrepancy between methods reflects spatially varying shape noise, which iNKA captures and \texttt{OneCovariance} does not; as a result we adopt iNKA as the fiducial covariance.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/number_density_map_unions_vs_glass.pdf}
+    \caption{Comparison of the density map of UNIONS data (left) and a \texttt{GLASS} mock (right). The \texttt{GLASS} mock is statistically homogeneous by construction and allows us to assess the inhomogeneity of UNIONS data by eye. UNIONS data shows a reduced density near the Galactic plane, likely due to crowding and dust extinction.}
+    \label{fig:density_map_comparison}
+\end{figure*}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/density_variation_effect_errorbar.pdf}
+    \caption{Comparison of the error bars obtained from iNKA covariance estimation using the noise bias of UNIONS data (orange line) and a \texttt{GLASS} mock with homogeneous density (green line). Using a homogeneous density reduces the error bars by about $20\%$, demonstrating the impact of density variations on covariance estimation. This accounts for the observed mismatch between \texttt{OneCovariance} and iNKA.}
+    \label{fig:density_variation_effect}
+\end{figure}
+
+\section{Validation of the $B$-mode covariance}
+\label{app:B_mode_cov_validation}
+
+In Sect.~\ref{sec:B_modes}, we measure and assess the significance of the $B$ modes present in our cosmic shear power spectrum measurement with UNIONS data. We estimated the covariance between the data points using the Gaussian covariance obtained with iNKA, like for the $EE$ part of the power spectrum. We validate this choice by measuring the $BB$ component of the power spectrum on $10 \, 000$ Gaussian simulations. A Gaussian signal is sampled from a fiducial power spectrum on top of which noise is added by randomly rotating galaxies from the UNIONS weak lensing sample, thus preserving the spatial variation of the shape noise in the data. The $BB$ power spectrum is then measured using the same pseudo-$C_\ell$ approach as for the data. Figure~\ref{fig:B_mode_cov_validation} shows a comparison of the standard deviation obtained from these $10 \, 000$ Gaussian simulations and the iNKA covariance estimation. The two approaches agree well, validating our choice to use iNKA for the $B$-mode covariance.
+
+The agreement is at the $5\%$ level on scales larger than $\ell = 100$, and some discrepancy appears on the largest scales where iNKA overestimates the error bars. The discrepancy is due to an imperfect treatment of the $E/B$ mixing caused by the sky mask in the NKA estimator. Here we use the covariance computed from Gaussian simulations to assess the $EB$ and $BB$ significance reported in Sect.~\ref{sec:B_modes} and \cite{daleyUNIONS3500WeakLensing2026}. Using all scales, we find that the $EB$ power spectrum is consistent with the null hypothesis with a PTE of $0.82$. For the $BB$ power spectrum, we find a PTE of $0.013$ below our threshold of $p_\mathrm{thr}=0.05$ to claim a significant detection of $B$ modes. Applying the scale cuts described in Sect.~\ref{sec:scale_cut}, the PTE for the $BB$ power spectrum increases to $0.13$, showing that the $B$ modes are not significant when removing the largest and smallest scales and further motivating our choice of scale cuts. The $EB$ power spectrum PTE after the cuts amounts to $0.40$. Our fiducial inference setup is thus robust to the choice of covariance when assessing the significance of $B$ modes.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/paper_plot_errorbar_validation_BB_EB.pdf}
+    \caption{Comparison of the standard deviation of the $BB$ power spectrum obtained from $10 \,000$ Gaussian simulations (green line) and the iNKA covariance estimation (orange line). Both agree at the $5\%$ level on intermediate and small scales. However, on the largest scales, iNKA overestimates the uncertainty by more than $10\%$. }
+    \label{fig:B_mode_cov_validation}
+\end{figure}
+
+\section{Scale cut to mitigate sensitivity to baryonic feedback}
+\label{app:scale_cut}
+
+Section~\ref{sec:cs_power_spectrum} highlighted the difficulty of modelling the non-linear part of the power spectrum, as well as the effect of baryonic feedback. To make the analysis robust to this uncertainty, we remove the scales where our theoretical model fails to accurately capture the physical effects. Our method derives an approximate cut in multipoles from a small-scale cut of 3D Fourier modes, motivated by theoretical considerations. In practice, we assume that the theoretical model is valid up to a specific wavenumber $k_\mathrm{max}$ and we discard the multipoles $\ell$ that receive significant contributions from smaller scales, $k > k_\mathrm{max}$.
+
+Following \cite{douxConsistencyCosmicShear2021}, we rewrite Eq.~\eqref{eq:cs_power_spectrum} as an integral over $k$ modes. We then define the scale $k_{>\alpha}(\ell)$ at which the integral for $C_\ell$ reaches a fraction $\alpha$ of its total value, such that
+%
+\begin{align}
+\label{eq:Cl_integrand}
+    \int_{-\infty}^{\ln k_{>\alpha}(\ell)} \drom \ln k \frac{\drom C_\ell}{\drom \ln k} = \alpha C_\ell. 
+\end{align}
+%
+Figure~\ref{fig:Cl_integrand_vs_k} shows the integrand $\drom \ln C_\ell / \drom \ln k$ varying with the wavenumber $k$ in $h \, {\rm Mpc}^{-1}$. This shows that estimating $k_{>\alpha}(\ell)$ from Eq.~\eqref{eq:Cl_integrand} corresponds to finding the wavenumber for which the integral under the curves in Fig.~\ref{fig:Cl_integrand_vs_k} amounts to $\alpha$\% of the total value. For a given choice of $\alpha$ and $k_\mathrm{max}$, we then obtain the small-scale multipole cut by numerically solving for $\ell_\mathrm{max}$ such that $k_{>\alpha}(\ell_\mathrm{max}) = k_\mathrm{max}$. We set $\alpha=0.95$, i.e., wavenumbers $k$ larger than $k_{>\alpha}(\ell)$ contribute at most 5\% of the total signal, and consider $k_\mathrm{max} = 1, 3$ and $5$ $h \, {\rm Mpc}^{-1}$ cuts. This scale cut definition is model-dependent because the sensitivity to some $k$-modes depends on the shape of the 3D matter power spectrum. In Sect.~\ref{sec:robustness_modelling}, we explore the impact of varying the non-linear matter power spectrum model while preserving our scale cuts, including the sensitivity of baryonic feedback modelling in \texttt{HMCode2020} on our results. Solving for $\ell_\mathrm{max}$, and given our redshift distribution, we find that the scale cut associated with $k_\mathrm{max} = 3 h \, {\rm Mpc}^{-1}$ is $\ell_\mathrm{max} = 1800$.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/Cl_integrand_vs_k.pdf}
+    \caption{ Integrand of the cosmic shear power spectrum with respect to $k$ in $h \, {\rm Mpc}^{-1}$. For higher multipoles, higher wavenumbers contribute to the integrand, so smaller scales are captured by the multipole in the angular power spectrum. Section~\ref{sec:scale_cut} develops how these curves can be used to derive a scale cut in harmonic space given a maximum wavenumber $k_\mathrm{max}$.}
+    \label{fig:Cl_integrand_vs_k}
+\end{figure}
+
+
+\section{Additional results}
+\label{app:additional_results}
+
+\subsection{Full posterior}
+
+Figure~\ref{fig:full_posterior} shows the complete posterior obtained in harmonic and real space. Other parameters than $S_8$ and $\Omega_{\rm m}$ are not discussed in the main text but are summarised in Table~\ref{tab:metrics}, along with goodness-of-fit metrics. From this full posterior, we see that nuisance parameters are not constrained by our analysis. The redshift distribution shift, $\Delta z$, and the multiplicative shear bias, $m$, still follow their respective priors. The intrinsic alignment amplitude, $A_\mathrm{IA}$, exhibits a strong degeneracy with $S_8$ as described in Sect.~\ref{sec:intrinsic_alignment_prior}. Increasing the uncertainty in the amplitude of the intrinsic alignment prior would thus increase the uncertainty on $S_8$, hence the conservative choice made in Sect.~\ref{sec:intrinsic_alignment_prior}.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/cosmological_constraints_cl_vs_xi/contours_all_cell.pdf}
+    \caption{Full posterior obtained in harmonic space (red contour) and configuration space (orange contour). We highlight the strong degeneracy between the amplitude of the growth of structure, $S_8$, and of intrinsic alignment, $A_{\rm IA}$ due to the inability of our non-tomographic analysis to break degeneracies between the two effects.}
+    \label{fig:full_posterior}
+\end{figure*}
+
+\subsection{Parameter point estimate}
+\label{app:point_estimate}
+
+The parameter point estimate reported in the main text is obtained using the maximum a posteriori (MAP). It is evaluated using a kernel density estimation (KDE) of the posterior distribution. The KDE interpolates the 1D marginalised posterior of each parameter except for $S_8$ and $\Omega_{\rm m}$, where the KDE is performed on the 2D marginalised posterior. This choice is motivated by degeneracies between $S_8$ and $\Omega_{\rm m}$ responsible for projection effects and the fact that using the 2D marginalised posterior gives a better agreement with the input cosmology in the validation test performed on the \texttt{GLASS} mocks compared to using the 1D marginalised posterior or the weighted average of the \texttt{Polychord} samples.
+
+\subsection{Blinding}
+\label{app:blinding}
+
+To prevent confirmation bias, we made our analysis choices in a blinded setup using three different redshift distributions, without knowing which was correct. Blinding was performed by an external collaborator who applied a random shift to the redshift distribution, thus inducing an offset of the marginalised $S_8$ posterior distributions. The unknown modification creates a shift in $S_8$ (see Fig.~\ref{fig:whisker_plot}). Note that the three blinds span $S_8 \in [0.837,0.891]$ which is a smaller range than the data uncertainty $\sigma(S_8) \simeq 0.07$. The bulk of this manuscript was prepared prior to unblinding and underwent review by the broader UNIONS collaboration, including the external blinding coordinator. During post-processing of the inference chains, the primary authors compared the maximum-likelihood samples of the three blinds, which revealed a coherent preference for a single S8 value prior to the formal unblinding step. We also performed an updated run of inference chains after unblinding, moving the mean redshift distribution shift, $\Delta z$, from a previously wrong value of $-0.030$ to a corrected value of $-0.003$. This modification was implemented because of a correction of an error in the pipeline used to estimate $\Delta z$. Our inference results shifted towards lower $S_8$ values by about $0.03$. That being said, no other inputs to the inference were modified after unblinding; only the corrected $\Delta z$ prior was used, with new chains run accordingly.
+
+
+\renewcommand{\arraystretch}{1.3} % increases row height by 30%
+
+\begin{table*}
+\begin{tabular}{l|c|c|c|c|c|c|c}
+\hline
+\hline
+Experiment name & $S_8$ & $\Omega_m$ & $\sigma_8$ & $A_\mathrm{IA}$ & $\log T_\mathrm{AGN}$ & $\chi^2$ & $N_{\rm data}$ \\ 
+\hline
+UNIONS $C_\ell$ (This work) &  $0.891^{+0.057}_{-0.084}$ &  $0.225^{+0.153}_{-0.077}$ &  $0.960^{+0.223}_{-0.257}$ &  $1.011^{+0.655}_{-0.694}$ &  $7.627^{+0.263}_{-0.187}$ & 8.06 & 17 \\
+UNIONS $\xi_\pm(\vartheta)$, (Goh et al., 2026) &  $0.831^{+0.067}_{-0.078}$ &  $0.265^{+0.130}_{-0.075}$ &  $0.782^{+0.206}_{-0.144}$ &  $1.128^{+0.688}_{-0.798}$ &  $7.557^{+0.322}_{-0.127}$ & 9.50 & 14 \\
+$k_{\rm max}=5h\,\mathrm{Mpc}^{-1},\ \ell_{\rm max}=2048$ &  $0.889^{+0.060}_{-0.075}$ &  $0.218^{+0.150}_{-0.071}$ &  $0.963^{+0.217}_{-0.249}$ &  $1.057^{+0.720}_{-0.700}$ &  $7.835^{+0.111}_{-0.302}$ & 10.02 & 21 \\
+$k_{\rm max}=3h\,\mathrm{Mpc}^{-1},\ \ell_{\rm max}=1800$ &  $0.885^{+0.072}_{-0.078}$ &  $0.208^{+0.162}_{-0.060}$ &  $1.004^{+0.184}_{-0.257}$ &  $1.041^{+0.757}_{-0.799}$ &  $7.802^{+0.093}_{-0.340}$ & 9.89 & 19 \\
+$k_{\rm max}=1h\,\mathrm{Mpc}^{-1},\ \ell_{\rm max}=500$ &  $0.872^{+0.058}_{-0.092}$ &  $0.257^{+0.187}_{-0.073}$ &  $0.758^{+0.272}_{-0.158}$ &  $1.013^{+0.688}_{-0.747}$ &  $7.485^{+0.382}_{-0.079}$ & 1.71 & 4 \\
+Include large scales, $\ell_{\rm max}=1600$ &  $0.890^{+0.072}_{-0.076}$ &  $0.235^{+0.135}_{-0.071}$ &  $0.894^{+0.247}_{-0.166}$ &  $1.181^{+0.666}_{-0.620}$ &  $7.536^{+0.297}_{-0.117}$ & 14.64 & 28 \\
+Small scales only &  $0.877^{+0.061}_{-0.100}$ &  $0.237^{+0.184}_{-0.066}$ &  $0.746^{+0.334}_{-0.122}$ &  $0.967^{+0.718}_{-0.710}$ &  $7.812^{+0.084}_{-0.362}$ & 5.64 & 9 \\
+Large scales only &  $0.876^{+0.064}_{-0.081}$ &  $0.233^{+0.215}_{-0.040}$ &  $0.765^{+0.274}_{-0.138}$ &  $0.862^{+0.792}_{-0.614}$ &  $7.785^{+0.102}_{-0.383}$ & 5.43 & 8 \\
+\texttt{Halofit} &  $0.851^{+0.067}_{-0.067}$ &  $0.214^{+0.167}_{-0.066}$ &  $0.954^{+0.180}_{-0.261}$ &  $1.043^{+0.620}_{-0.774}$ &  N/A & 9.40 & 17 \\
+\texttt{HMCode} no baryons &  $0.871^{+0.066}_{-0.082}$ &  $0.209^{+0.182}_{-0.061}$ &  $0.878^{+0.266}_{-0.204}$ &  $0.990^{+0.698}_{-0.706}$ &  N/A & 8.52 & 17 \\
+\texttt{OneCovariance} only &  $0.886^{+0.060}_{-0.071}$ &  $0.206^{+0.144}_{-0.065}$ &  $0.961^{+0.245}_{-0.224}$ &  $0.998^{+0.697}_{-0.671}$ &  $7.808^{+0.112}_{-0.318}$ & 14.33 & 17 \\
+No leakage correction &  $0.893^{+0.052}_{-0.098}$ &  $0.221^{+0.165}_{-0.071}$ &  $0.814^{+0.354}_{-0.131}$ &  $1.027^{+0.622}_{-0.826}$ &  $7.821^{+0.084}_{-0.353}$ & 8.53 & 17 \\
+UNIONS $C_\ell$, Blind A &  $0.862^{+0.053}_{-0.083}$ &  $0.218^{+0.156}_{-0.071}$ &  $0.995^{+0.145}_{-0.311}$ &  $0.944^{+0.738}_{-0.709}$ &  $7.763^{+0.125}_{-0.351}$ & 7.68 & 17 \\
+UNIONS $C_\ell$, Blind C &  $0.837^{+0.046}_{-0.071}$ &  $0.227^{+0.145}_{-0.080}$ &  $0.900^{+0.194}_{-0.240}$ &  $0.881^{+0.834}_{-0.606}$ &  $7.779^{+0.125}_{-0.307}$ & 7.46 & 17 \\
+\hline
+\end{tabular}
+\caption{Summary of the 1D marginal constraints on $S_8$, $\Omega_{\rm m}$, $\sigma_8$, $A_\mathrm{IA}$ and $T_\mathrm{AGN}$ for our fiducial analysis and variations developed in Sect.~\ref{sec:robustness_modelling}. We also report the $\chi^2$ of the best-fit model and the number of data points used in the fit.}
+\label{tab:metrics}
+\end{table*}

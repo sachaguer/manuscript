@@ -38,11 +38,19 @@ UNIONS is a photometric survey in the northern sky \autocite{gwynUNIONSUltraviol
 
 \subsection{UNIONS--$3500$ deg$^2$ catalogue}
 \label{sec:UNIONS_catalogue}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap5/redshift_distribution_SP_v1.4.6.pdf}
+    \caption{Normalised redshift distribution, $n(z)$. The redshift distribution is obtained using the colour--redshift relation method described in Sect.~\ref{sec:redshift distribution}.}
+    \label{fig:nz}
+\end{wrapfigure}
 %
 We use the fiducial UNIONS weak lensing\footnote{corresponding to the version SP v1.4.6.3 in \cite{hervas-petersUNIONS3500WeakLensing2026}.} sample of galaxies introduced in the catalogue paper \autocite{hervas-petersUNIONS3500WeakLensing2026}. It is composed of $61\,378\,891$ galaxies covering $A_\mathrm{eff} = 2894$ deg$^2$ of effective area on the sky after masking. The effective density of galaxies amounts to $n_\mathrm{eff} = 4.96$ per square arcminute. The PSF fitting and the shape measurement are performed with \texttt{ShapePipe} \autocite{guinotShapePipeNewShape2022, farrensShapePipeModularWeaklensing2022}, and the PSF is modelled using \texttt{PSFex} \autocite{bertinAutomatedMorphometrySExtractor2011}. The shape of the galaxies is measured using \texttt{ngmix} \autocite{sheldonNGMIXGaussianMixture2015} and the calibration of the galaxy ellipticities is performed using \texttt{Metacalibration} \autocite{huffMetacalibrationDirectSelfCalibration2017, sheldonPracticalWeaklensingShear2017} to estimate the shear response matrix, $R$, of each object. The PSF estimation and shape measurement are performed using photometric data from the $r$ band, benefiting from a competitive seeing of approximately $0.7\arcsec$. The weak lensing sample is selected after applying masks to remove areas of the sky polluted by stellar spikes, satellite trails, or other instrumental spurious effects. In addition, we remove small objects, more sensitive to leakage and other PSF effects, applying a cut in size using the ratio of the half-light radius of the galaxy, $r_\mathrm{HLR, gal}$, and of the PSF, $r_\mathrm{HLR, PSF}$: $r_\mathrm{HLR, gal}/r_\mathrm{HLR, PSF} > 0.707$. The exhaustive list of cuts applied is documented in \cite{hervas-petersUNIONS3500WeakLensing2026}.  The output catalogue contains two sets of ellipticities for each galaxy. Calibrated shapes using \texttt{Metacalibration} are saved, but undergo a second correction step to remove residual PSF leakage empirically, adapted from \cite{liKiDSLegacyCalibrationUnifying2023}. More details on the PSF fitting and validation, shape measurement, sample selection, and leakage correction can be found in the associated catalogue paper \autocite{hervas-petersUNIONS3500WeakLensing2026}. The impact of this empirical leakage calibration will be discussed in Sects.~\ref{sec:PSF} and \ref{sec:robustness_modelling_psf}. The shape noise per ellipticity component of the weak lensing sample used in this work amounts to $\sigma_e = 0.27$.
 
 \subsection{Redshift distribution}
 \label{sec:redshift distribution}
+
 We estimate the redshift distribution for the UNIONS $r$-band weak lensing source sample using the colour--redshift relation \autocite[see Sect.\,3.3 of][for full details]{gohUNIONS3500WeakLensing2026}. The multi-band photometry is taken from the Canada--France--Hawai'i Telescope Lensing Survey \autocite[CFHTLenS;][]{heymansCFHTLenSCanadaFranceHawaiiTelescope2012,erbenCFHTLenSCanadaFranceHawaiiTelescope2013}, which provides deep $ugriz$ data \autocite{hildebrandtCFHTLenSImprovingQuality2012}. For $44.2~\mathrm{deg}^2$ in the CFHT W3 field, virtually all CFIS $r$-band detections have CFHTLenS counterparts, and we thus cross-match sources and adopt their associated $ugriz$ magnitudes. This matched sample is used as a representative subsample for the colour--redshift distribution of the entire UNIONS population.
 
 To calibrate the redshift distribution, we compile a spectroscopic sample that was observed with the same CFHTLenS $ugriz$ filters as the matched UNIONS--CFHTLenS sources, including galaxies from DEEP2 \autocite{newmanDEEP2GalaxyRedshift2013}, the VIMOS VLT Deep Survey \autocite[VVDS;][]{lefevreVIMOSVLTDeep2005}, and the VIMOS Public Redshift Survey \autocite[VIPERS;][]{scodeggioVIMOSPublicExtragalactic2018}.
@@ -75,12 +83,6 @@ where $n_i^{\mathrm{spec}}(z)$ is the spectroscopic redshift distribution in cel
 %\end{equation}
 %where $n_i^{\mathrm{spec}}(z)$ is the spectroscopic redshift distribution in cell $i$. To obtain a statistically robust estimate of the final redshift distribution, we bootstrap over the spatially binned spectroscopic calibration sample and adopt their mean as the final calibrated distribution $n(z)$, shown in Fig.~\ref{fig:nz}.
 %
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=\linewidth]{figures/chap5/redshift_distribution_SP_v1.4.6.pdf}
-    \caption{Normalised redshift distribution, $n(z)$. The redshift distribution is obtained using the colour--redshift relation method described in Sect.~\ref{sec:redshift distribution}.}
-    \label{fig:nz}
-\end{figure}
 
 
 %--------------------------------------------------------------------
@@ -159,12 +161,6 @@ these
 components are natural outputs
 of the measurement and are discussed in Sect.~\ref{sec:B_modes} and \cite{daleyUNIONS3500WeakLensing2026}.
 
-\begin{figure}
-    \centering
-    \includegraphics[width=1\linewidth]{figures/chap5/paperplot_Cell_EE_and_best_fit.pdf}
-    \caption{The cosmic shear power spectrum from the UNIONS weak lensing sample. Data points are computed with \texttt{NaMaster} using a catalogue-based estimator (see Sect.~\ref{sec:pseudo_cl}). Error bars are obtained using the Gaussian covariance estimator of \texttt{NaMaster} with added non-Gaussian contributions from \texttt{OneCovariance} (see Sect.~\ref{sec:cov_modelling}). The solid red line corresponds to the best fit obtained using our fiducial setup described in Sect.~\ref{sec:inference}, relying on \texttt{HMCode2020}. The dashed red line is obtained using \texttt{Halofit} for the non-linear power spectrum. The solid orange line corresponds to the best fit obtained in configuration space \autocite[see][]{gohUNIONS3500WeakLensing2026}. The vertical dashed lines represent the scale-cuts applied for different $k_\mathrm{max}$ (see Sect.~\ref{sec:scale_cut}).}
-    \label{fig:data_vector_and_best_fit}
-\end{figure}
 %--------------------------------------------------------------------
 \subsection{Modelling}
 \label{sec:modelling}
@@ -188,6 +184,13 @@ where $\chi$ is the comoving distance, $\chi_\mathrm{H}$ is the comoving horizon
 \end{align}
 %
 where $\Omega_{\rm m}$ is the matter density parameter, $H_0$ is the Hubble constant, $a = 1/(1+z)$ is the scale factor, and $n(\chi)$ is the redshift distribution of source galaxies described in Sect.~\ref{sec:redshift distribution}.
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap5/paperplot_Cell_EE_and_best_fit.pdf}
+    \caption{The cosmic shear power spectrum from the UNIONS weak lensing sample. Data points are computed with \texttt{NaMaster} using a catalogue-based estimator (see Sect.~\ref{sec:pseudo_cl}). Error bars are obtained using the Gaussian covariance estimator of \texttt{NaMaster} with added non-Gaussian contributions from \texttt{OneCovariance} (see Sect.~\ref{sec:cov_modelling}). The solid red line corresponds to the best fit obtained using our fiducial setup described in Sect.~\ref{sec:inference}, relying on \texttt{HMCode2020}. The dashed red line is obtained using \texttt{Halofit} for the non-linear power spectrum. The solid orange line corresponds to the best fit obtained in configuration space \autocite[see][]{gohUNIONS3500WeakLensing2026}. The vertical dashed lines represent the scale-cuts applied for different $k_\mathrm{max}$ (see Sect.~\ref{sec:scale_cut}).}
+    \label{fig:data_vector_and_best_fit}
+\end{wrapfigure}
 
 To perform the modelling, the linear part of the power spectrum is computed using \texttt{CAMB} \autocite{lewisEfficientComputationCosmic2000}. The linear power spectrum model takes five cosmological parameters as input, $\omega_{\rm m}=\Omega_{\rm m} h^2$, $H_0 = 100h$ km s$^{-1}$ Mpc$^{-1}$, the amplitude of the primordial power spectrum, $A_\mathrm{s}$, and its tilt, $n_\mathrm{s}$, and the baryon density $\omega_{\rm b} = \Omega_{\rm b} h^2$. Some of these parameters are derived from the sampled parameters described in Sect.~\ref{sec:inference_choices}.
 
@@ -292,6 +295,13 @@ Our priors follow the Hybrid setup in \cite{darkenergysurveyandkilo-degreesurvey
 \subsection{Intrinsic alignment prior}
 \label{sec:intrinsic_alignment_prior}
 
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/paperplot_data_vectors_eb_bb.pdf}
+    \caption{ $EB$ and $BB$ power spectra measured on the non-tomographic UNIONS data. Data points for the leakage-corrected case are slightly offset for visualisation purposes. The covariance is estimated using iNKA (see Sect.~\ref{sec:cov_modelling} for details) and validated against Gaussian simulations. The $\chi^2$ and probability-to-exceed (PTE) are reported in the figure. When considering all scales, our findings are consistent with the null hypothesis of no $B$ modes. We observe that removing leakage slightly improves the PTE; however, the test marginally passes without scale cuts. Removing the three largest multipoles ($\ell > 1700$) further improves the PTEs of the $BB$-mode null test to $0.12$ and $0.21$ for the catalogues with and without leakage correction, respectively.}
+    \label{fig:eb_bb_power_spectrum}
+\end{wrapfigure}
+
 Due to our non-tomographic measurement, we cannot efficiently break the degeneracy between intrinsic alignments and the amplitude of structure growth. To constrain $S_8$, we must therefore rely on a well-motivated prior on the amplitude of intrinsic alignment $A_{\rm IA}$. This prior can be built using the multiple direct intrinsic alignment measurements on early-type galaxies \autocite{joachimiConstraintsIntrinsicAlignment2011, mandelbaumWiggleZDarkEnergy2011, singhIntrinsicAlignmentsSDSSIII2015, johnstonKiDS+GAMAIntrinsicAlignment2019, fortunaKiDS1000ConstraintsIntrinsic2021, liKiDS1000CosmologyImproved2023,hervaspetersUNIONSDirectMeasurement2025, navarro-gironesPAUSurveyMeasuring2025}. A similar approach has been used in previous cosmic shear analyses \autocite{fortunaHaloModelVersatile2021,wrightKiDSLegacyCosmologicalConstraints2025}. Our weak lensing sample also includes late-type galaxies, which are expected to have a weaker intrinsic alignment signal. The combination of red and blue galaxy measurements gives us a prior for $A_{\rm IA} = 0.83 \pm 0.39$, the uncertainty of which we double when setting the prior. The procedure is detailed thoroughly in \cite{gohUNIONS3500WeakLensing2026}.
 %
 \subsection{Point spread function}
@@ -334,13 +344,6 @@ Point spread function (PSF) systematics arise due to PSF mismodelling or when an
 As mentioned in Sect.~\ref{sec:pseudo_cl}, gravitational lensing does not produce $B$ modes, to first order in the shear field and under the Born approximation. The $B$ modes produced by source clustering, intrinsic alignments, or other higher-order effects are expected to be small compared to the noise level in UNIONS data. However, as discussed in Sect.~\ref{sec:PSF}, systematic effects like PSF leakage can produce larger $B$-modes in practice. Figure~\ref{fig:tau_0_cell} shows that some $B$-modes due to PSF systematics might pollute the cosmic shear signal. Measuring $B$-mode significance is therefore informative but not sufficient as a test for systematic effects.
 
 Figure~\ref{fig:eb_bb_power_spectrum} shows the $EB$ and $BB$ power spectra measured on the non-tomographic UNIONS data, using the procedure described in Sect.~\ref{sec:pseudo_cl}. The covariance is estimated using iNKA (see Sect.~\ref{sec:cov_modelling} for details). For the $EB$ power spectrum, we obtain a $\chi^2$ of $20$ for $32$ degrees of freedom, leading to a probability-to-exceed (PTE) of $0.95$. For the $BB$ power spectrum, we measure a $\chi^2$ of $41$ for $32$ degrees of freedom, amounting to a PTE of $0.136$. We set our PTE test threshold to $0.05$. In \cite{daleyUNIONS3500WeakLensing2026}, $B$ modes in configuration space are identified at both small and large scales. While the null test marginally passes, the $BB$ spectrum shows a small residual amplitude. Removing the three points at the smallest scales improves the $B$-mode null test, increasing the PTE to $0.231$, a $70\%$ increase. In addition, removing points below $\ell_\mathrm{min}=300$ further improves the PTE to $0.277$. \cite{daleyUNIONS3500WeakLensing2026} provides further details on the $B$-mode measurements in configuration and harmonic space, compares both estimators, and motivates the scale cuts used in configuration space and in this work (see Sect.~\ref{sec:scale_cut}). The covariance used for the $B$-mode null test is validated against Gaussian simulations in Appendix~\ref{app:B_mode_cov_validation} following the procedure described in \cite{douxDarkEnergySurvey2022}.
-
-\begin{figure}
-    \centering
-    \includegraphics[width=1\linewidth]{figures/chap5/paperplot_data_vectors_eb_bb.pdf}
-    \caption{ $EB$ and $BB$ power spectra measured on the non-tomographic UNIONS data. Data points for the leakage-corrected case are slightly offset for visualisation purposes. The covariance is estimated using iNKA (see Sect.~\ref{sec:cov_modelling} for details) and validated against Gaussian simulations. The $\chi^2$ and probability-to-exceed (PTE) are reported in the figure. When considering all scales, our findings are consistent with the null hypothesis of no $B$ modes. We observe that removing leakage slightly improves the PTE; however, the test marginally passes without scale cuts. Removing the three largest multipoles ($\ell > 1700$) further improves the PTEs of the $BB$-mode null test to $0.12$ and $0.21$ for the catalogues with and without leakage correction, respectively.}
-    \label{fig:eb_bb_power_spectrum}
-\end{figure}
 %
 \subsection{Scale cuts}
 \label{sec:scale_cut}
@@ -380,6 +383,13 @@ The bulk of the shear multiplicative bias is corrected for by \texttt{MetaCalibr
 \section{Results}
 \label{sec:results}
 
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/cosmological_constraints_cl_vs_xi/contours_s8_omegam_cell.pdf}
+    \caption{1D and 2D posteriors on $S_8 \equiv \sigma_8 (\Omega_{\rm m} / 0.3)^{0.5}$ and $\Omega_{\rm m}$ obtained using our fiducial analysis setup in harmonic space (this work, blue contours), configuration space \autocite[][orange contours]{gohUNIONS3500WeakLensing2026}. This is compared to constraints from \textit{Planck} (pink contours). The consistency between configuration and harmonic space constraints on $S_8$ is discussed in Sect.~\ref{sec:consistency}. Our results are consistent with \textit{Planck} at the $0.79\, \sigma$ level.}
+    \label{fig:cl_vs_xi}
+\end{wrapfigure}
+
 This section presents the main result of the paper, explores the robustness to modelling choices, assesses the consistency with configuration space results from \cite{gohUNIONS3500WeakLensing2026}, and compares to other weak lensing experiments.
 
 \subsection{Fiducial analysis}
@@ -400,13 +410,6 @@ where we report the maximum a posteriori and 68 per cent confidence intervals of
 
 The 1D marginal constraints are also shown in Fig.~\ref{fig:whisker_plot} along with constraints for variations of the analysis further developed in Sect.~\ref{sec:robustness_modelling} and comparisons to other experiments discussed below. Appendix~\ref{app:additional_results} shows the full posterior for our fiducial setup in Figure~\ref{fig:full_posterior}, summarises results and metrics in Table~\ref{tab:metrics} and provides additional discussion on the obtained constraints. The choice of estimator to report the point estimate is discussed in Appendix~\ref{app:point_estimate}.
 
-\begin{figure}
-    \centering
-    \includegraphics[width=1\linewidth]{figures/chap5/cosmological_constraints_cl_vs_xi/contours_s8_omegam_cell.pdf}
-    \caption{1D and 2D posteriors on $S_8 \equiv \sigma_8 (\Omega_{\rm m} / 0.3)^{0.5}$ and $\Omega_{\rm m}$ obtained using our fiducial analysis setup in harmonic space (this work, blue contours), configuration space \autocite[][orange contours]{gohUNIONS3500WeakLensing2026}. This is compared to constraints from \textit{Planck} (pink contours). The consistency between configuration and harmonic space constraints on $S_8$ is discussed in Sect.~\ref{sec:consistency}. Our results are consistent with \textit{Planck} at the $0.79\, \sigma$ level.}
-    \label{fig:cl_vs_xi}
-\end{figure}
-
 \begin{figure*}
     \centering
     \includegraphics[width=1\linewidth]{figures/chap5/whisker_plot.pdf}
@@ -414,12 +417,7 @@ The 1D marginal constraints are also shown in Fig.~\ref{fig:whisker_plot} along 
     \label{fig:whisker_plot}
 \end{figure*}
 %
-\begin{figure}
-    \centering
-    \includegraphics[width=1\linewidth]{figures/chap5/chi2_glass_mocks_p_value.pdf}
-    \caption{Distribution of $\chi^2$ values obtained on the \texttt{GLASS} mocks at each evaluated best-fit. The vertical dashed line shows the $\chi^2$ value obtained on the data for our fiducial analysis setup. The PTE is computed as the fraction of mocks with a $\chi^2$ larger than the one obtained on the data.}
-    \label{fig:chi2_glass_mock}
-\end{figure}
+
 
 \subsection{Robustness to modelling choices}
 \label{sec:robustness_modelling}
@@ -428,6 +426,13 @@ We assess the robustness of the cosmological constraints against analysis choice
 
 \subsubsection{Scale cuts}
 \label{sec:robustness_modelling_sc}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/chi2_glass_mocks_p_value.pdf}
+    \caption{Distribution of $\chi^2$ values obtained on the \texttt{GLASS} mocks at each evaluated best-fit. The vertical dashed line shows the $\chi^2$ value obtained on the data for our fiducial analysis setup. The PTE is computed as the fraction of mocks with a $\chi^2$ larger than the one obtained on the data.}
+    \label{fig:chi2_glass_mock}
+\end{wrapfigure}
 
 Scale cuts are derived in Sect.~\ref{sec:scale_cut} using \texttt{HMCode2020} non-linear power spectrum modelling and baryonic feedback emulation. Given a $k_\mathrm{max}$, an upper limit multipole $\ell_\mathrm{max}$ is derived such that the angular power spectrum depends by less than 5\% on $k$-scales larger than $k_\mathrm{max}$. To test the sensitivity of our analysis to scale cuts, we run inference using $k_\mathrm{max} = 5\,h\,\mathrm{Mpc}^{-1}$ ($\ell_\mathrm{max}=2048$), $k_\mathrm{max} = 3\,h\,\mathrm{Mpc}^{-1}$ ($\ell_\mathrm{max}=1800$) and $k_\mathrm{max} = 1\,h\,\mathrm{Mpc}^{-1}$ ($\ell_\mathrm{max} = 500$) while keeping the lower multipole limit to $\ell_\mathrm{min}=300$. Adding smaller scales gives consistent constraints with our fiducial setup ($-0.06 \, \sigma$ and $-0.02 \, \sigma$). Cutting at $\ell_\mathrm{max}=500$ shifts $S_8$ to a lower value by $-0.18 \, \sigma$. Including large scales (below $\ell_\mathrm{min}=300$) finds the same $S_8$ as the fiducial.
 
@@ -485,18 +490,18 @@ We run two additional inference chains varying the non-linear matter power spect
 \subsection{Consistency with configuration space analysis}
 \label{sec:consistency}
 
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/S8_difference_config_harm_map_2D.pdf}
+    \caption{Histogram of the difference in estimated $S_8$ using the two-point correlation function and the power spectrum from the $350$ \texttt{GLASS} mocks. The difference measured with UNIONS is indicated with the red, dashed line.}
+    \label{fig:difference_config_harm}
+\end{wrapfigure}
+
 The harmonic space and configuration space analysis \autocite{gohUNIONS3500WeakLensing2026} are consistent at the $0.60 \, \sigma$ level on $S_8$, assuming independent error bars (see Fig.~\ref{fig:whisker_plot}). However, this assumption is incorrect, since constraints are derived from the same data set. To quantify the consistency more accurately, we estimate the correlation between the two measurements using the \texttt{GLASS} mocks presented in Sect.~\ref{sec:cov_modelling}. For each of the $350$ realisations, we measure both the cosmic shear power spectrum and the two-point correlation functions. We then run a cosmological inference on each of these measurements using the same setup as for our fiducial analysis. This procedure yields $350$ samples of the cosmological parameters for both harmonic and configuration-space analyses.
 
 Figure~\ref{fig:difference_config_harm} shows a histogram of the difference between the estimate of $S_8$ in configuration and harmonic space. The difference distribution is centred at around zero, but the observed difference of $0.06$ on $S_8$ has a $p$-value of $1.5 \times 10^{-2}$, which corresponds to a $2.18 \, \sigma$ difference. This estimate uncertainty is of about $\pm 0.2 \, \sigma$, treating the simulations count in the distribution tail as a Poissonian random variable.
 
 We highlight that the different choices of scale cuts in the configuration and harmonic space do not alone explain the difference observed on $S_8$ between the two statistics. Indeed, Fig.~\ref{fig:whisker_plot} shows that the harmonic-space analysis is largely insensitive to the choice of scale cuts. Additionally, the large-small scales split does not reveal a significant difference on $S_8$ between the two scale ranges considered. However, $S_8$ value strongly depends on scale cuts in configuration space and including scales down to $5'$ brings its value at the level of the harmonic space constraints. The distribution of the localised $B$-mode in configuration space across multipoles $\ell$ is a reasonable candidate to explain the higher value of $S_8$ and its independence to scale cut at the same time. This will be further explored in future release together with the impact of upcoming shape measurement and sample selection refinements \autocite{hervas-petersUNIONS3500WeakLensing2026,hervaspetersUNIONSWeakLensing2026}.
-
-\begin{figure}
-    \centering
-    \includegraphics[width=1\linewidth]{figures/chap5/S8_difference_config_harm_map_2D.pdf}
-    \caption{Histogram of the difference in estimated $S_8$ using the two-point correlation function and the power spectrum from the $350$ \texttt{GLASS} mocks. The difference measured with UNIONS is indicated with the red, dashed line.}
-    \label{fig:difference_config_harm}
-\end{figure}
 
 %\begin{figure}
 %    \centering
@@ -511,12 +516,12 @@ We highlight that the different choices of scale cuts in the configuration and h
 
 Figure~\ref{fig:comparison_weak_lensing_surveys} compares the constraints described above with results from DES Y3 \autocite{douxDarkEnergySurvey2022}, HSC Y3 \autocite{dalalHyperSuprimeCamYear2023a} and KiDS-Legacy \autocite{wrightKiDSLegacyCosmologicalConstraints2025} in the $(\Omega_{\rm m}, S_8)$ plane. Our results are consistent with other weak lensing surveys at a level of $0.87$ to $1.51 \, \sigma$. The point estimate of $S_8$ obtained from UNIONS is notably large compared to other weak lensing surveys, but the non-tomographic setup and our conservative choices yield large error bars such that our results are consistent with both other weak lensing experiments and CMB. Our current caveat is a strong degeneracy between $S_8$ and the amplitude of intrinsic alignment, $A_{\rm IA}$, which is not well constrained by our non-tomographic analysis. We are confident that future work with tomographic binning will help calibrate the intrinsic alignment amplitude and break this degeneracy, allowing us to provide more insight into the $S_8$ tension.
 
-\begin{figure}
+\begin{wrapfigure}{r}{0.5\textwidth}
     \centering
     \includegraphics[width=1\linewidth]{figures/chap5/cosmological_constraints_weak_lensing/contours_OMEGA_M_S8_2D_weak_lensing_all_surveys.pdf}
     \caption{Comparison of 2D marginal posteriors on $S_8$ and $\Omega_{\rm m}$ obtained from UNIONS (this work, blue contour), DES Y3, HSC Y3, and KiDS-1000. Our results are consistent with other weak lensing experiments between $0.87$ and $1.51 \, \sigma$ level.}
     \label{fig:comparison_weak_lensing_surveys}
-\end{figure}
+\end{wrapfigure}
 %--------------------------------------------------------------------
 
 \section{Conclusion}

@@ -2,8 +2,37 @@
 \label{ch:beyond_two_point_cosmology}
 \minitoc
 
+The previous chapters have discussed the standard approach to constrain cosmological parameters with cosmic shear using two-point statistics. A particular emphasis was laid on the impact of systematic effects on various aspects of the analysis, including the modelling of the data and the analysis choices made. Looking in the future, the complexity of the systematic effects will even more require us to forward model the data generating process in order to correctly account for these effects. In parallel, the collected data by \textit{Euclid} or \gls*{lsst} will provide a wealth of information and its optimal extraction is a high-reward task for the community. This chapter summarises a humble contribution to extend the cosmic shear analysis beyond two-point statistics using \gls*{ili} (see Sect.~\ref{sec:implicit_likelihood_inference}). The mid- to long-term objective of such work is to explore the limits of this type of analysis for Stage-IV surveys. The scope of the work presented in this thesis is to apply this methodology to \gls*{unions} data. This was developed in parallel of the standard cosmic shear analysis of \gls*{unions} data. As the weak lensing sample underwent significant changes in the process of writing the two-point analysis, this work required to be put on hold to focus on the data validation. The work presented in this chapter thus focuses on the developed tools in the context of \gls*{unions} data analysis but does not show application on real data, which is left for future work. Section~\ref{sec:unions_forward_model} presents the forward modelling pipeline used to create \gls*{unions}-like mocks. Section~\ref{sec:jaxili} desribes the \gls*{ili} code developed for the purpose of this analysis. Section~\ref{sec:cnn-based analaysis} shows preliminary work aiming to extract cosmological information at the pixel level using a \gls{cnn}.
+
 \section{A weak lensing survey forward model}
 \label{sec:unions_forward_model}
+
+\gls*{ili} relies on two elements: a stochastic forward model and a \gls*{nde} to estimate the posterior or the likelihood (see Fig.~\ref{fig:illustration_implicit_vs_explicit}). This section focuses on the work done to develop the forward model for the \gls*{unions} data. Figure~\ref{fig:forward_model} summarises the steps involved in this process. Our pipeline reproduces the main features of the \gls*{des} Year 3 one \autocite{descollaborationDarkEnergySurvey2024,jeffreyDarkEnergySurvey2025}.
+
+\subsubsection{$N$-body simulations}
+
+We build our mocks from the \emph{GowerStreet simulations}, a suite of 791 gravity only $w$CDM $N$-body simulations \autocite{jeffreyDarkEnergySurvey2025}. The simulations are produced with \texttt{PKDGRAV3} \autocite{potterPKDGRAV3TrillionParticle2016}. The simulations are generated using a box size of $L = 1250 h^{-1} \, \textrm{Mpc}$ populated with $N = 1080^3$ particles. Such simulations are computationally costly so can only be generated in limited number. This limited number of simulations must explore the space of cosmological parameters. The GowerStreet simulations span the parameter space with wide priors when the considered parameters are unconstrained by previous experiments. Otherwise, parameters are sampled from narrower priors informed by existing data with conservative choice regarding tensions\footnote{for example, the Hubble parameter's prior englobes \gls*{cmb} and supernova constraints.}. The $(\Omega_m, S_8)$ plane is sampled using a mixed active learning approach informed by the \gls*{des} analysis \autocite{alsingFastLikelihoodfreeCosmology2019}. Note that the latter could be a problem for analysing data from another survey as simulations will concentrate around the \gls{des} preferred values. We assume here that this only has minor impacts as the region of parameter space explored across weak-lensing surveys are very similar. The released products of the GowerStreet simulations are spherical shells spanning redshifts up to $z_0=49$ and constitute the input to our forward modelling pipeline.
+
+\subsubsection{Ray-tracing}
+
+The first step is to produce shear maps from the GowerStreet simulations. This involves a \emph{ray-tracing} step, which consists in following the path of light rays form the source to the observer. Our pipeline implements a Born approximation approach to ray-tracing, where the deflection of light is computed along the line of sight, corresponding to the evaluation of the integral in Eq.~\eqref{eq:convergence_projected}. We rely on \texttt{GLASS} and \texttt{BornRayTrace} for this purpose. The \texttt{GLASS} is more efficient as the convergence at each redshift shell are computed with an iterative approach effectively avoiding repetitions of the same operations. Note that working with $N$-body simulations also allows us to use beyond Born ray-tracing algorithms \autocite{ferlitoRaytracingBornApproximation2024,zhouHamiltonianPostBornThreedimensional2024} but this is computationally costly and challenging to put in place, in particular from spherical shells. We do not study these methodologies here.
+
+\subsubsection{Systematic effects}
+
+\subsubsection{Footprint and shape noise}
+
+\subsubsection{Stochasticity}
+
+\subsubsection{Data augmentation}
+
+\subsubsection{Pipeline modularity}
+
+\begin{figure}
+    \centering
+    \input{figures/chap6/forward_model.tex}
+    \caption{Illustration of the different steps to build a \gls*{unions}-like mock.}
+    \label{fig:forward_model}
+\end{figure}
 
 \section{\texttt{JaxILI}, a framework for implicit likelihood inference}
 \label{sec:jaxili}

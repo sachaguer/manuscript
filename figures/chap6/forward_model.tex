@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.7, font=\small, node distance={40mm}, thick, main/.style = {draw, rectangle, minimum size=7mm, text centered}, label/.style = {align=center, text width=30mm}]
+   
+   \node (Shear) at (-3,0){\includegraphics[width=20mm]{figures/chap6/gamma1_fullsky.png}};
+
+   \node (GowerStreet) at (-12, 0){\includegraphics[width=40mm]{figures/chap6/gower_street.png}} ;
+   \node[label, anchor=south] at (GowerStreet.north) {GowerStreet simulations};
+
+   \node (IA) at (-7, 2.5){\includegraphics[width=14mm]{figures/chap6/intrinsic_alignment.jpg}};
+   \node[label, anchor=south] at (IA.north) {Intrinsic Alignment};
+
+   \node (PSF) at (-7, -2.5){\includegraphics[width=14mm]{figures/chap6/PSF.png}};
+   \node[label, anchor=north] at (PSF.south) {Point-Spread Function};
+
+   \node (nz) at (1.5, 1.5){\includegraphics[width=20mm]{figures/chap6/n_z.png}};
+   \node[label, anchor=south] at (nz.north) {Redshift distribution};
+
+   \node (mask) at (1.5, -1.5){\includegraphics[width=20mm]{figures/chap6/patches_on_sphere.png}};
+   \node[label, anchor=north] at (mask.south) {Footprint};
+
+   \node (observation) at (6, 0) {\includegraphics[width=40mm]{figures/chap6/shear_map_e1.png}};
+   \node[label, anchor=north] at (observation.south) {Simulated observation};
+
+   
+   \draw[->] (GowerStreet.east) -- node[midway, above]{Ray-tracing} (Shear.west);
+
+   \draw[->] (IA.east) -- (-3, 2.5) -- (Shear.north);
+
+   \draw[->] (PSF.east) -- (-3, -2.5) -- (Shear.south);
+
+   \draw[->] (Shear.east) -- (observation.west);
+\end{tikzpicture} 

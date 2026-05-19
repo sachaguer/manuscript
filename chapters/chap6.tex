@@ -9,28 +9,86 @@ The previous chapters have discussed the standard approach to constrain cosmolog
 
 \gls*{ili} relies on two elements: a stochastic forward model and a \gls*{nde} to estimate the posterior or the likelihood (see Fig.~\ref{fig:illustration_implicit_vs_explicit}). This section focuses on the work done to develop the forward model for the \gls*{unions} data. Figure~\ref{fig:forward_model} summarises the steps involved in this process. Our pipeline reproduces the main features of the \gls*{des} Year 3 one \autocite{descollaborationDarkEnergySurvey2024,jeffreyDarkEnergySurvey2025}.
 
-\subsubsection{$N$-body simulations}
+\subsection{$N$-body simulations}
 
-We build our mocks from the \emph{GowerStreet simulations}, a suite of 791 gravity only $w$CDM $N$-body simulations \autocite{jeffreyDarkEnergySurvey2025}. The simulations are produced with \texttt{PKDGRAV3} \autocite{potterPKDGRAV3TrillionParticle2016}. The simulations are generated using a box size of $L = 1250 h^{-1} \, \textrm{Mpc}$ populated with $N = 1080^3$ particles. Such simulations are computationally costly so can only be generated in limited number. This limited number of simulations must explore the space of cosmological parameters. The GowerStreet simulations span the parameter space with wide priors when the considered parameters are unconstrained by previous experiments. Otherwise, parameters are sampled from narrower priors informed by existing data with conservative choice regarding tensions\footnote{for example, the Hubble parameter's prior englobes \gls*{cmb} and supernova constraints.}. The $(\Omega_m, S_8)$ plane is sampled using a mixed active learning approach informed by the \gls*{des} analysis \autocite{alsingFastLikelihoodfreeCosmology2019}. Note that the latter could be a problem for analysing data from another survey as simulations will concentrate around the \gls{des} preferred values. We assume here that this only has minor impacts as the region of parameter space explored across weak-lensing surveys are very similar. The released products of the GowerStreet simulations are spherical shells spanning redshifts up to $z_0=49$ and constitute the input to our forward modelling pipeline.
+We build our mocks from the \emph{GowerStreet simulations}, a suite of 791 gravity only $w$CDM $N$-body simulations \autocite{jeffreyDarkEnergySurvey2025}. The simulations are produced with \texttt{PKDGRAV3} \autocite{potterPKDGRAV3TrillionParticle2016}. The simulations are generated using a box size of $L = 1250 h^{-1} \, \textrm{Mpc}$ populated with $N = 1080^3$ particles. Such simulations are computationally costly so can only be generated in limited number. This limited number of simulations must explore the space of cosmological parameters. The GowerStreet simulations span the parameter space with wide priors when the considered parameters are unconstrained by previous experiments. Otherwise, parameters are sampled from narrower priors informed by existing data with conservative choice regarding tensions\footnote{for example, the Hubble parameter's prior englobes \gls*{cmb} and supernova constraints.}. The $(\Omega_m, S_8)$ plane is sampled using a mixed active learning approach informed by the \gls*{des} analysis \autocite{alsingFastLikelihoodfreeCosmology2019}. Note that the latter could be a problem for analysing data from another survey as simulations will concentrate around the \gls*{des} preferred values. We assume here that this only has minor impacts as the region of parameter space explored across weak-lensing surveys are very similar. The released products of the GowerStreet simulations are spherical shells spanning redshifts up to $z_0=49$ and constitute the input to our forward modelling pipeline. We work with a \texttt{Healpix} pixelisation of the sky with a resolution of $N_{\rm side} = 512$ which corresponds to an angular resolution of about $7'$.
 
-\subsubsection{Ray-tracing}
+\subsection{Ray-tracing}
 
-The first step is to produce shear maps from the GowerStreet simulations. This involves a \emph{ray-tracing} step, which consists in following the path of light rays form the source to the observer. Our pipeline implements a Born approximation approach to ray-tracing, where the deflection of light is computed along the line of sight, corresponding to the evaluation of the integral in Eq.~\eqref{eq:convergence_projected}. We rely on \texttt{GLASS} and \texttt{BornRayTrace} for this purpose. The \texttt{GLASS} is more efficient as the convergence at each redshift shell are computed with an iterative approach effectively avoiding repetitions of the same operations. Note that working with $N$-body simulations also allows us to use beyond Born ray-tracing algorithms \autocite{ferlitoRaytracingBornApproximation2024,zhouHamiltonianPostBornThreedimensional2024} but this is computationally costly and challenging to put in place, in particular from spherical shells. We do not study these methodologies here.
+The first step is to produce shear maps from the GowerStreet simulations. This involves a \emph{ray-tracing} step, which consists in following the path of light rays form the source to the observer. Our pipeline implements a Born approximation approach to ray-tracing, where the deflection of light is computed along the line of sight, corresponding to the evaluation of the integral in Eq.~\eqref{eq:convergence_projected}. We rely on \texttt{GLASS} and \texttt{BornRayTrace} for this purpose. The \texttt{GLASS} is more efficient as the convergence at each redshift shell are computed with an iterative approach effectively avoiding repetitions of the same operations. Note that working with $N$-body simulations also allows us to use beyond Born ray-tracing algorithms \autocite{ferlitoRaytracingBornApproximation2024,zhouHamiltonianPostBornThreedimensional2024} but this is computationally costly and challenging to put in place, in particular from spherical shells. We do not study these methodologies here. \SG{Add a figure to validate the shear map production}.
 
-\subsubsection{Systematic effects}
+Note that after ray-tracing, we obtain convergence maps at the redshift of each shells. We then use the Kaiser-Squire formula (see Eq.~\eqref{eq:kaiser-squires}) to compute the shear maps. Eventually, we integrate the shear maps over the redshift distribution of the sources to obtain the shear map of the considered redshift bin (see Eq.~\eqref{eq:convergence_projected_final}).
 
-\subsubsection{Footprint and shape noise}
+\subsection{Systematic effects}
 
-\subsubsection{Stochasticity}
+The shear maps obtained after ray-tracing correspond to our cosmological signal. We need to account for the multiple systematic effects that impact the data. This is almost always done on the shear maps, either before or after the redshift integration\footnote{A notable exception is the case of baryonic feedback that can be done at the $N$-body level. This pipeline did not focus on baryonification so we will neglect this aspect here.}. 
 
-\subsubsection{Data augmentation}
+Intrinsic alignment is a major astrophysical effect to account for. We implement a version of the \gls*{nla} model (see Sect.~\ref{sec:intrinsic_alignment}) from the density shells of the GowerStreet simulations. This does not correspond exactly to the same model as the one used in the two-point analysis in Chapt.~\ref{ch:UNIONS_cosmology}, it is a variant known as $\delta$\gls*{nla} as an effective intrinsic alignment convergence map linearly related to the local density field
+%
+\begin{equation}
+\kappa_{\rm IA}(\boldsymbol{\theta}, z) = - A_{\rm IA} C_1 \frac{\rho_{\rm crit} \Omega_m}{D(z)} \left( \frac{1+z}{1+z_0} \right)^{\eta_{\rm IA}} \delta(\boldsymbol{\theta}, z).
+\end{equation}
+%
+The density-weighting modulates the standard \gls*{nla} model by the source galaxies as they are preferentially observed in high-density environments. This corresponds to the clustering term in the \gls*{tatt} model \autocite{blazekLinearGalaxyAlignments2019}. It is, in principle, possible to implement the full \gls*{tatt} model by computing the tidal field from the $N$-body simulations. This is not implemented in the pipeline but is certainly necessary to analyse upcoming Stage IV data \autocite{collaborationEuclidPreparationImpact2026a}. \SG{Ask Natalia if this would be done at the shells level or at the N-body level}..
 
-\subsubsection{Pipeline modularity}
+\SG{Show a map of the intrinsic alignment and a validation plot.}
+
+Similarly, shear biases can be incorporated at the shear map level. Multiplicative bias is a straightforward scaling of the map by a factor $1+m$
+%
+\begin{equation}
+    \gamma \longrightarrow (1+m) \gamma.
+\end{equation}
+%
+Additive bias is generally calibrated on the data so does not need to be accounted for in the forward model. The case of \gls*{unions} requires particular attention as significant contribution from \gls*{psf} leakage was found in the data (see Chapt.~\ref{ch:galaxy-PSF correlations}). Our strategy is to rely on the reserved star catalog to produce maps of the \gls*{psf} ellipticities and residuals and combine them following the error model introduced in Eq~\eqref{eq:e_sys} into a map, $\gamma_{\rm PSF}(\boldsymbol{\theta})$. These maps are added on top of the shear maps but are only sampled within the survey footprint. This is not, in our knowledge, something that has been done in previous forward modelling pipelines and the careful validation of this step will be a crucial aspect of our analysis. In particular, robustness checks associated to the impact of the \gls*{psf} systematic effects will be essential for a beyond two-point analysis.
+
+\SG{Show a map of the PSF leakage and a validation plot.}
+
+The advantage of forward-modelling is that potentially complex effects to model at the summary statistics level can be more easily accounted for at the map level. This is the case of source clustering that is found to impact the higher-order statistics significantly \autocite{gattiDetectionSignificantImpact2024}. This effect is accounted for by modulating the sky-averaged redshift distribution of the sources by the local density field
+%
+\begin{equation}
+n(z) \longrightarrow n(z) \left[ 1 + b_g \delta(\boldsymbol{\theta}, z) \right],
+\end{equation}
+where $b_g$ is the galaxy bias. Note that when applying such procedure, one must be careful to not double-count the effect when sampling shape noise (see next subsection). Note also that the different higher-order statistics are uneavenly affected by the effect as it is mostly due to a non-zero correlation between the convergence map signal and the noise. Statistics computed from powers of the noise map like moments or wavelet phase harmonics. However, peak counts or $\ell_1$-norm, obtained from the filtered map itself, are less affected by source clustering. The modelling of this effect can potentially be neglecting when working with some well chosen summary statistics but must be carefully check. Future work should also explore the possibility of a non-linear bias model.
+
+\subsection{Footprint and shape noise}
+
+The last step of the forward model is to apply realistic masking and noise to the obtained polluted shear maps. An efficient way of doing both at once is to sample noise maps by directly rotating the shapes of the observed galaxies and projecting them on a sky map following
+%
+\begin{equation}
+    \gamma_{\rm noise}(\boldsymbol{\theta}) = \frac{\sum_i w_i e_i^{\rm rot} W(\boldsymbol{\theta} - \boldsymbol{\theta}_i)}{\sum_i w_i W(\boldsymbol{\theta} - \boldsymbol{\theta}_i)},
+\end{equation}
+%
+where $e_i^{\rm rot}$ is the shape of the $i$-th galaxy rotated by a random angle, $w_i$ is the lensing weight of the $i$-th galaxy, and $W$ is the pixel window function. This provides a noise map with the same statistical properties as the observed one, including the impact of density variation across the survey. This map reproduces the survey footprint such that it can also be used as a mask for the signal map. The final mock is obtained by summing the noise and signal maps and masking the pixels of the signal map that are not observed in the noise map.
+
+At the end of the day, the shear maps produced by our forward model are obtained as follows
+%
+\begin{align}
+    \gamma(\boldsymbol{\theta}) &= \frac{ \sum_z n(z)(1+b_g\delta(\boldsymbol{\theta}, z))(1+m)[\gamma(\boldsymbol{\theta}, z) + \gamma_{\rm IA}(\boldsymbol{\theta}, z)]}{n(z)(1+b_g\delta(\boldsymbol{\theta}, z))}\\
+    &+ \gamma_{\rm PSF}(\boldsymbol{\theta}) + \left(\frac{\sum_z n(z)}{\sum_z n(z)(1+b_g\delta(\boldsymbol{\theta}, z))}\right)^{1/2}\gamma_{\rm noise}(\boldsymbol{\theta}). \\
+\end{align}
+
+\SG{Write everything in terms of healpix pixel instead of angular position on the sky?}
+
+\subsection{Stochasticity}
+
+To perform \gls*{ili}, it is essential that the forward model captures the stochasticity of the data generating process. All the steps described previously allows to do it in various ways. The generation of $N$-body simulations requires initial conditions that are generated from a random seed and accounts for the cosmic variance in the cosmic shear and intrinsic alignment signals. The sampling of noise maps straightforwardly accounts for that aspect as well. Regarding the systematic effects, they are generally parameterised by a set of nuisance parameters, such that we can consider them as latent variables of the forward model. By sampling these parameters from their prior distribution, we can add stochasticity to the observations related to the systematic effects that is naturally accounted for by the \gls*{ili} procedure at inference step. These priors can be informed by the data itself, for example by the reserved star catalog in the case of \gls*{psf} leakage, or by external data, for example by the calibration of shear biases on image simulations. It is in principle possible to have as many nuisance parameters as wanted but the more nuisance parameters, the more simulations are needed to train the \gls*{nde}. This shows that this approach is not shielded against analysis choices. In particular, these choices also include our ability to run enough simulations to correctly captures subtlety of the models or go to higher resolution; considerations that are relatively absent from the standard two-point analysis. This is a crucial aspect to keep in mind when debating whether two-point or beyond two-point analyses have on the one hand more constraining power and on the other hand more robustness to systematic effects. The forward modelling approach is more flexible to account for complex systematic effects (see, e.g. the two-point \gls*{ili} analysis of \gls*{kids}-1000 \cite{wietersheim-kramstaKiDSSBISimulationbasedInference2025}) but it is also more computationally costly and requires careful validation to ensure that the implemented models are correct and that the stochasticity of the data generating process is correctly captured. Years ahead of us will give a clearer picture of which method the trade-off favors. 
+
+\subsection{Data augmentation}
+
+Working with a limited simulation budget is a major challenge for weak lensing analysis with \gls*{ili}. To make the most out of our simulations, we can rely on data augmentation techniques. In our case, it consists in replicating the footprint of the survey on the shear maps obtained from the ray-tracing step. This allows us to produce multiple mocks from a single simulation, with the caveat that this is obtained at a single cosmology. When the footprint do not overlap, the obtained samples are almost independent but it is in practice not possible to reach a reasonable number of mocks with non-overlapping footprints. We allow for overlapping footprint and produce xxx \gls*{unions}-like maps from each simulation. The total number of simulation we use to train the compressor and \textit{nde} is xxx with an effective number of mocks lower than that number for the aforementionned reason. Due to their wide footprint, it is likely that this strategy will be less efficient for the analysis of Stage-IV data. It is therefore crucial to either provide an efficient way to run $N$-body simulations or to start running a massive amount of them. Within the \textit{Euclid} consortium, an effort is ongoing to extend the GowerStreet simulations to about 3000 simulations. 
+
+\SG{Show a plot with the different rotations}
+
+\subsection{Pipeline modularity}
+
+A fact that stands out from the previous sections and Fig.~\ref{fig:forward_model} is the modularity of the pipeline. From the pipeline perspective, one can easily replace the $N$-body simulator used, the ray-tracing algorithm, or add/remove different systematic effects. This aspect has guided my implementation of the forward model which is publicly available\footnote{\nolinkurl{https://github.com/sachaguer/UNIONS_forward_model/tree/main}}. The code is organised in a modular way such that one can easily add a new feature or replace an existing one, this being true for the dataset generation process down to the measurement of the summary statistics and the actual inference. The modularity of the pipeline is an asset to ensure an analysis that is reproducible and that efficiently allows to assess the robustness of the analysis to modelling choices. We will discuss in more depth the opportunities that this modularity offers in Chapt.~\ref{ch:discussion}.
+
+The forward modelling pipeline presented here is operational as it is. The work on this pipeline took place at a moment where codes to perform such tasks were either not widely available or not modular and thus aims to cope with these two caveats. The landscape has evolved since then with a more modular implementation of the \gls*{des} forward modelling pipeline used now for \textit{Euclid}\footnote{\nolinkurl{https://github.com/mgatti29/LSS_forward_model/tree/main}}. Nevertheless, this work allowed me to explore details of the pipeline and raise awareness on technical issues that were discussed within the \textit{Euclid} consortium, for example regarding discrepancies between implementations of Born ray-tracing algorithms. This triggered effort to validate the chosen approach with simulations at various resolutions. This cross-check are essential for such a simulation-based approach as the trust of the community regarding the cosmological constraints will highly depend on the confidence in the robustness and accuracy of the forward model. The work on the forward model is not finished yet and will be pursued in the future to apply it on \gls*{unions} data and to explore the impact of modelling choices on the obtained constraints (see Chapt.~\ref{ch:discussion}).
 
 \begin{figure}
     \centering
     \input{figures/chap6/forward_model.tex}
-    \caption{Illustration of the different steps to build a \gls*{unions}-like mock.}
+    \caption{Illustration of the different steps to build a \gls*{unions}-like mock. Images from ...}
     \label{fig:forward_model}
 \end{figure}
 

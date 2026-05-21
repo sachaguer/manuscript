@@ -4,10 +4,18 @@
 
 The previous chapters have discussed the standard approach to constrain cosmological parameters with cosmic shear using two-point statistics. A particular emphasis was laid on the impact of systematic effects on various aspects of the analysis, including the modelling of the data and the analysis choices made. Looking in the future, the complexity of the systematic effects will even more require us to forward model the data generating process in order to correctly account for these effects. In parallel, the collected data by \textit{Euclid} or \gls*{lsst} will provide a wealth of information and its optimal extraction is a high-reward task for the community. This chapter summarises a humble contribution to extend the cosmic shear analysis beyond two-point statistics using \gls*{ili} (see Sect.~\ref{sec:implicit_likelihood_inference}). The mid- to long-term objective of such work is to explore the limits of this type of analysis for Stage-IV surveys. The scope of the work presented in this thesis is to apply this methodology to \gls*{unions} data. This was developed in parallel of the standard cosmic shear analysis of \gls*{unions} data. As the weak lensing sample underwent significant changes in the process of writing the two-point analysis, this work required to be put on hold to focus on the data validation. The work presented in this chapter thus focuses on the developed tools in the context of \gls*{unions} data analysis but does not show application on real data, which is left for future work. Section~\ref{sec:unions_forward_model} presents the forward modelling pipeline used to create \gls*{unions}-like mocks. Section~\ref{sec:jaxili} desribes the \gls*{ili} code developed for the purpose of this analysis. Section~\ref{sec:cnn-based analaysis} shows preliminary work aiming to extract cosmological information at the pixel level using a \gls{cnn}.
 
+
 \section{A weak lensing survey forward model}
 \label{sec:unions_forward_model}
 
 \gls*{ili} relies on two elements: a stochastic forward model and a \gls*{nde} to estimate the posterior or the likelihood (see Fig.~\ref{fig:illustration_implicit_vs_explicit}). This section focuses on the work done to develop the forward model for the \gls*{unions} data. Figure~\ref{fig:forward_model} summarises the steps involved in this process. Our pipeline reproduces the main features of the \gls*{des} Year 3 one \autocite{descollaborationDarkEnergySurvey2024,jeffreyDarkEnergySurvey2025}.
+
+\begin{figure}
+    \centering
+    \input{figures/chap6/forward_model.tex}
+    \caption{Illustration of the different steps to build a \gls*{unions}-like mock. Images from \cite{liaudatMultiCCDModellingPoint2021,lammanIAGuideBreakdown2024,jeffreyDarkEnergySurvey2025}}
+    \label{fig:forward_model}
+\end{figure}
 
 \subsection{$N$-body simulations}
 
@@ -15,7 +23,29 @@ We build our mocks from the \emph{GowerStreet simulations}, a suite of 791 gravi
 
 \subsection{Ray-tracing}
 
-The first step is to produce shear maps from the GowerStreet simulations. This involves a \emph{ray-tracing} step, which consists in following the path of light rays form the source to the observer. Our pipeline implements a Born approximation approach to ray-tracing, where the deflection of light is computed along the line of sight, corresponding to the evaluation of the integral in Eq.~\eqref{eq:convergence_projected}. We rely on \texttt{GLASS} and \texttt{BornRayTrace} for this purpose. The \texttt{GLASS} is more efficient as the convergence at each redshift shell are computed with an iterative approach effectively avoiding repetitions of the same operations. Note that working with $N$-body simulations also allows us to use beyond Born ray-tracing algorithms \autocite{ferlitoRaytracingBornApproximation2024,zhouHamiltonianPostBornThreedimensional2024} but this is computationally costly and challenging to put in place, in particular from spherical shells. We do not study these methodologies here. \SG{Add a figure to validate the shear map production}.
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/chap6/shear_map_full_sky_e1.pdf}
+    \caption{\textit{Left panel:} convergence map obtained from the ray-tracing of one of the GowerStreet simulations using the UNIONS non-tomographic redshift distribution. \textit{Middle and right panels:} Respectively first and second component of the shear map obtained from the Kaiser-Squires formula with the convergence map.}
+    \label{fig:convergence_and_shear_maps}
+\end{figure}
+
+The first step is to produce shear maps from the GowerStreet simulations. This involves a \emph{ray-tracing} step, which consists in following the path of light rays form the source to the observer. Our pipeline implements a Born approximation approach to ray-tracing, where the deflection of light is computed along the line of sight, corresponding to the evaluation of the integral in Eq.~\eqref{eq:convergence_projected}. We rely on \texttt{GLASS} and \texttt{BornRayTrace} for this purpose. The \texttt{GLASS} is more efficient as the convergence at each redshift shell are computed with an iterative approach effectively avoiding repetitions of the same operations. Note that working with $N$-body simulations also allows us to use beyond Born ray-tracing algorithms \autocite{ferlitoRaytracingBornApproximation2024,zhouHamiltonianPostBornThreedimensional2024} but this is computationally costly and challenging to put in place, in particular from spherical shells. We do not study these methodologies here. Figure~\ref{fig:convergence_and_shear_maps} show the convergence and shear maps obtained after this step using ray-tracing. They carry the cosmological signal we aim to measure with weak lensing experiments. Figure~\ref{fig:power_spectrum_validation} shows the average of the ratios between the power spectra measured on the full sky shear maps and the theoretical predictions computed with \texttt{CAMB}. We see that the angular power spectrum is in agreement with the theoretical prediction at the 2\% level for scales below $\ell \simeq xxx$. The increase of the ratio on small scales is due to the shot noise component present in simulations and provides us with the scale below which we cannot capture cosmological signal with our simulations. In addition to the angular power spectrum validation, Fig.~\ref{fig:kappa_pdf_validation} uses theoretical prediction of the convergence \gls*{pdf} obtained with \texttt{CosMomentum} \autocite{} to validate the ray-tracing step. We see a fairly good agreement although the residuals show significant discrepancies for SNRs beyond the $1 \, \sigma$ level. This is likely due to limitations in the accuracy of the theoretical modelling that only applies in the mildly non-linear regime. Yet, the redshift distribution of \gls*{unions} source is peaked at $z \sim xxx$ which is relatively low. We show in addition that the residuals are reduced when applying larger smoothing to the convergence maps, which is consistent with what we expect.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/chap6/power_spectrum_validation.pdf}
+    \caption{Average of the ratios between the power spectra measured on the full sky shear maps and the theoretical predictions computed with \texttt{CAMB} for the full GowerStreet simulation suite.}
+    \label{fig:power_spectrum_validation}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\textwidth]{figures/chap6/kappa_pdf_comparison.pdf}
+    \includegraphics[width=0.49\textwidth]{figures/chap6/kappa_pdf_residuals.pdf}
+    \caption{\textit{Left panel:} convergence PDF obtained from the ray-tracing of the GowerStreet simulations compared to the theoretical prediction from the \texttt{CosMomentum} code \autocite{}. \textit{Right panel:} residuals between the convergence PDF obtained from the ray-tracing and the theoretical prediction obtained for different smoothing scales.}
+    \label{fig:kappa_pdf_validation}
+\end{figure}
 
 Note that after ray-tracing, we obtain convergence maps at the redshift of each shells. We then use the Kaiser-Squire formula (see Eq.~\eqref{eq:kaiser-squires}) to compute the shear maps. Eventually, we integrate the shear maps over the redshift distribution of the sources to obtain the shear map of the considered redshift bin (see Eq.~\eqref{eq:convergence_projected_final}).
 
@@ -84,13 +114,6 @@ Working with a limited simulation budget is a major challenge for weak lensing a
 A fact that stands out from the previous sections and Fig.~\ref{fig:forward_model} is the modularity of the pipeline. From the pipeline perspective, one can easily replace the $N$-body simulator used, the ray-tracing algorithm, or add/remove different systematic effects. This aspect has guided my implementation of the forward model which is publicly available\footnote{\nolinkurl{https://github.com/sachaguer/UNIONS_forward_model/tree/main}}. The code is organised in a modular way such that one can easily add a new feature or replace an existing one, this being true for the dataset generation process down to the measurement of the summary statistics and the actual inference. The modularity of the pipeline is an asset to ensure an analysis that is reproducible and that efficiently allows to assess the robustness of the analysis to modelling choices. We will discuss in more depth the opportunities that this modularity offers in Chapt.~\ref{ch:discussion}.
 
 The forward modelling pipeline presented here is operational as it is. The work on this pipeline took place at a moment where codes to perform such tasks were either not widely available or not modular and thus aims to cope with these two caveats. The landscape has evolved since then with a more modular implementation of the \gls*{des} forward modelling pipeline used now for \textit{Euclid}\footnote{\nolinkurl{https://github.com/mgatti29/LSS_forward_model/tree/main}}. Nevertheless, this work allowed me to explore details of the pipeline and raise awareness on technical issues that were discussed within the \textit{Euclid} consortium, for example regarding discrepancies between implementations of Born ray-tracing algorithms. This triggered effort to validate the chosen approach with simulations at various resolutions. This cross-check are essential for such a simulation-based approach as the trust of the community regarding the cosmological constraints will highly depend on the confidence in the robustness and accuracy of the forward model. The work on the forward model is not finished yet and will be pursued in the future to apply it on \gls*{unions} data and to explore the impact of modelling choices on the obtained constraints (see Chapt.~\ref{ch:discussion}).
-
-\begin{figure}
-    \centering
-    \input{figures/chap6/forward_model.tex}
-    \caption{Illustration of the different steps to build a \gls*{unions}-like mock. Images from \cite{liaudatMultiCCDModellingPoint2021,lammanIAGuideBreakdown2024,jeffreyDarkEnergySurvey2025}}
-    \label{fig:forward_model}
-\end{figure}
 
 \section{\texttt{JaxILI}, a framework for implicit likelihood inference}
 \label{sec:jaxili}

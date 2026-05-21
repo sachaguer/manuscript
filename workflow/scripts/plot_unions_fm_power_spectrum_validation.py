@@ -82,3 +82,41 @@ logging.info(f"Output file: {snakemake.output[0]}")
 
 # %%
 # Load the simulated and the theory power spectrum
+sim_cls = np.load("data/UNIONS_forward_model/gowerstreet_unions_like_cell.npy")
+theory_cls = np.load("data/UNIONS_forward_model/theory_unions_like_cell.npy")
+
+# %%
+ratio_cls = sim_cls / theory_cls
+
+mean_ratio = np.mean(ratio_cls, axis=0)
+std_ratio = np.std(ratio_cls, axis=0)
+
+
+# %%
+plt.figure()
+
+plt.plot(mean_ratio)
+
+plt.fill_between(
+    np.arange(len(mean_ratio)),
+    mean_ratio - std_ratio,
+    mean_ratio + std_ratio,
+    alpha=0.3,
+    label=r"$\pm 1 \, \sigma$ uncertainty"
+)
+
+plt.axhline(1, c='k', ls='--')
+
+plt.axhspan(0.98, 1.02, color='gray', alpha=0.2, label=r"$\pm 2\%$ region")
+plt.axhline(0.98, c='gray', ls='--')
+plt.axhline(1.02, c='gray', ls='--')
+
+plt.xlabel(r"$\ell$")
+plt.ylabel(r"$C_\ell^\mathrm{sim} / C_\ell^\mathrm{theory}$")
+
+plt.legend()
+
+plt.savefig(snakemake.output[0])
+plt.show()
+
+# %%

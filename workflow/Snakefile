@@ -37,7 +37,10 @@ rule all:
         "figures/chap4/MCCD_vs_PSFEx_contours.pdf",
         "figures/chap4/MCCD_vs_PSFEx_xi_sys.pdf",
         "figures/chap4/ratio_xi_plus_xi_sys.pdf",
-        "figures/chap4/ratio_errorbar_xi_sys.pdf"
+        "figures/chap4/ratio_errorbar_xi_sys.pdf",
+        "figures/chap6/shear_map_full_sky_e1.pdf",
+        "figures/chap6/kappa_pdf_comparison.pdf",
+        "figures/chap6/kappa_pdf_residuals.pdf"
     log:
         "logs/all.txt"
 
@@ -46,5 +49,5 @@ include: "./chap1.smk"
 include: "./chap2.smk"
 include: "./chap3.smk"
 include: "./chap4.smk"
-
+include: "./chap6.smk"
 

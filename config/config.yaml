@@ -1,8 +1,15 @@
 plot_style: config/paper.mplstyle
 config_experiment_chain: config/experiment_chain.yaml
 config_wl_experiment: config/config_wl_experiment.yaml
+config_unions_fm: config/config_UNIONS_fm.yaml
 sns_color_palette: Dark2
 computing_center: candide
+
+path_unions_forward_model:
+  candide:
+    /home/guerrini/UNIONS_forward_model/
+  jean-zay:
+    blababla
 
 fiducial_cosmo:
   Omega_m: 0.311

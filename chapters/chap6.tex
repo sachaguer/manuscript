@@ -61,8 +61,6 @@ Intrinsic alignment is a major astrophysical effect to account for. We implement
 %
 The density-weighting modulates the standard \gls*{nla} model by the source galaxies as they are preferentially observed in high-density environments. This corresponds to the clustering term in the \gls*{tatt} model \autocite{blazekLinearGalaxyAlignments2019}. It is, in principle, possible to implement the full \gls*{tatt} model by computing the tidal field from the $N$-body simulations. This is not implemented in the pipeline but is certainly necessary to analyse upcoming Stage IV data \autocite{collaborationEuclidPreparationImpact2026a}.
 
-\SG{Show a map of the intrinsic alignment and a validation plot.}
-
 Similarly, shear biases can be incorporated at the shear map level. Multiplicative bias is a straightforward scaling of the map by a factor $1+m$
 %
 \begin{equation}
@@ -70,8 +68,6 @@ Similarly, shear biases can be incorporated at the shear map level. Multiplicati
 \end{equation}
 %
 Additive bias is generally calibrated on the data so does not need to be accounted for in the forward model. The case of \gls*{unions} requires particular attention as significant contribution from \gls*{psf} leakage was found in the data (see Chapt.~\ref{ch:galaxy-PSF correlations}). Our strategy is to rely on the reserved star catalog to produce maps of the \gls*{psf} ellipticities and residuals and combine them following the error model introduced in Eq~\eqref{eq:e_sys} into a map, $\gamma_{\rm PSF}(\boldsymbol{\theta})$. These maps are added on top of the shear maps but are only sampled within the survey footprint. This is not, in our knowledge, something that has been done in previous forward modelling pipelines and the careful validation of this step will be a crucial aspect of our analysis. In particular, robustness checks associated to the impact of the \gls*{psf} systematic effects will be essential for a beyond two-point analysis.
-
-\SG{Show a map of the PSF leakage and a validation plot.}
 
 The advantage of forward-modelling is that potentially complex effects to model at the summary statistics level can be more easily accounted for at the map level. This is the case of source clustering that is found to impact the higher-order statistics significantly \autocite{gattiDetectionSignificantImpact2024}. This effect is accounted for by modulating the sky-averaged redshift distribution of the sources by the local density field
 %
@@ -105,9 +101,14 @@ To perform \gls*{ili}, it is essential that the forward model captures the stoch
 
 \subsection{Data augmentation}
 
-Working with a limited simulation budget is a major challenge for weak lensing analysis with \gls*{ili}. To make the most out of our simulations, we can rely on data augmentation techniques. In our case, it consists in replicating the footprint of the survey on the shear maps obtained from the ray-tracing step. This allows us to produce multiple mocks from a single simulation, with the caveat that this is obtained at a single cosmology. When the footprint do not overlap, the obtained samples are almost independent but it is in practice not possible to reach a reasonable number of mocks with non-overlapping footprints. We allow for overlapping footprint and produce xxx \gls*{unions}-like maps from each simulation. The total number of simulation we use to train the compressor and \textit{nde} is xxx with an effective number of mocks lower than that number for the aforementionned reason. Due to their wide footprint, it is likely that this strategy will be less efficient for the analysis of Stage-IV data. It is therefore crucial to either provide an efficient way to run $N$-body simulations or to start running a massive amount of them. Within the \textit{Euclid} consortium, an effort is ongoing to extend the GowerStreet simulations to about 3000 simulations. 
+Working with a limited simulation budget is a major challenge for weak lensing analysis with \gls*{ili}. To make the most out of our simulations, we can rely on data augmentation techniques. In our case, it consists in replicating the footprint of the survey on the shear maps obtained from the ray-tracing step. This allows us to produce multiple mocks from a single simulation, with the caveat that this is obtained at a single cosmology. When the footprint do not overlap, the obtained samples are almost independent (see Fig.~\ref{fig:data_augmentation} for an illustration with \gls*{unions}) but it is in practice not possible to reach a reasonable number of mocks with non-overlapping footprints. We allow for overlapping footprint and produce xxx \gls*{unions}-like maps from each simulation. The total number of simulation we use to train the compressor and \textit{nde} is xxx with an effective number of mocks lower than that number for the aforementionned reason. Due to their wide footprint, it is likely that this strategy will be less efficient for the analysis of Stage-IV data. It is therefore crucial to either provide an efficient way to run $N$-body simulations or to start running a massive amount of them. Within the \textit{Euclid} consortium, an effort is ongoing to extend the GowerStreet simulations to about 3000 simulations. 
 
-\SG{Show a plot with the different rotations}
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/chap6/unions_forward_model_footprint_rotation.pdf}
+    \caption{Illustration of the data augmentation technique used to produce multiple mocks from a single simulation. Five quasi-independent simulations are obtained by rotating the original \gls*{unions} footprint.}
+    \label{fig:data_augmentation}
+\end{wrapfigure}
 
 \subsection{Pipeline modularity}
 

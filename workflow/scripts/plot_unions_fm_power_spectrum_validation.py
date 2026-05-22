@@ -97,13 +97,13 @@ plt.figure()
 
 plt.plot(mean_ratio)
 
-plt.fill_between(
+""" plt.fill_between(
     np.arange(len(mean_ratio)),
     mean_ratio - std_ratio,
     mean_ratio + std_ratio,
     alpha=0.3,
     label=r"$\pm 1 \, \sigma$ uncertainty"
-)
+) """
 
 plt.axhline(1, c='k', ls='--')
 
@@ -114,6 +114,10 @@ plt.axhline(1.02, c='gray', ls='--')
 plt.xlabel(r"$\ell$")
 plt.ylabel(r"$C_\ell^\mathrm{sim} / C_\ell^\mathrm{theory}$")
 
+plt.xscale("log")
+plt.xlim(10, 1000)
+y_bottom, y_top = plt.ylim()
+plt.ylim(max(0.95, y_bottom), min(1.10, y_top))
 plt.legend()
 
 plt.savefig(snakemake.output[0])

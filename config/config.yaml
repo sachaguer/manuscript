@@ -2,6 +2,9 @@ plot_style: config/paper.mplstyle
 config_experiment_chain: config/experiment_chain.yaml
 config_wl_experiment: config/config_wl_experiment.yaml
 config_unions_fm: config/config_UNIONS_fm.yaml
+config_unions_fm_cosmosis_pipeline: config/cosmosis_config_ia_validation/pipeline.ini
+config_unions_fm_cosmosis_values: config/cosmosis_config_ia_validation/values.ini
+
 sns_color_palette: Dark2
 computing_center: candide
 

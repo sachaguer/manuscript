@@ -81,19 +81,17 @@ where $b_g$ is the galaxy bias. Note that when applying such procedure, one must
 The last step of the forward model is to apply realistic masking and noise to the obtained polluted shear maps. An efficient way of doing both at once is to sample noise maps by directly rotating the shapes of the observed galaxies and projecting them on a sky map following
 %
 \begin{equation}
-    \gamma_{\rm noise}(\boldsymbol{\theta}) = \frac{\sum_i w_i e_i^{\rm rot} W(\boldsymbol{\theta} - \boldsymbol{\theta}_i)}{\sum_i w_i W(\boldsymbol{\theta} - \boldsymbol{\theta}_i)},
+    \gamma_{\rm noise}(\sphangle) = \frac{\sum_{i \in p} w_i e_i^{\rm rot}}{\sum_{i \in p} w_i},
 \end{equation}
 %
-where $e_i^{\rm rot}$ is the shape of the $i$-th galaxy rotated by a random angle, $w_i$ is the lensing weight of the $i$-th galaxy, and $W$ is the pixel window function. This provides a noise map with the same statistical properties as the observed one, including the impact of density variation across the survey. This map reproduces the survey footprint such that it can also be used as a mask for the signal map. The final mock is obtained by summing the noise and signal maps and masking the pixels of the signal map that are not observed in the noise map.
+where $e_i^{\rm rot}$ is the shape of the $i$-th galaxy rotated by a random angle, $w_i$ is the lensing weight of the $i$-th galaxy, and the sum runs over all galaxies in the pixel $p$. This provides a noise map with the same statistical properties as the observed one, including the impact of density variation across the survey. This map reproduces the survey footprint such that it can also be used as a mask for the signal map. The final mock is obtained by summing the noise and signal maps and masking the pixels of the signal map that are not observed in the noise map.
 
 At the end of the day, the shear maps produced by our forward model are obtained as follows
 %
 \begin{align}
-    \gamma(\boldsymbol{\theta}) &= \frac{ \sum_z n(z)(1+b_g\delta(\boldsymbol{\theta}, z))(1+m)[\gamma(\boldsymbol{\theta}, z) + \gamma_{\rm IA}(\boldsymbol{\theta}, z)]}{n(z)(1+b_g\delta(\boldsymbol{\theta}, z))}\\
-    &+ \gamma_{\rm PSF}(\boldsymbol{\theta}) + \left(\frac{\sum_z n(z)}{\sum_z n(z)(1+b_g\delta(\boldsymbol{\theta}, z))}\right)^{1/2}\gamma_{\rm noise}(\boldsymbol{\theta}). \\
+    \gamma(\sphangle) &= \frac{ \sum_z n(z)(1+b_g\delta(\sphangle, z))(1+m)[\gamma(\sphangle, z) + \gamma_{\rm IA}(\sphangle, z)]}{n(z)(1+b_g\delta(\sphangle, z))}\\
+    &+ \gamma_{\rm PSF}(\sphangle) + \left(\frac{\sum_z n(z)}{\sum_z n(z)(1+b_g\delta(\sphangle, z))}\right)^{1/2}\gamma_{\rm noise}(\sphangle). \\
 \end{align}
-
-\SG{Write everything in terms of healpix pixel instead of angular position on the sky?}
 
 \subsection{Stochasticity}
 
@@ -129,7 +127,75 @@ To make the interface more user-friendly, some models are already implemented. I
 
 \subsection{Validation on toy models}
 
+In this section, we perform a validation of the \gls*{ili} pipeline embedded within \texttt{JaxILI}. This is performed by running the inference on toy models with \texttt{JaxILI} and \texttt{sbi} to check they give comparable results. We show the performance of the  code for the standard benchmark task `two moons' and for a cosmological toy model based on \gls{bbks} cosmology \autocite{} where we can also compare \gls*{ili} constraints with field-level inference constraints. This second task also explored the performance of the code for the compression step detailed in Sect.~\ref{sec:data_compression}.
+
+\subsubsection{Two moons}
+
+`Two moons' is a standard benchmark task for \gls*{ili} \autocite{lueckmannBenchmarkingSimulationBasedInference2021} that exhibits both a bimodal and non-linear posterior. While the non-linearity of the posterior can be handled by standard \gls*{mcmc} methods, the bimodality is more challenging \autocite{gabrieAdaptiveMonteCarlo2022}. However, the posterior is not too complex as to be a failure mode for the \gls*{nde} which makes it an excellent validation task.
+
+The distribution samples two-dimensional observations given a two-dimensional parameter $\bs{\omega} = (\omega_1, \omega_2)$ as follows
+%
+\begin{equation}
+    \bs{x} \, | \bs{\omega} = \left[\begin{array}{c}
+        r\cos(\alpha) + 0.25 \\
+        r\sin(\alpha)
+    \end{array}\right] + \left[ \begin{array}{c}
+        -|\omega_1+\omega_2|/\sqrt{2}\\
+        (-\omega_1+\omega_2)/\sqrt{2}
+    \end{array}\right],
+\end{equation}
+%
+where $\alpha \sim \mathcal{U}(-\pi/2, \pi/2)$ and $r \sim \mathcal{N}(0.1, 0.01^2)$. The prior used on the parameters is flat: $\omega_{1/2} \sim \mathcal{U}(-1, 1)$. Effectively, the posterior is a circle centred on $(-0.25, 0)$ and the parameters are going to cut the circle in two halves and miscenter it.
+
+\SG{Add figures and comment on the results}
+
+\subsubsection{\gls*{bbks} cosmology}
+
+This section shows the performance of \texttt{JaxILI} when applied to a cosmological toy model based on the \gls*{bbks} cosmology \autocite{bardeenStatisticsPeaksGaussian1986}. This model was used to present field-level inference at the summer school of Les Houches\footnote{\nolinkurl{https://indico.iap.fr/event/25/}} \autocite{leclercqFieldlevelInferenceCosmology2025} and we here extend the analysis to \gls*{ili}.
+
+Observations are sampled given the amplitude of the initial power spectrum, $A_{\rm s}$, the tilt of the initial power spectrum, $n_{\rm s}$, and a parameter quantifying the amount of non-linearity in the initial power spectrum, $f_{\rm NL}$. The primordial gravitational field, $\Phi_{\rm L}$, is sampled as a Gaussian random field with power spectrum $P_{\rm L}(k) = A_{\rm s} k^{n_{\rm s} - 1}$. The non-linear gravitational potential is defined as
+%
+\begin{equation}
+    \Phi_{\rm NL} = \Phi_{\rm L} + f_{\rm NL} \Phi_{\rm L}^2.
+\end{equation}
+%
+The overdensity field, $\delta(\bs{k})$, is then obtained applying the \gls*{bbks} transfer function
+%
+\begin{equation}
+    \delta(\bs{k}) = D_1 T(k) \Phi_{\rm NL}(\bs{k}),
+\end{equation}
+%
+with $D_1$ a fixed coefficient. The observation, $\bs{x}$, is obtained by adding Gaussian noise to each pixel whose standard deviation is not fixed in the field.
+
+\SG{Make figure and illustrates that}
+
 \subsection{Applications of \texttt{JaxILI} in cosmology}
+
+While \texttt{JaxILI} has not been applied to weak lensing cosmology data yet, this is a tool that has been useful to my collaborators for various tasks in their work. This section aims to show some concrete applications.
+
+\subsubsection{Mock generation for \textit{Euclid}}
+
+\SG{Ask Romain to remind me the task he was trying to solve}
+
+\subsubsection{Study of the impact of baryonic feedback}
+
+As has been discussed throughout the thesis, baryonic feedback is one of the main astrophysical systematic effect that can bias cosmological inference. In the context of studying higher-order statistics, it is particularly important to understand at what scales the baryonic feedback will start to be significant and whether smoothing the maps is a good mitigation strategies for these analysis that want to capture non-Gaussian information from the field. \autocite{tersenovetal} tackles these questions using the \emph{CosmoGrid} simulation suite \autocite{kacprzakCosmoGridV1SimulatedCDM2023} and \texttt{JaxILI} for the compression and inference part.
+
+\SG{Add a figure and a quick comment on the results}
+
+\subsubsection{21-cm cosmology}
+
+Cosmology with radio observations will reach its next-level in the coming decades as the \gls{ska} starts collecting data. The wealth of data collected will probe the epoch of reionisation and provide complementary constraints to the \gls*{cmb} and the \gls*{lss} probes. Similarly to weak lensing, standard analysis will focus on two-point statistics, but the non-Gaussianity of the density field at late time is expected to contribute to non-Gaussianitied in the brightness temperature fluctuations map. \autocite{gorbatchevetal} provide first prospects on the performance of the wavelet $\ell_1$-norm to constrain cosmology from the brightness temperature maps harvesting the efficiency of \texttt{GLASS} lognormal simulations and the synergy with the \gls*{ili} methodology embedded within \texttt{JaxILI}. They show that the wavelet $\ell_1$-norm provides three times tighter constraints than two-point statistics and is robust to systematic effects. 
+
+\SG{To check with a more careful read of Pauline's paper}
 
 \section{A \glsentryshort{cnn}-based cosmological analysis}
 \label{sec:cnn-based analaysis}
+
+This section presents preliminary results obtained during the internship of Matthis Maupas. I actively co-supervised his work aiming to build a pipeline to analyse \gls*{unions} data using a \gls*{cnn} to extract highly informative summary statistics.
+
+\SG{TO DOs:
+- Explain what are CNN and why?
+- Show the stakes of working at the pixel level (some work of Matthis on the rotation of the maps)
+- Show the preliminary constraints and highlight that we were able to run end to end the pipeline which is encouraging for the future.
+}

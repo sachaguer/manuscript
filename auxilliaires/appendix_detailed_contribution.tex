@@ -1,4 +1,60 @@
 \chapter{Detailed contribution of the author}
 \label{app:detailed_contribution}
 
-TBD
+This thesis is built such that the results of my research work illustrate various aspects of the weak gravitational lensing analysis pipeline. Included within the data analysis of the \gls*{unions} survey and the \textit{Euclid} space telescope, it is difficult to disentangle my personal contribution and I intentionally wanted to embedd my work in the wider exploitation of lensing surveys to show the knowledge gained through my participation to such collaborative work. While the writing of the manuscript is the result of my own work, it appears important to give a detailed account of my personal contribution to the collaborative effort in the context of the fulfilment of the Ph.D. degree.
+
+As a general note, if not mentioned otherwise, the figures presented in the manuscript are all produced by myself. While some are inspired from the litterature, I compiled the data and software to produce them myself. The source code to compile the manuscript and produce the figures is available\footnote{except for the figures in Chapter~\ref{ch:UNIONS_cosmology} and credited as produced by other authors.} on GitHub\footnote{\nolinkurl{https://github.com/sachaguer/manuscript}}.
+
+\subsubsection{Introductory sections (Chapters~\ref{ch:cosmological_bckgd}-\ref{ch:stat_inference})}
+
+The introductory chapters are the product of my own compilation of the literature and my own writing. Section~\ref{sec:UNIONS_catalogue} stands as an exception. When my thesis started, a first version of the \gls*{unions} catalogue was already established and I was not involved in the development of the pipeline to produce it. I joined the project at the validation stage but participated to establish the final weak lensing sample used for the cosmological analysis of Chapt.~\ref{ch:UNIONS_cosmology} the following way:
+
+\begin{itemize}
+    \item Implemented the computation of the improved shear weights computed after the sample selection following the \gls*{des} definition.
+    \item Implemented the per-object leakage calibration of the weak lensing sample.
+    \item Performed the continuous data quality assessment of the \gls*{unions} catalogue during reprocessing.
+    \item Performed comparison to the \gls*{des} Year 3 data. Study dependencies of the \gls*{psf} leakage with object properties.
+    \item Core member of the 3-4 person team producing the science ready weak lensing catalogues. Actively participated to the writing of the weak lensing catalogue paper \autocite{hervas-petersUNIONS3500WeakLensing2026}.
+\end{itemize}
+
+\subsubsection{Galaxy-\gls*{psf} correlations (Chapter~\ref{ch:galaxy-PSF correlations})}
+
+The genesis of this work is an original idea of Martin Kilbinger. The \gls*{mccd} catalogue used for this work was already established. My contribution is the following:
+
+\begin{itemize}
+    \item Implement the whole $\rho$/$\tau$-statistics pipeline in \texttt{shear\_psf\_leakage}.
+    \item Perform the computations and implement the semi-analytical covariance matrix in \texttt{shear\_psf\_leakage}.
+    \item Update implementation of the existing \texttt{GLASS} mock scripts for the purpose of validating the pipeline and the covariance matrix.
+    \item Write the paper.
+    \item Use the method to perform continuous validation of \gls*{unions} and \textit{Euclid} data. Sections~\ref{sec:galaxy-PSF application unions} and~\ref{sec:psf_diagnostics_euclid} are the results of this on-the-fly processing.
+\end{itemize}
+
+My contribution to the improvement and validation of the \gls*{unions} weak lensing sample granted me with 
+
+\subsubsection{Cosmological constraints from \gls*{unions} (Chapter~\ref{ch:UNIONS_cosmology})}
+
+The non-tomographic analysis of \gls*{unions} is a long-lasting project that was already ongoing when I joined the collaboration. At first, the scope of the analysis was to only perform an analysis of the \gls*{2pcf} lead by Lisa Goh. When I joined the project, the data vector measurement, the covariance estimation, and the \texttt{CosmoSIS} pipeline was already established. My contribution to the project was the following:
+
+\begin{itemize}
+    \item Validate the data vector and covariance measurements with simulations.
+    \item Implement a module to account for \gls*{psf} systematic effects at the inference level.
+    \item Setup the tools to perform an alternative analysis in harmonic space using the same \texttt{CosmoSIS} pipeline as in configuration space.
+    \item Write the sections related to \gls*{psf} systematic effects in the configuration space paper and wrote the whole harmonic space paper.
+\end{itemize}
+
+
+
+\subsubsection{Cosmology beyond two-point (Chapter~\ref{ch:beyond_two_point_cosmology})}
+
+This chapter presents work that I pushed from my own initiative. The code implementation and validation was performed by Matthis Maupas, who I supervised, and myself, following guidelines from the existing \gls*{des} litterature. The work presented in Sect.~\ref{sec:cnn-based analaysis} is the result of Matthis Maupas' internship. The scope of the work was to rely on collaborators implementation of summary statistics measurement for the beyond two-point analysis, such that no further development work is required from that aspect.
+
+\subsubsection{Large Language Models usage}
+
+This manuscript was written with limited usage of AI, where AI here refers to Large Language Models if not mentioned otherwise. In particular, no AI was used to generate or review the text of this manuscript, design the codes I wrote, or build the bibliography. The usage of AI was limited to the following usage:
+
+\begin{itemize}
+    \item Debugging of the code I wrote. The overall structure of my codes are always designed by myself. I used AI to help me debug the code when the error message was not sufficient to understand the issue. Any modification of the code following the AI bug fix was reviewed by myself.
+    \item Some specific codes developed jointly with collaborators have been designed, updated, or refactored using LLMs. Our Pull Requests are reviewed by humans to ensure high quality control of our processing pipeline. Our code being open-source, it offers some tractability of the AI usage through Claude's commits.
+    \item Some collaborators reviewed the paper shown in Chapter~\ref{ch:UNIONS_cosmology} used AI in a supervised manner to review the paper and provide comments. I implemented each comment myself.
+    \item A spell-check of the manuscript was performed using Grammarly\footnote{\nolinkurl{https://app.grammarly.com}}.
+\end{itemize}

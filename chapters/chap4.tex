@@ -4,12 +4,6 @@
 
 This Chapter is a reproduction of the paper \cite{guerriniGalaxyPointSpread2025}, accepted in A\&A from Sect.~\ref{Section 1: Introduction} to Sect.~\ref{seq: Conclusions}. It explores the use of galaxy-\gls*{psf} cross-correlations, dubbed $\tau$-statistics, to characterise the level of \gls*{psf} systematic error on the cosmic shear \gls*{2pcf}. The introduction has been edited to fit in the manuscript. Section~\ref{sec:galaxy-PSF application unions} shows how this method has been used within \gls*{unions} to understand systematic effects related to the \gls*{psf}. \btt{Section~\ref{sec:psf_diagnostics_euclid} presents preliminary results of the application of this method to the \textit{Euclid} data.}
 
-\SG{TO DOs:
-%
-Format the figures/
-%
-Write extra sections about how this work has been used in \gls*{unions} and Euclid.}
-
 \section{Introduction}
 \label{Section 1: Introduction}
 
@@ -894,8 +888,6 @@ We also observed that our analysis finds an important degeneracy between the par
 
 This work provides useful tools to perform the analysis of the ongoing \gls*{unions} survey but also for future surveys (e.g. \textit{Euclid} or \gls*{lsst}). The semi-analytical covariance can be a useful tool in the era of Stage IV large-scale structure surveys for performing fast \gls*{psf} diagnostics on catalogues obtained either on different patches of the sky or with different cuts that could influence \gls*{psf} systematics. It will be crucial to understand those systematics correctly, as the wide area coverage and increased depth of such surveys will likely yield statistical errors that are negligible compared to the systematics for the shear-shear two-point correlation function. In the context of the \textit{Euclid} mission, it will also be a useful tool to validate the shape measurement algorithm and the \gls*{psf} model. Finally, as soon as the analysis pipeline is frozen, it provides a useful estimate of the \gls*{psf} systematics, which can be taken into account in the modelling when performing MCMC estimations of the cosmological parameters or calibrated for beforehand \autocite{liKiDSLegacyCalibrationUnifying2023}. This methodology will also be useful in a context where forward models become essential tools to validate analysis pipelines, such as for 3x2 point statistics \autocite{amonConsistentLensingClustering2023}, or to perform inference using simulation-based methods \autocite{wietersheim-kramstaKiDSSBISimulationbasedInference2025, jeffreyDarkEnergySurvey2025, darkenergysurveyDarkEnergySurvey2025,pratDarkEnergySurvey2026}, where all systematics must be forward modelled correctly to avoid model misspecification and guarantee an unbiased inference \autocite{cannonInvestigatingImpactModel2022}.
 
-\SG{WHAT IS BELOW IS BEING FINALISED AND IS NOT YET READY TO BE READ.}
-
 \section{Application to \gls*{unions}}
 \label{sec:galaxy-PSF application unions}
 
@@ -969,3 +961,42 @@ A last use of this methodology is, potentially, to inform the scale cuts for the
 
 \section{\gls*{psf} diagnostics in \textit{Euclid}}
 \label{sec:psf_diagnostics_euclid}
+
+\btt{
+\textit{Euclid} data is no exception and the quality of the \gls*{psf} estimation and shape measurement has to be assessed carefully. At an early stage of the data quality assessment of the first data release (DR1) data, significant $B$-modes were reported measured with \gls*{cosebis} and pure-mode correlation functions on a subset of DR1 of about $500 \, {\rm deg}^2$. Rapidly, a group of a dozen of the \textit{Euclid} Consortium's members were gathered, including myself, to investigate and understand the source of these $B$-modes. In this section, I will not report the results of this investigation as the effort is not finalised yet but I will illustrate how the methodology developed in this chapter helped to understand to what extent \gls*{psf} systematic effects contribute to the observed $B$-modes. The work presented here is preliminary and should not prevail over the \textit{Euclid} Consortium's publications in preparation on the cosmic shear analysis of the DR1 data.
+}
+
+\btt{
+For context, the $B$-mode investigation has rapidly shown that the transformation of the ellipticities from the \gls*{fov} coordinate system to the world coordinate system create distorsions that can generate $B$-modes. We refer to this as \emph{camera shear}. The camera shear is a spin-2 field that can be computed from the astrometric solution and the \gls{wcs} information. Camera distorsions are known from previous weak lensing analyses but this is, in our knowledge, the first time that this effect creates significant biases on the observations. In particular, it was shown that, in the case of a non-negligible camera shear, additive and multiplicative bias mix
+%
+\begin{align}
+    c^{\rm eff}_{\rm det} &= c_{\rm det} + m_{\rm det} 0_{\rm det},\nonumber\\
+    m^{\rm eff}_{\rm det} &= m_{\rm det} + c_{\rm det} 0^*_{\rm det},
+\end{align}
+%
+where $0_{\rm det}$ is the camera shear in the \gls*{fov}, i.e., the transformation of $g=0$ in the detector frame. $c_{\rm det}$ and $m_{\rm det}$ are the additive and multiplicative bias in the detector frame, and $c^{\rm eff}_{\rm det}$ and $m^{\rm eff}_{\rm det}$ are the effective additive and multiplicative bias in the world coordinate system.
+}
+
+\btt{
+One of my contribution to the $B$-mode investigation was to expand the galaxy-\gls*{psf} cross-correlations to include the additional camera shear contribution to the formalism. This formally requires the introduction to four new $\rho$-statistics
+%
+\begin{equation}
+    \rho_6 = \langle 0_{\rm det} 0_{\rm det} \rangle, \quad
+    \rho_7 = \langle 0_{\rm det} \ep \rangle, \quad
+    \rho_8 = \langle 0_{\rm det} \delta \ep \rangle, \quad
+    \rho_9 = \langle 0_{\rm det} \delta \Tp \rangle,
+\end{equation} 
+%
+and one new $\tau$-statistics
+%
+\begin{equation}
+    \tau_6 = \langle e^{\rm obs} 0_{\rm det} \rangle.
+\end{equation}
+%
+The computation of $\rho$/$\tau$-statistics is done in world coordinates. We compute the camera shear cross-correlations from the galaxy catalog itself. We use the galaxy positions and associated \gls*{wcs} Jacobians to estimate $0_{\rm det}$. We then transform back to the sky after multiplying by a small multiplicative bias to compute linearise the effect in world coordinate system. At the end of the day, the error model in world coordinates writes
+%
+\begin{equation}
+    e^{\rm PSF, sys} = \alpha \, \ep + \beta \, \delta \ep + \eta \,\delta \Tp + m_{\rm det} \, \frac{ \partial}{\partial m_{\rm det}}\left[ m_{\rm det} 0_{\rm det}\right] |_{m_{\rm det} = 0}.
+\end{equation}
+%
+}

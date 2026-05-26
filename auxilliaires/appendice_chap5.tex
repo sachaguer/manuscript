@@ -155,3 +155,158 @@ UNIONS $C_\ell$, Blind C &  $0.837^{+0.046}_{-0.071}$ &  $0.227^{+0.145}_{-0.080
 \caption{Summary of the 1D marginal constraints on $S_8$, $\Omega_{\rm m}$, $\sigma_8$, $A_\mathrm{IA}$ and $T_\mathrm{AGN}$ for our fiducial analysis and variations developed in Sect.~\ref{sec:robustness_modelling}. We also report the $\chi^2$ of the best-fit model and the number of data points used in the fit.}
 \label{tab:metrics}
 \end{table*}
+
+\begin{sidewaystable*}
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{adjustbox}{center, max totalsize={0.9\textheight}{\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{l|cc|cc|cc|cc|cc|cc}
+\hline
+\hline
+& \multicolumn{2}{c|}{$S_8$}
+& \multicolumn{2}{c|}{$\xi_+$}
+& \multicolumn{2}{c|}{$\xi_-$}
+& \multicolumn{2}{c|}{$\xi_{\pm}$}
+& \multicolumn{2}{c|}{$\tau_{0,2}$}
+& \multicolumn{2}{c}{$\mathrm{Total}$} \\
+\hline
+
+& 2D MAP & Weighted mean
+& $\chi^2/n$ & PTE
+& $\chi^2/n$ & PTE
+& $\chi^2/n$ & PTE
+& $\chi^2/n$ & PTE
+& $\chi^2/n$ & PTE \\
+\hline
+
+\textbf{Fiducial}
+& $\mathbf{0.831^{+0.067}_{-0.078}}$ & $\mathbf{0.829}$
+& \textbf{4.29} & \textbf{0.745} & \textbf{5.27} & \textbf{0.627} & \textbf{9.50/14} & \textbf{0.798}  &\textbf{65.77/40} & \textbf{0.00629} & \textbf{75.33/54} & \textbf{0.0291} \\
+
+Including $\xi_+$ small scales 
+& $0.886^{+0.049}_{-0.104}$ & 0.860
+& 16.46/10 & 0.0872 
+& 4.60/7 & 0.708 
+& 22.85/17 & 0.154  
+& 65.77/40 & 0.00628 
+& 86.83/57 & 0.00663 \\
+
+Flat $\alpha_{\rm PSF}$ and $\beta_{\rm PSF}$ priors 
+& $0.825^{+0.071}_{-0.075}$ & 0.830
+& 4.66/7 & 0.70 
+& 5.47/7 & 0.603 
+& 9.99/14 & 0.763  
+&65.78/40 & 0.00627 
+& 75.90/54 & 0.0263 \\
+
+No $\xi^{\rm sys}_{\pm}$ 
+& $0.824^{+0.063}_{-0.068}$ & 0.826
+& 4.62/7 & 0.706 
+& 5.27/7 & 0.626 
+& 9.87/14 & 0.771  
+& $-$ & $-$
+& 9.87/14 & 0.771 \\
+
+No object-wise leakage correction 
+& $0.818\pm0.073$ & 0.820
+& 4.44/7 & 0.728 
+& 5.39/7 & 0.613 
+& 9.61/14 & 0.790  
+& 67.41/40 & 0.0043 
+& 77.24/54 & 0.0207 \\
+
+Flat $\Delta z$ prior 
+& $0.808^{+0.121}_{-0.093}$ & 0.844
+& 9.81/7 & 0.200 
+& 17.67/7 & 0.0136 
+& 24.28/14 & 0.0424  
+& 65.77/40 & 0.00628 
+& 93.25/54 & 0.000727 \\
+
+No $\Delta z$ 
+& $0.830^{+0.058}_{-0.071}$ & 0.825
+& 5.17/7 & 0.639 
+& 6.35/7 & 0.499 
+& 11.17/14 & 0.672  
+& 65.76/40 & 0.00629 
+& 77.28/54 & 0.0205 \\
+
+Flat $A_{\rm IA}$ prior 
+& $0.895^{+0.172}_{-0.134}$ & 0.918
+& 9.13/7 & 0.244 
+& 14.67/7 & 0.0404 
+& 21.31/14 & 0.094  
+& 65.77/40 & 0.00628 
+& 89.57/54 & 0.00168 \\
+
+No $A_{\rm IA}$ 
+& $0.770^{+0.029}_{-0.059}$ & 0.752
+& 4.26/7 & 0.750 
+& 5.27/7 & 0.627 
+& 9.45/14 & 0.801  
+& 65.77/40 & 0.00629 
+& 75.30/54 & 0.0293 \\
+
+No $m$ bias 
+& $0.809^{+0.050}_{-0.079}$ & 0.796
+& 4.69/7 & 0.697 
+& 5.04/7 & 0.656 
+& 9.62/14 & 0.789  
+& 65.76/40 & 0.00629 
+& 75.49/54 & 0.0283 \\
+
+Unmasked covmat 
+& $0.822^{+0.072}_{-0.070}$ & 0.823
+& 4.78/7 & 0.686 
+& 6.93/7 & 0.436 
+& 11.39/14 & 0.655  
+& 65.76/40 & 0.0063 
+& 77.48/54 & 0.0198 \\
+
+\texttt{Halofit} 
+& $0.800^{+0.068}_{-0.074}$ & 0.806
+& 4.58/7 & 0.711 
+& 4.83/7 & 0.680 
+& 9.40/14 & 0.804  
+& 65.77/40 & 0.00628 
+& 75.19/54 & 0.0299 \\
+
+\texttt{HMCode} no baryons 
+& $0.813^{+0.072}_{-0.068}$ & 0.822
+& 4.84/7 & 0.680 
+& 5.78/7 & 0.566 
+& 10.46/14 & 0.728  
+& 65.77/40 & 0.00628 
+& 76.38/54 & 0.0242 \\
+
+Nautilus sampler
+& $0.826^{+0.068}_{-0.069}$ & 0.826
+& 4.57/7 & 0.713 
+&5.83/7 & 0.559
+& 10.28/14 & 0.742  
+& 65.76/40 & 0.0063 
+& 76.16/54 & 0.0251 \\
+
+UNIONS-3500 + CMB
+& $0.855^{+0.020}_{-0.017}$ & 0.857
+& 4.33/7 & 0.741 
+& 4.92/7 & 0.67 
+& 9.15/14 & 0.822  
+&65.76/40 & 0.0063 
+& 75.01/54 & 0.031 \\
+
+UNIONS-3500 + CMB + BAO
+& $0.849^{+0.015}_{-0.017}$ & 0.849
+& 4.40/7 & 0.733 
+& 4.99/7 & 0.661 
+& 9.22/14 & 0.817  
+&65.77/40 & 0.00628 
+& 75.16/54 & 0.030 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Table presenting the best-fit values of $S_8$ and goodness-of-fit statistics (the $\chi^2/n$ and $p$ values of each component of the data vector: $\xi_\pm$, $\tau_{0,2}$ and their sum, where $n$ denotes the number of data points fitted) for different analysis choices and data sets. When quoting the $S_8$ best-fit values, we report both the 2D marginalised mode and its 68\% CI, as well as the weighted mean.}
+\label{tab:best_fit_chi_config_space}
+\end{sidewaystable*}

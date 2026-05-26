@@ -135,11 +135,13 @@ node [midway, below=10pt] (posterior_explicit){$p(\bs{\omega} \, | \bs{x})$};
 % ================================================================
 
 % Vertical offset from left column
-\coordinate (bottomshift) at ($(leftbox.south)+(0,-2.2cm)$);
+\coordinate (bottomshift) at ($(leftbox.south)+(0,0cm)$);
 
 % --- Round 1 ---
-\node[mainnode, below=6.8cm of theta1] (rtheta1) {$\{\bs{\omega}_i\}_{i \in [1, N]}$};
+\node[mainnode] (rtheta1) at ($(theta1.center)+(9.2cm,-1cm)$) {$\{\bs{\omega}_i\}_{i \in [1, N]}$};
 
+\coordinate (rbox_top) at ($(theta1.north)+(9.2,-0cm)$);
+\coordinate (rbox_bottom) at ($(posterior_explicit.south)+(9.2,-0cm)$);
 % Black-box simulator
 \node[draw, rounded corners=6pt, minimum width=1.8cm, minimum height=1.5cm,
       right=1.2cm of rtheta1, fill=black!85] (bb1) {};
@@ -191,7 +193,7 @@ node [midway, below=10pt] (posterior_explicit){$p(\bs{\omega} \, | \bs{x})$};
 % Enclosing rectangle (dotted)
 \begin{scope}[on background layer]
   \node[draw, dotted, thick, rounded corners=8pt,
-        fit=(rtheta1)(bb1)(rx1)(nn),
+        fit=(rbox_top)(rtheta1)(bb1)(rx1)(nn)(rbox_bottom),
         inner sep=10pt,
         label={[sectitle]above:Implicit Likelihood Inference}]
         (rightbox) {};

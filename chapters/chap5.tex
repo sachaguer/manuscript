@@ -2,13 +2,11 @@
 \label{ch:UNIONS_cosmology}
 \minitoc
 
-This chapter presents constraints obtained with the non-tomographic analysis of $3500 \,$ deg$^2$ of the \gls*{unions} imaging data. This work lead to the submission of \cite{guerriniUNIONS3500WeakLensing2026} to A\&A as part of a release of five \gls*{unions} paper describing our analysis. \cite{guerriniUNIONS3500WeakLensing2026} presents the analysis in harmonic space. To avoid repeting content of previous chapter, the introduction and the data description have been edited compared to the original paper. The analysis choices sections are also updated to provide more details on the difference between the configuration, used in \cite{gohUNIONS3500WeakLensing2026}, and harmonic space pipelines to provide the broadest view on the overall work produced as part of this analysis.
-
-\SG{TO DO: Merge some of the section of Lisa's paper in mine}
+This chapter presents constraints obtained with the non-tomographic analysis of $3500 \,$ deg$^2$ of the \gls*{unions} imaging data. This work lead to the submission of \cite{guerriniUNIONS3500WeakLensing2026} to A\&A as part of a release of five \gls*{unions} paper describing our analysis. \cite{guerriniUNIONS3500WeakLensing2026} presents the analysis in harmonic space. To avoid repeting content of previous chapter, the introduction and the data description have been edited compared to the original paper. The analysis choices sections are also updated to provide more details on the difference between the configuration, used in \cite{gohUNIONS3500WeakLensing2026}, and harmonic space pipelines. The added contents from \cite{gohUNIONS3500WeakLensing2026} are either personal contributions to the analysis or general results to provide a broad overview of the \gls*{unions}-3500 release.
 
 \section{Introduction}
 %
-As highlighted in Sect~\ref{sec: unions}, the \gls*{unions} \autocite{gwynUNIONSUltravioletNearInfrared2025} is the last of the Stage-III surveys and provides photometric coverage of the northern hemisphere. Its cosmic shear data is complementary to other ground-based surveys, with excellent data quality in the $ugriz$ photometric bands. We can use two-point statistics of the cosmic shear field to extract the Gaussian cosmological information (see Sect.~\ref{sec: galaxy catalog information}). These are accompanied by a good understanding of their theoretical modelling and different sources of systematic effects \autocite{schneiderBaryonicEffectsWeak2020,navarro-gironesPAUSurveyMeasuring2025}. Two-point statistics can also be efficiently measured on the data. The shear two-point function can be expressed in configuration space using the correlation function $\xi_\pm(\vartheta)$ \autocite{schneiderAnalysisTwopointStatistics2002}, as a function of angular separation $\vartheta$, or in harmonic space as the shear angular power spectrum, $C_\ell$ \autocite{deshpandeEuclidPreparationXXXVI2024}, as a function of multipole $\ell$. While, in principle, the two statistics summarise the same cosmological information \autocite{kilbingerPrecisionCalculationsCosmic2017,parkMatchingCosmicShear2025}, their different responses to systematic effects and the nontrivial distribution of cosmological information across angular scales $\vartheta$ and multipoles $\ell$ can lead to differences in the cosmological constraints obtained with one or the other.
+As highlighted in Sect~\ref{sec: unions}, the \gls*{unions} \autocite{gwynUNIONSUltravioletNearInfrared2025} is the last of the Stage-III surveys and provides photometric coverage of the northern hemisphere. Its cosmic shear data is complementary to other ground-based surveys, with excellent data quality in the $ugriz$ photometric bands. We can use two-point statistics of the cosmic shear field to extract the Gaussian cosmological information (see Sect.~\ref{sec: galaxy catalog information}). These are accompanied by a good understanding of their theoretical modelling and different sources of systematic effects \autocite{schneiderBaryonicEffectsWeak2020,navarro-gironesPAUSurveyMeasuring2025}. Two-point statistics can also be efficiently measured on the data. The shear two-point function can be expressed in configuration space using the correlation function $\xi_\pm(\vartheta)$ \autocite{schneiderAnalysisTwopointStatistics2002}, as a function of angular separation $\vartheta$, or in harmonic space as the shear angular power spectrum, $C_\ell$ \autocite{deshpandeEuclidPreparationXXXVI2024}, as a function of multipole $\ell$. While, in principle, the two statistics summarise the same cosmological information \autocite{kilbingerPrecisionCosmicShear2017,parkMatchingCosmicShear2025}, their different responses to systematic effects and the nontrivial distribution of cosmological information across angular scales $\vartheta$ and multipoles $\ell$ can lead to differences in the cosmological constraints obtained with one or the other.
 
 In this work, we present measurements of the non-tomographic cosmic shear power spectrum from UNIONS data, which we used to constrain the cosmological parameters of the $\Lambda$CDM model. We assessed the robustness of the modelling by varying scale cuts and modelling choices, such as our choice of the non-linear model for the matter power spectrum and the impact of baryonic feedback, one of the main sources of uncertainty in weak lensing studies. Additionally, we studied the consistency of these constraints with other weak lensing surveys and external probes. We also compared our results to those obtained in configuration space and published in a companion paper \autocite{gohUNIONS3500WeakLensing2026}.
 
@@ -39,7 +37,7 @@ V & \cite{hervaspetersUNIONSWeakLensing2026} & Shear calibration with realistic 
 
 \gls*{unions} has been exhaustively describe in Sect.~\ref{sec: unions} However, because the multi-band imaging is incomplete, the analysis in this paper relies on non-tomographic cosmic shear measurements over $3,500$ deg$^2$ using CFIS $r$-band data.
 
-\subsection{UNIONS--$3,500$ deg$^2$ catalogue}
+\subsection{UNIONS--$3500$ deg$^2$ catalogue}
 \label{sec:UNIONS_catalogue}
 
 \begin{wrapfigure}{r}{0.5\textwidth}
@@ -173,7 +171,7 @@ This section presents the theoretical background for the observed shear power sp
 \subsubsection{Cosmic shear power spectrum}
 \label{sec:cs_power_spectrum}
 %
-We compute the cosmic shear power spectrum using the Limber approximation \autocite{limberCountsNebulae1953}. This approximation is valid as long as we are not considering the largest scales \autocite[small multipoles,][]{lemosEffectLimberFlatsky2017, kilbingerPrecisionCalculationsCosmic2017}. The angular power spectrum can be computed as
+We compute the cosmic shear power spectrum using the Limber approximation \autocite{limberCountsNebulae1953}. This approximation is valid as long as we are not considering the largest scales \autocite[small multipoles,][]{lemosEffectLimberFlatsky2017, kilbingerPrecisionCosmicShear2017}. The angular power spectrum can be computed as
 %
 \begin{align}
 \label{eq:cs_power_spectrum}
@@ -291,9 +289,9 @@ where $d$ is the data vector. $T(\theta)$ is the prediction obtained from \textt
 
 We use a sampling strategy similar to \cite{darkenergysurveyandkilo-degreesurveycollaborationY3KiDS1000Consistent2023}. We sample the cosmological parameters $\{\omega_{\rm c}, \omega_{\rm b}, H_0, n_\mathrm{s}, S_8\}$. The parameter estimation is performed using the \texttt{Polychord} \autocite{handleyPolyChordNestedSampling2015,handleyPolyChordNextgenerationNested2015} nested sampler.
 
-Our priors follow the Hybrid setup in \cite{darkenergysurveyandkilo-degreesurveycollaborationY3KiDS1000Consistent2023}, except that we additionally impose a prior on the baryonic energy density parameter $\omega_{\mathrm b}\equiv\Omega_{\mathrm b}h^2$, which was derived from Big Bang nucleosynthesis (BBN) constraints. Computed from the \texttt{PRyModial} code \autocite{prymordial, Schoneberg:2024ifp}, it gives $\omega_\mathrm{b}=0.02218\pm0.00055$ assuming a $\Lambda$CDM model. The parameters and priors are summarised in table~\ref{tab:inference_priors}\footnote{Note that the prior on PSF leakage parameters in \cite{gohUNIONS3500WeakLensing2026} is not used in the harmonic space analysis (see Appendix~\ref{app:PSF_impact}).}.
+Our priors follow the Hybrid setup in \cite{darkenergysurveyandkilo-degreesurveycollaborationY3KiDS1000Consistent2023}, except that we additionally impose a prior on the baryonic energy density parameter $\omega_{\mathrm b}\equiv\Omega_{\mathrm b}h^2$, which was derived from Big Bang nucleosynthesis (BBN) constraints. Computed from the \texttt{PRyModial} code \autocite{burnsPRyMordialFirstThree2024,schoneberg2024BBNBaryon2024}, it gives $\omega_\mathrm{b}=0.02218\pm0.00055$ assuming a $\Lambda$CDM model. The parameters and priors are summarised in table~\ref{tab:inference_priors}\footnote{Note that the prior on PSF leakage parameters in \cite{gohUNIONS3500WeakLensing2026} is not used in the harmonic space analysis (see Appendix~\ref{app:PSF_impact}).}.
 
-\begin{table}
+\begin{wraptable}{l}{0.5\textwidth}
 	\centering
 
 	\caption{Sampled cosmological and nuisance parameters with their adopted priors. Uniform and Gaussian priors are listed in the table, with CMB-specific ranges indicated where relevant.}
@@ -327,7 +325,7 @@ Our priors follow the Hybrid setup in \cite{darkenergysurveyandkilo-degreesurvey
         $\beta_\mathrm{PSF}$ (non-leakage corrected)& $\mathcal N(0.798, 0.1150)$\\
 		\hline
 	\end{tabularx}
-\end{table}
+\end{wraptable}
 
 %In addition, we impose a prior on the baryon energy density parameter $\omega_{\rm b}$ derived from Big Bang nucleosynthesis (BBN) constraints \autocite{cookeOnePercentDetermination2018, schonebergBAO+BBNRevisitedGrowing2022, schoneberg2024BBNBaryon2024}. Since the optical depth of reionisation $\tau$ is not constrained in weak lensing analyses, we fix it to $\tau=0.0544$. We also assume a flat Universe and one massive neutrino species, with effective relativistic degrees of freedom $N_\mathrm{eff} = 3.046$ and $m_\nu = 0.06$eV. In addition, we sample nuisance parameters to marginalise over astrophysical systematics, described previously (Sects.~\ref{sec:intrinsic_alignment} and \ref{sec:cs_power_spectrum}, and various biases discussed in this section). Table~\ref{tab:inference_priors} lists the priors for the full set of cosmological and nuisance parameters that we sample in our analysis. The following subsections describe the choice of priors for nuisance parameters, detail how we account for various systematic biases and validate the power spectrum measurement and covariance estimate.
 
@@ -347,6 +345,18 @@ Due to our non-tomographic measurement, we cannot efficiently break the degenera
 \label{sec:PSF}
 %
 Point spread function (PSF) systematics arise due to PSF mismodelling or when anisotropic PSF shapes leak into the measured shape of galaxies. These two effects can lead to both additive and multiplicative biases of the shear. The multiplicative bias is calibrated using \texttt{MetaCalibration} and image simulations \autocite{hervaspetersUNIONSWeakLensing2026}. The additive bias can be estimated using galaxy-PSF correlation functions \autocite{guerriniGalaxyPointSpread2025}. The use of correlation functions in configuration space, as presented in \cite{gohUNIONS3500WeakLensing2026}, has enabled the modelling of the PSF systematic effects and their incorporation in the inference pipeline. In Appendix~\ref{app:PSF_impact}, we check that the impact of PSF systematic effects on the power spectrum is small enough to be neglected in the modelling of the power spectrum and only rely on the catalogue-level calibration detailed in \cite{hervas-petersUNIONS3500WeakLensing2026}. Section~\ref{sec:robustness_modelling_psf} checks the sensitivity of the results to the leakage calibration. 
+
+Note that the \gls*{2pcf} is more impacted by \gls*{psf} systematic effects and requires a different approach. To mitigate systematic effects from PSF mismodelling in configuration space, we employ two safeguards: scale cuts to exclude scales strongly polluted by \gls*{psf} systematic effects and a joint fit of the observed correlation function signal with the $\tau$ statistics introduced in Chapt.~\ref{ch:galaxy-PSF correlations}. Specifically, we sample $\alpha$ and $\beta$ as nuisance parameters and compute the theoretical $\tau$ statistics according to Eq.~\eqref{eq:tau}, given the $\rho(\theta)$'s estimated from the data. For practical reasons and because of the degeneracy between $\alpha$ and $\eta$, we set $\eta=0$ in the inference. This would require only the computation of $\tau_0(\theta)$ and $\tau_2(\theta)$, where we only consider the $\tau_+$ signal. The $\tau$ statistic likelihood is thus calculated as
+\begin{equation}
+    \chi^2_{\tau_{0,2}} = [\tau_{0,2,\mathrm{d}}(\theta)\,-\,\tau_{0,2,\mathrm{t}}(\theta)]^{\mathrm{T}}\mathbf{C}_{\tau}^{-1}[\tau_{0,2,\mathrm{d}}(\theta)\,-\,\tau_{0,2,\mathrm{t}}(\theta)]\,,
+\end{equation}
+where the subscripts `d' and `t' denote the data and theory vectors respectively. $\mathbf{C}_{\tau}$ is a semi-analytical covariance, presented computed following \cite{guerriniGalaxyPointSpread2025}. Cross-correlations between the shear-shear 2PCF and the $\tau$ statistics are neglected for simplicity. We include the PSF systematic contribution as an additive bias to the cosmological signal, by calculating the theoretical $\xi_\pm^{\mathrm{sys}}$ following Eq. \eqref{eq:xi_sys}, given the sampled values of $\alpha$ and $\beta$ and applying $\eta=0$. The total log-likelihood being minimised is thus
+%
+\begin{equation}
+\chi^2_{\mathrm{tot}}=\chi^2_{\xi_\pm^{\mathrm{obs}}}+\chi^2_{\tau_{0,2,+}}\,.
+\end{equation}
+%
+This joint fit accounts for the additive leakage bias and marginalises over PSF systematic uncertainty. Other Stage III surveys marginalised on \gls*{psf} leakage parameters \cite[see for example][]{liliHyperSuprimeCamYear2023,zhangGeneralFrameworkRemoving2023}. In our knowledge, fitting the $\tau$-statistics jointly with the \gls*{2pcf} is an original contribution of this release.
 
 %\begin{table}
 %\centering
@@ -434,7 +444,7 @@ This section presents the main result of the paper, explores the robustness to m
 \subsection{Fiducial analysis}
 \label{sec:fiducial_analysis}
 %
-In this section, we present our constraints on $\Lambda$CDM assuming our fiducial model presented in Sects.~\ref{sec:methods} and~\ref{sec:inference}. In this fiducial setup, PSF-leakage-corrected ellipticities are used to reduce PSF systematics. We use NLA for intrinsic alignments without redshift dependence ($\eta_\mathrm{IA} = 0$). The scale cuts $\ell_{\rm min}=300$ and $\ell_\mathrm{max} = 1600$ are derived from Sect.~\ref{sec:scale_cut}, informed by $B$-mode analysis in Sect.~\ref{sec:B_modes} and \cite{daleyUNIONS3500WeakLensing2026}. These cuts correspond to $k_{\rm max} \approx 2.6 h \, {\rm Mpc}^{-1}$. The object-wise PSF leakage-corrected ellipticities are used to reduce PSF systematics contributions. The sampled parameters and their priors are summarised in Table 2 of \cite{gohUNIONS3500WeakLensing2026}. Figure~\ref{fig:cl_vs_xi} shows constraints obtained from this work, which are compared to the configuration-space constraints from \cite{gohUNIONS3500WeakLensing2026}. Constraints from \textit{Planck} are shown in pink.
+In this section, we present our constraints on $\Lambda$CDM assuming our fiducial model presented in Sects.~\ref{sec:methods} and~\ref{sec:inference}. In this fiducial setup, PSF-leakage-corrected ellipticities are used to reduce PSF systematics. We use NLA for intrinsic alignments without redshift dependence ($\eta_\mathrm{IA} = 0$). The scale cuts $\ell_{\rm min}=300$ and $\ell_\mathrm{max} = 1600$ are derived from Sect.~\ref{sec:scale_cut}, informed by $B$-mode analysis in Sect.~\ref{sec:B_modes} and \cite{daleyUNIONS3500WeakLensing2026}. These cuts correspond to $k_{\rm max} \approx 2.6 h \, {\rm Mpc}^{-1}$. The object-wise PSF leakage-corrected ellipticities are used to reduce PSF systematics contributions. The sampled parameters and their priors are summarised in Table~\ref{tab:inference_priors}. Figure~\ref{fig:cl_vs_xi} shows constraints obtained from this work, which are compared to the configuration-space constraints from \cite{gohUNIONS3500WeakLensing2026}. Constraints from \textit{Planck} are shown in pink.
 
 
 Using the non-tomographic cosmic shear power spectrum, we find
@@ -447,7 +457,7 @@ Using the non-tomographic cosmic shear power spectrum, we find
 %
 where we report the maximum a posteriori and 68 per cent confidence intervals of the posterior computed using \texttt{getdist} \autocite{lewisGetDistPythonPackage2025}. The corresponding theoretical shear power spectrum is shown in Fig.~\ref{fig:data_vector_and_best_fit} as a red solid line. The agreement of the data is good with a $\chi^2 = 8.1$, corresponding to a PTE of $0.76$ with respect to \texttt{GLASS} mocks (see Fig.~\ref{fig:chi2_glass_mock}). Our constraints are consistent with \textit{Planck} at the $0.79\, \sigma$ level, as shown in Fig.~\ref{fig:cl_vs_xi}. The constraints on $S_8$ are consistent with the configuration space analysis \autocite{gohUNIONS3500WeakLensing2026} at the $0.60 \, \sigma$ level, assuming independent error bars. The consistency between the two analyses, accounting for the correlation between the statistics, is discussed in Sect.~\ref{sec:consistency}.
 
-The 1D marginal constraints are also shown in Fig.~\ref{fig:whisker_plot} along with constraints for variations of the analysis further developed in Sect.~\ref{sec:robustness_modelling} and comparisons to other experiments discussed below. Appendix~\ref{app:additional_results} shows the full posterior for our fiducial setup in Figure~\ref{fig:full_posterior}, summarises results and metrics in Table~\ref{tab:metrics} and provides additional discussion on the obtained constraints. The choice of estimator to report the point estimate is discussed in Appendix~\ref{app:point_estimate}.
+The 1D marginal constraints are also shown in Fig.~\ref{fig:whisker_plot} along with constraints for variations of the analysis further developed in Sect.~\ref{sec:robustness_modelling} and comparisons to other experiments discussed below. Appendix~\ref{app:additional_results} shows the full posterior for our fiducial setup in Figure~\ref{fig:full_posterior}, summarises results and metrics in Table~\ref{tab:metrics} and provides additional discussion on the obtained constraints. The choice of estimator to report the point estimate is discussed in Appendix~\ref{app:point_estimate}. In addition, we provide the 1D marginal constraints of the various robustness tests performed in \cite{gohUNIONS3500WeakLensing2026} in Fig.~\ref{fig:whisker_plot_config_space}. We particularly highlight the lower $S_8$ value obtained when neglecting intrinsic alignments, inline with the conclusion drawn in Sect.~\ref{sec:comparison_weak_lensing_survey}. We attach the associated results and metrics in Table~\ref{tab:best_fit_chi_config_space}. The consistency between configuration and harmonic space results is discussed in Sect.~\ref{sec:consistency}.
 
 \begin{figure*}
     \centering
@@ -456,6 +466,12 @@ The 1D marginal constraints are also shown in Fig.~\ref{fig:whisker_plot} along 
     \label{fig:whisker_plot}
 \end{figure*}
 %
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth]{figures/chap5/S8_whisker_plot.pdf}
+    \caption{Whisker plot of the best-fit $S_8$, $\sigma_8$, and $\Omega_{\rm m}$ parameters, along with their 68\% confidence interval (CI), for the various observables (orange for configuration space and blue for harmonic space as presented in \cite{guerriniUNIONS3500WeakLensing2026}, comparison with external surveys (written in pink for \textit{Planck} and black for the rest of the weak lensing surveys), and changes in analysis setup (in green). For $S_8$ and $\Omega_{\rm m}$, we report the 2D marginalised mode as the best-fit value, and the 1D marginalised mode for $\sigma_8$, except in the case of the DES Y6 results, where we directly quote the marginalised mean as reported in \cite{descollaborationDarkEnergySurvey2026}. The vertical orange bands denote the fiducial 68\% CI of the fiducial result. We also quote the tension in $S_8$ between the fiducial and the various analysis setups, in units of $\sigma$. }
+    \label{fig:whisker_plot_config_space}
+\end{figure*}
 
 
 \subsection{Robustness to modelling choices}

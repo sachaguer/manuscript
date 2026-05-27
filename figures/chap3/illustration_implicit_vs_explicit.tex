@@ -1,33 +1,3 @@
-% ---------------------------------------------------------------
-% tikz import
-% ---------------------------------------------------------------
-\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds, calc, decorations.pathreplacing}
-
-% ---------------------------------------------------------------
-% Style definitions
-% ---------------------------------------------------------------
-\tikzset{
-  % Main data / parameter nodes
-  mainnode/.style={
-    circle, draw, thick, fill=white,
-    minimum size=0.7cm, inner sep=2pt, font=\small
-  },
-  % Small internal graph nodes inside the simulator box
-  simnode/.style={
-    circle, draw, fill=gray!30,
-    minimum size=0.22cm, inner sep=0pt
-  },
-  % Black-box node (filled black circle)
-  bbnode/.style={
-    circle, draw, fill=gray!30,
-    minimum size=0.22cm, inner sep=0pt
-  },
-  % Arrow style
-  arr/.style={-{Stealth[length=6pt]}, thick},
-  % Section title style
-  sectitle/.style={font=\bfseries\small, align=center},
-}
-
 \begin{tikzpicture}[node distance=0.55cm and 0.4cm]
 
 % ================================================================

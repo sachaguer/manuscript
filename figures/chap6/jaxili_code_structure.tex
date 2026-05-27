@@ -1,0 +1,38 @@
+\begin{tikzpicture}[node distance=0.55cm and 0.4cm]
+
+% --- Trainer module box centred on the figure ---
+\node[draw, rounded corners=6pt, minimum width=3.5cm, minimum height=2.5cm, fill=gray!8] (trainerbox) {};
+\node[font=\bfseries\small, anchor=north] at (trainerbox.north) {Trainer module};
+\node[font=\itshape\small, anchor=south] at (trainerbox.south) {\begin{tabular}{c}Loss function \\\\[-5mm] optimization loop \\\\[-5mm] ...\end{tabular}};
+
+% A dataloader box to the top left of the trainer box
+\node[draw, rounded corners=6pt, minimum width=2.5cm, minimum height=0.7cm, fill=gray!8] (dataloaderbox) at ($(trainerbox.north)+(-2.5cm,1.5cm)$) {};
+\node[font=\bfseries\small, anchor=north] at (dataloaderbox.north) {Dataloader};
+
+% A NDENetwork box to the top right of the trainer box
+\node[draw, rounded corners=6pt, minimum width=2.5cm, minimum height=0.7cm, fill=gray!8] (ndenetworkbox) at ($(trainerbox.north)+(2.5cm,1.5cm)$) {};
+\node[font=\bfseries\small, anchor=north] at (ndenetworkbox.north) {NDENetwork};
+
+% Arrows from dataloader and NDENetwork to trainer
+\draw[->, thick] (dataloaderbox) -- (trainerbox);
+\draw[->, thick] (ndenetworkbox) -- (trainerbox);
+
+% --- embedding the created box into a larger box ---
+\begin{scope}[on background layer]
+    \node[draw, dotted, thick, rounded corners=8pt,
+    fit=(trainerbox) (dataloaderbox) (ndenetworkbox),
+    inner sep=10pt,
+    label={[sectitle]below right:NPE/NLE}] (mainbox) {};
+\end{scope}
+
+% --- Write the inputs ---
+\node[ellipse, draw] (training_set) at ($(dataloaderbox.west)+(-3.0cm,0)$) {$\{\bs{\theta}_i, \bs{x}_i\}_{i \in [1, N]}$};
+\draw[->, thick] (training_set) -- (dataloaderbox);
+
+% --- Write the hyperparameters ---
+\node[ellipse, draw] (training_hyperparams) at ($(dataloaderbox.north)+(-2.0cm,2.5cm)$) {Training hyperparameters};
+\draw[->, thick] (training_hyperparams) -- ($(trainerbox.north)+(0cm,1.0cm)$) -- (trainerbox.north);
+
+\node[ellipse, draw] (model_hyperparams) at ($(ndenetworkbox.north)+(0cm,2.5cm)$) {Model hyperparameters};
+\draw[->, thick] (model_hyperparams) -- (ndenetworkbox.north);
+\end{tikzpicture}

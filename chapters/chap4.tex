@@ -967,7 +967,7 @@ A last use of this methodology is, potentially, to inform the scale cuts for the
 }
 
 \btt{
-For context, the $B$-mode investigation has rapidly shown that the transformation of the ellipticities from the \gls*{fov} coordinate system to the world coordinate system create distorsions that can generate $B$-modes. We refer to this as \emph{camera shear}. The camera shear is a spin-2 field that can be computed from the astrometric solution and the \gls{wcs} information. Camera distorsions are known from previous weak lensing analyses but this is, in our knowledge, the first time that this effect creates significant biases on the observations. In particular, it was shown that, in the case of a non-negligible camera shear, additive and multiplicative bias mix
+For context, the $B$-mode investigation has rapidly shown that the transformation of the ellipticities from the \gls*{fov} coordinate system to the world coordinate system create distorsions that can generate $B$-modes. We refer to this as \emph{camera shear}. The camera shear is a spin-2 field that can be computed from the astrometric solution and the \gls{wcs} information. It corresponds to the distortion you must apply to a square pixel to map it on the sky. Camera distorsions are known from previous weak lensing analyses but this is, in our knowledge, the first time that this effect creates significant biases on the observations. In particular, it was shown that, in the case of a non-negligible camera shear, additive and multiplicative bias mix following
 %
 \begin{align}
     c^{\rm eff}_{\rm det} &= c_{\rm det} + m_{\rm det} 0_{\rm det},\nonumber\\
@@ -999,4 +999,39 @@ The computation of $\rho$/$\tau$-statistics is done in world coordinates. We com
     e^{\rm PSF, sys} = \alpha \, \ep + \beta \, \delta \ep + \eta \,\delta \Tp + m_{\rm det} \, \frac{ \partial}{\partial m_{\rm det}}\left[ m_{\rm det} 0_{\rm det}\right] |_{m_{\rm det} = 0}.
 \end{equation}
 %
+Figure~\ref{fig:tau_stats_euclid} shows the $\tau$-statistics obtained in the subset of \textit{Euclid} DR1 together with the best fit model. The constraints on the error model parameters are shown on the right panel of the figure before and after an empirical correction is applied. The empirical correction is done at the level of the \gls*{fov} after fitting for the pattern of the additive bias in the detector frame. We note that the model provides a good fit with a $\chi^2$ value of xxx for xxx degrees of freedom in the uncorrected case and a $\chi^2$ value of xxx for xxx degrees of freedom in the corrected case.  We can highlight the notable effect of the empirical correction effectively bringing the $\tau$-statistics closer to zero and hence reducing the amplitude of the error model parameters. Quantitatively, the amplitude of the $\alpha$, $\beta$, and $\eta$ parameters are sensible with a leakage of a few percent and a $\beta$ value of order one before correction. The expected value for the multiplicative bias however seems large compared to what we expect from prospect studies on \texttt{LensMC} \autocite{congedoEuclidPreparationLIII2024}.
+}
+
+\btt{
+The results shown here are part of an ongoing investigation and there remains caveat in the analysis. The main issue currently is the stability of the fit of the $\tau$-statistics. The main source of instability is the covariance. $\rho$- and $\tau$-statistics are highly correlated which makes the covariance ill-conditioned. The covariance is here estimated with jackknife resampling which makes it noisy. The semi-analytical covariance introduced in Sect.~\ref{seq: analytical covariance} could be useful but does not include the camera shear contribution and currently does not match the jackknife estimation for unknown reasons. Going forward, I will generate \texttt{GLASS} mocks to estimate the covariance and cross-check the results.In addition, the analysis is very sensitive to the coordinate system in which the $\rho$- and $\tau$-statistics are computed. Figure~\ref{fig:tau_stats_euclid} shows results obtained with star/\gls*{psf} quantities and galaxy shapes in world coordinates. The fit significantly worsens in the detector frame and we currently do not understand the origin of this sensitivity. There are hints that a linear model is not a good error model in the detector frame but more investigation needs to be made. This preliminary analysis shows that working with new data brings us back to square one as new effects need to be understood and modelled. As for me, it is of importance to carefuly cross-check the results to build a consistent story between estimators of \gls*{psf} systematic effects.
+}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\textwidth]{figures/chap4/tau_stats_best_fit_w_camera_shear.png}
+    \includegraphics[width=0.49\textwidth]{figures/chap4/contour_plot_with_camera_shear_corrected_old.png}
+    \caption{\textit{Left Panel}: $\tau$-statistics obtained in the subset of \textit{Euclid} DR1 together with the best fit model including the camera shear contribution. \textit{Right Panel}: Constraints on the error model parameters before and after an empirical correction is applied. The contours are shown at the 68\% and 95\% confidence levels. \SG{Remake the plot so they look nicer and match the style of the mansucript.}}
+    \label{fig:tau_stats_euclid}
+\end{figure}
+
+\btt{
+The analysis of the galaxy-\gls*{psf} correlations allows us to estimate the additive bias to the \gls*{2pcf} but can also be propagated to \gls*{cosebis}, the main two-point statistic used in the \textit{Euclid} cosmological analysis. Figure~\ref{fig:xi_additive_bias_euclid} shows the predicted additive bias on the \gls*{2pcf} and Fig.~\ref{fig:cosebis_additive_bias_euclid} on the \gls*{cosebis} before applying the empirical correction.
+}
+
+\begin{wrapfigure}{l}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap4/rho_stats_contributions_non_corrected.png}
+    \caption{Contribution of the different $\rho$-statistics to the additive bias on the \gls*{2pcf} before applying the empirical correction.}
+    \label{fig:xi_additive_bias_euclid}
+\end{wrapfigure}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap4/rho_stats_cosebis_contributions_non_corrected.png}
+    \caption{Contribution of the different $\rho$-statistics to the additive bias on the \gls*{cosebis} before applying the empirical correction.}
+    \label{fig:cosebis_additive_bias_euclid}
+\end{wrapfigure}
+
+\btt{
+This work illustrates how this method is being deployed in \textit{Euclid} for the final data quality assessment but more generally to explore and better understand the caveats in the current data obtained after the \gls*{sgs} processing.
 }

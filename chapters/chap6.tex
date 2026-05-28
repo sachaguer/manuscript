@@ -126,7 +126,7 @@ The forward modelling pipeline presented here is operational as it is. The work 
 \begin{figure}
     \centering
     \input{figures/chap6/jaxili_code_structure.tex}
-    \caption{Illustration of the structure of the \texttt{JaxILI} code to train a \gls*{nde} model.}
+    \caption{Illustration of the structure of the \texttt{JaxILI} code to train a \gls*{nde} model. Boxes represent objects of the code. Ellipses represent the input and output in \texttt{JaxILI}.}
     \label{fig:jaxili_structure}
 \end{figure}
 
@@ -184,7 +184,16 @@ While \texttt{JaxILI} has not been applied to weak lensing cosmology data yet, t
 
 \subsubsection{Mock generation for \textit{Euclid}}
 
-\SG{Ask Romain to remind me the task he was trying to solve}
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/chap6/photometric_redshift_jaxili.png}
+    \caption{Redshift distribution obtained by sampling the photometric redshifts with the \gls*{nf} trained with \texttt{JaxILI} (solid line) compared to the distribution obtained from the ground segment pipeline (dashed line). Credits: Romain Paviot.}
+    \label{fig:photometric_redshift_jaxili}
+\end{wrapfigure}
+
+At some stage of the analysis of the first year of \textit{Euclid} data, being able to provide mock simulations of the data on subset of the DR1 area was necessary to test the analysis pipelines. One bottleneck of the process was the computation time of the photometric redshift estimation pipeline. \texttt{JaxILI} was used to accelerate this process by training a \gls*{nf} to learn the mapping between the galaxy fluxes to the photometric redshift distribution estimated from the ground segment pipeline.
+
+Let $F$ denote the noiseless fluxes of the objects in the Flagship simulation \autocite{castanderEuclidFlagshipGalaxy2025} and $z$ their true redshifts. Let $\hat{z}$ denote the photometric redshift distribution estimated from the ground segment pipeline. The learned distribution by the \gls*{nf} is $p(\hat{z} \, | F, z)$, such that we can sample from the distribution of photometric redshifts accounting for the noise and bias in the ground segment pipeline. Figure~\ref{fig:photometric_redshift_jaxili} shows the obtained redshift distribution after sampling the individual redshifts and we find a good agreement with the distribution obtained from the ground segment pipeline and accurately captures the degeneracies. In spirit, this work is lighter version of \texttt{popcosmos} \autocite{alsingPopcosmosComprehensivePicture2024a} that aim to emulate a wider range of galaxy properties with \gls*{nde} based on a diffusion model to produce realistic galaxy catalogs for the analysis of cosmological data. This work lead by Romain Paviot is a nice application of \texttt{JaxILI} and shows its transversality.
 
 \subsubsection{Study of the impact of baryonic feedback}
 
@@ -194,7 +203,7 @@ As has been discussed throughout the thesis, baryonic feedback is one of the mai
 
 \subsubsection{21-cm cosmology}
 
-Cosmology with radio observations will reach its next-level in the coming decades as the \gls{ska} starts collecting data. The wealth of data collected will probe the epoch of reionisation and provide complementary constraints to the \gls*{cmb} and the \gls*{lss} probes. Similarly to weak lensing, standard analysis will focus on two-point statistics, but the non-Gaussianity of the density field at late time is expected to contribute to non-Gaussianitied in the brightness temperature fluctuations map. \autocite{gorbatchevetal} provide first prospects on the performance of the wavelet $\ell_1$-norm to constrain cosmology from the brightness temperature maps harvesting the efficiency of \texttt{GLASS} lognormal simulations and the synergy with the \gls*{ili} methodology embedded within \texttt{JaxILI}. They show that the wavelet $\ell_1$-norm provides three times tighter constraints than two-point statistics and is robust to systematic effects. 
+Cosmology with radio observations will reach its next-level in the coming decades as the \gls{ska} starts collecting data. The wealth of data collected will probe the epoch of reionisation and provide complementary constraints to the \gls*{cmb} and the \gls*{lss} probes. Similarly to weak lensing, standard analysis will focus on two-point statistics, but the non-Gaussianity of the density field at late time is expected to contribute to non-Gaussianitied in the brightness temperature fluctuations map. \autocite{gorbatchevPowerSpectrumUnveil2026} provide first prospects on the performance of the wavelet $\ell_1$-norm to constrain cosmology from the brightness temperature maps harvesting the efficiency of \texttt{GLASS} lognormal simulations and the synergy with the \gls*{ili} methodology embedded within \texttt{JaxILI}. They show that the wavelet $\ell_1$-norm provides three times tighter constraints than two-point statistics and is robust to systematic effects. 
 
 \SG{To check with a more careful read of Pauline's paper}
 

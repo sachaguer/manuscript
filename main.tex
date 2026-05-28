@@ -260,14 +260,14 @@ Devant un jury composé de : %(indiquer le jury complet)
 				\textsc{Alan Heavens} & Professeur, Imperial College London  & Rapporteur \\
 				\textsc{Martin Crocce}  & Directeur de recherche, ICE-ISIC &Rapporteur \\
 				\textsc{Nabila Aghanim}  & Directrice de recherche, CNRS, Université Paris-Saclay &Examinatrice\\
-                \textsc{Judit Prat}  & Chercheuse, Niels Bohr Institute &Examinatrice\\
+        \textsc{Judit Prat}  & Chercheuse, Niels Bohr Institute &Examinatrice\\
 				\textsc{Cécile Roucelle}  &Maîtresse de conférence-HDR, Université Paris Cité  &Examinatrice \\
 				\textsc{Martin Kilbinger}  &Directeur de Recherche, CEA &Directeur de thèse \\
 			\end{tabular}\\[1cm]
 		\end{center}
 
-	\newpage %page de garde vide
-	\thispagestyle{empty} %page de garde vide
+	%\newpage %page de garde vide
+	%\thispagestyle{empty} %page de garde vide
 	\end{titlepage}
 
 %\renewcommand{\chaptermark}[1]{\markboth{\textsc{#1}}{}}
@@ -275,6 +275,15 @@ Devant un jury composé de : %(indiquer le jury complet)
 
 
 \frontmatter % numérote les pages en chiffres romains jusqu'a la commande mainmatter
+%----------------------------------------------------------------------------------------
+%	QUOTATION PAGE ou DEDICACE
+%----------------------------------------------------------------------------------------
+\vspace*{0.2\textheight}
+
+\hfill 
+\emph{A xxx}
+
+%----------------------------------------------------------------------------------------
 
 %----------------------------------------------------------------------------------------
 %	RESUME ET ABSTRACT PAGE
@@ -282,17 +291,6 @@ Devant un jury composé de : %(indiquer le jury complet)
 \input{auxilliaires/resume} %résumé en francais
 \input{auxilliaires/resume_etendu} %résumé étendu en français
 %\input{auxilliaires/astract} %résumé en anglais
-
-%----------------------------------------------------------------------------------------
-%	QUOTATION PAGE ou DEDICACE
-%----------------------------------------------------------------------------------------
-\clearpage
-\vspace*{0.2\textheight}
-
-\hfill 
-\emph{A xxx}
-
-%----------------------------------------------------------------------------------------
 
 
 %----------------------------------------------------------------------------------------

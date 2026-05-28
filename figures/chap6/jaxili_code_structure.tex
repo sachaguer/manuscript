@@ -35,4 +35,14 @@
 
 \node[ellipse, draw] (model_hyperparams) at ($(ndenetworkbox.north)+(0cm,2.5cm)$) {Model hyperparameters};
 \draw[->, thick] (model_hyperparams) -- (ndenetworkbox.north);
+
+% --- Output a neural posterior object ---
+\node[draw, rounded corners=6pt, minimum width=3cm, minimum height=0.7cm, fill=gray!8] (posteriorbox) at ($(trainerbox.south)+(0cm,-1.5cm)$) {};
+\node[font=\bfseries\small, anchor=north] at (posteriorbox.north) {NeuralPosterior};
+
+\draw[->, thick] (trainerbox) -- (posteriorbox);
+
+% --- sample from the posterior ---
+\node[ellipse, draw] (posterior_samples) at ($(posteriorbox.south)+(0cm,-1.5cm)$) {Posterior samples};
+\draw[->, thick] (posteriorbox) -- (posterior_samples);
 \end{tikzpicture}

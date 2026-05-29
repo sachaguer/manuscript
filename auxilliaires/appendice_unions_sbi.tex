@@ -1,0 +1,12 @@
+\chapter{\gls*{ili} on \gls*{des} data vectors}
+\label{app:unions_sbi}
+
+This appendix presents results obtained using the \gls*{des}-like mock data vectors\footnote{\nolinkurl{https://github.com/mgatti29/LFI_desy3/tree/main/data}} produced for the \gls*{ili} analysis in \cite{jeffreyDarkEnergySurvey2025}. Figure~\ref{fig:compression_output_des} shows the results of the compression step with a multilayer perceptron on the left panel and a \gls*{mse} loss on $S_8$ and $\Omega_m$. The right panel shows the constraints obtained with the \gls*{nde} pipeline. We find perfectly consistent results between \gls*{npe} and \gls*{nle}. The difference in constraining power is driven by the different prior used in both analysis. \gls*{nle} relies on a flat prior on the cosmological parameters, while \gls*{npe} relies on the sampling distribution of the GowerStreet simulations, which is shown in cyan in the right panel of Figure~\ref{fig:compression_output_des}. The constraining power obtained is consistent with the reported error bars in \cite{jeffreyDarkEnergySurvey2025} offering another validation of \texttt{JaxILI}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\linewidth]{figures/chap6/compression_output_des.png}
+    \includegraphics[width=0.49\linewidth]{figures/chap6/pseudo_cell_constraint_nle_des.png}
+    \caption{Results of the compression step with a \gls*{cnn} on \gls*{des}-like mock data vectors. Figure from Matthis Maupas' internship report.}
+    \label{fig:compression_output_des}
+\end{figure}

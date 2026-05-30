@@ -136,6 +136,21 @@ To make the interface more user-friendly, some models are already implemented. I
 
 \subsection{Validation on toy models}
 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\linewidth]{figures/chap6/jaxili_vs_sbi_two_moons.pdf}
+    \includegraphics[width=0.49\linewidth]{figures/chap6/jaxili_npe_nle_two_moons.pdf}
+    \caption{\textit{Left panel}: Posteriors obtained using \gls*{npe} obtained with \texttt{JaxILI} (green contours) and \texttt{sbi} (orange contours). Reference samples are obtained from explicit sampling methods. \textit{Right panel}: Posteriors obtained with \texttt{JaxILI} using \gls*{npe} (green contours) and \gls*{nle} (purple contours).}
+    \label{fig:jaxili_two_moons}
+\end{figure}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/chap6/jaxili_npe_tarp_coverage_two_moons.pdf}
+    \caption{Coverage plot obtained on the two moons task to validate the \gls*{nde} trained with \gls*{npe} on \texttt{JaxILI}.}
+    \label{fig:jaxili_tarp_two_moons}
+\end{wrapfigure}
+
 In this section, we perform a validation of the \gls*{ili} pipeline embedded within \texttt{JaxILI}. This is performed by running the inference on toy models with \texttt{JaxILI} and \texttt{sbi} to check they give comparable results. We show the performance of the  code for the standard benchmark task `two moons' and for a cosmological toy model based on \gls{bbks} cosmology \autocite{} where we can also compare \gls*{ili} constraints with field-level inference constraints. This second task also explored the performance of the code for the compression step detailed in Sect.~\ref{sec:data_compression}.
 
 \subsubsection{Two moons}
@@ -156,7 +171,12 @@ The distribution samples two-dimensional observations given a two-dimensional pa
 %
 where $\alpha \sim \mathcal{U}(-\pi/2, \pi/2)$ and $r \sim \mathcal{N}(0.1, 0.01^2)$. The prior used on the parameters is flat: $\omega_{1/2} \sim \mathcal{U}(-1, 1)$. Effectively, the posterior is a circle centred on $(-0.25, 0)$ and the parameters are going to cut the circle in two halves and miscenter it.
 
-\SG{Add figures and comment on the results}
+Figure~\ref{fig:jaxili_two_moons} shows the obtained posterior constraints with \texttt{JaxILI} on this benchmark task. It is compared to reference samples obtained from the \texttt{sbibm} package\footnote{\nolinkurl{https://github.com/sbi-benchmark/sbibm}} accompanying \cite{lueckmannBenchmarkingSimulationBasedInference2021}. We rely on the \gls*{maf} architecture as the \gls{nde}. The left panel presents a comparison of \texttt{JaxILI} and \texttt{sbi} for the \gls*{npe} method. Both software provide similar posteriors. The difference is due to the stochasticity of the training process. The difference would be reduce by an ensemble strategy averaging over several training runs. Note that by construction, given that the \gls*{nf} transports a Gaussian to a target distribution, the distribution estimated by the \gls*{nde} must have a single high-likelihood connected region. Hence the trailing samples between the two moons. Despite this artifact, the model is capable to accurately capture the bimodality of the target posterior and its non-linear features to some extent. The right panel compares the obtained posteriors with \gls*{npe} and \gls*{nle} on \texttt{JaxILI}. One can see that the \gls*{nle} accurately captures only one of the moon. We highlight that this is not a failure of the \gls*{nde} training. The likelihood is correctly learned by the \gls*{nf} but sampling from a multimodal distribution is a difficult task for \gls*{mcmc} methods \autocite{latuszynskiMCMCMultimodalDistributions2025}. Thus \gls*{nle} inherits from the downsides of the \gls*{mcmc} sampling method used. Here, we use a single \gls*{nuts} sampler which is not designed to handle multimodal distributions and will get stuck in one of the mode. Alternative samplers finding and exploring the multiple modes such as \texttt{flowMC}\footnote{\nolinkurl{https://github.com/kazewong/flowMC}} can be embedded in \texttt{JaxILI} to mitigate this issue.
+
+Validation is obviously a key step of the \gls*{nde} training to ensure that the obtained constraints are neither bias nor overconfident/underconfident\footnote{Note that it is acceptable to be slightly underconfident as it means that the obtained constraints are conservative. But this has to be weighted with the expected constraints from explicit likelihood or two-point analysis.}. On Fig.~\ref{fig:jaxili_tarp_two_moons}, we show a coverage plot obtained with the \texttt{tarp} method \autocite{lemosSamplingBasedAccuracyTesting2023} for the \texttt{JaxILI} \gls*{npe} of the two moons. When the estimated posterior is correctly calibrated, the expected coverage should follow the identity line which is the case here. Deviations from the identity would indicate biases or over/underconfidence in the obtained constraints. \texttt{tarp} is embedded within \texttt{JaxILI} and future updates of the software will include more validation tests such as simulation-based calibration with rank statistics \autocite{taltsValidatingBayesianInference2018}. \SG{Maybe contraversial statement to be checked following} Note however that passing the coverage test does not mean that the learned or sampled posterior is the true one. It is possible that the model shows posteriors that are systematically biased but that the error on the parameters is artificially increase to provide the correct coverage. This is might not be a problem as we would provide conservative constraints but it would raise the question whether \gls*{ili} can be more constraining than the explicit likelihood case. This question has been explored in \cite{homerSimulationbasedInferenceHas2025} and further investigation will be necessary to understand the conditions under which \gls*{ili} can provide more constraining power than explicit likelihood methods.
+
+This test on the two moons example has been repeated on various benchmark experiments available within \texttt{sbibm} and was a crucial step to validate the implementation of the \gls*{nde}s and their training within \texttt{JaxILI}.
+
 
 \subsubsection{\gls*{bbks} cosmology}
 

@@ -4,7 +4,10 @@ rule all_chap6:
         "figures/chap6/kappa_pdf_comparison.pdf",
         "figures/chap6/kappa_pdf_residuals.pdf",
         "figures/chap6/power_spectrum_validation.pdf",
-        "figures/chap6/gowerstreet_ia_validation.pdf"
+        "figures/chap6/gowerstreet_ia_validation.pdf",
+        "figures/chap6/jaxili_vs_sbi_two_moons.pdf",
+        "figures/chap6/jaxili_npe_nle_two_moons.pdf",
+        "figures/chap6/jaxili_npe_tarp_coverage_two_moons.pdf"
     log:
         "logs/chap6/all.txt"
 
@@ -41,3 +44,11 @@ rule unions_forward_model_data_augmentation:
         "logs/chap6/unions_forward_model_data_augmentation.txt"
     script:
         "scripts/unions_forward_model_data_augmentation.py"
+
+rule jaxili_two_moons:
+    output:
+        "figures/chap6/jaxili_two_moons.pdf"
+    log:
+        "logs/chap6/jaxili_two_moons.txt"
+    script:
+        "scripts/jaxili_two_moons.py"

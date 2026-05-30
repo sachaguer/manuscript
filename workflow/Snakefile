@@ -40,7 +40,10 @@ rule all:
         "figures/chap4/ratio_errorbar_xi_sys.pdf",
         "figures/chap6/shear_map_full_sky_e1.pdf",
         "figures/chap6/kappa_pdf_comparison.pdf",
-        "figures/chap6/kappa_pdf_residuals.pdf"
+        "figures/chap6/kappa_pdf_residuals.pdf",
+        "figures/chap6/power_spectrum_validation.pdf",
+        "figures/chap6/gowerstreet_ia_validation.pdf",
+        "figures/chap6/jaxili_two_moons.pdf"
     log:
         "logs/all.txt"
 

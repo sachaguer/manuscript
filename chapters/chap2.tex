@@ -103,16 +103,16 @@ $\Sigma_{\rm crit}$ is the critical surface density, which depends on the geomet
 \psi(\bs{\theta}) = \frac{1}{\pi} \int d^2 \bs{\theta}' \, \kappa(\bs{\theta}') \ln |\bs{\theta} - \bs{\theta}'|.
 \end{equation}
 %
-The lensing potential is a fundamental quantity as it allows one to derive the geometrical distortions of background sources due to the presence of foreground mass distributions. In essence, the lensing potential projects the gravitational potential onto the image plane. It thus allows to compute the gravitational effects in the two-dimensional plane of the sky.
-
-\subsubsection{The amplification matrix}
-
 \begin{wrapfigure}{R}{0.5\textwidth}
     \centering
     \includegraphics[width=0.5\textwidth]{figures/chap2/shear_spin_two.pdf}
     \caption{Illustration of the spin-2 nature of the shear. The shear is left invariant by a rotation of 180 degrees.}
     \label{fig:shear_spin_two}
 \end{wrapfigure}
+%
+The lensing potential is a fundamental quantity as it allows one to derive the geometrical distortions of background sources due to the presence of foreground mass distributions. In essence, the lensing potential projects the gravitational potential onto the image plane. It thus allows to compute the gravitational effects in the two-dimensional plane of the sky.
+
+\subsubsection{The amplification matrix}
 
 Observed sources are not point\mk{-}like but have an intrinsic surface brightness profile $I^{\rm (s)}[\bs{\beta}]$. This profile is distorted as the different light bundles are deflected differentially by the foreground. The observed surface brightness of an object is thhus conserved, following Liouville's theorem and hence writes
 %
@@ -916,19 +916,19 @@ Recent cosmic shear analysis complemented the \gls*{nla} model with, e.g., scale
 
 The way baryonic feedback affects the matter density was discussed in Sect.~\ref{sec:non_linear_growth}. The reduced power in the matter density propagates to the angular power spectrum and \gls*{2pcf} of the shear field. Fig.~\ref{fig:c_ell_systematic} shows the impact of baryonic feedback on the angular power spectrum using \texttt{HMCode2020} with and without baryonic feedback \autocite{meadHmcode2020ImprovedModelling2021}. Because of the projection, the angular power spectrum amplitude can be affected on large scales as well. The amplitude of the impact and the range of $\ell$ affected not only depends on the baryonic feedback amplitude but also on the shape of the redshift distribution.
 
-Two methodologies are used to downplay the impact of baryonic feedback modelling uncertainty. On the one hand, scale cuts are derived to remove the scales where two fits to synthetic data vectors, including one polluted by baryonic feedback from hydrodynamical simulations, show significant bias on cosmological parameters \autocite{sanchez-cidDarkEnergySurvey2026}. On the other hand, nuisance parameters associated to baryonic feedback can be included in the cosmological inference to marginalise over the uncertainty in the modelling of baryonic feedback, e.g. the $T_{\rm AGN}$ parameter of \texttt{HMCode2020}. Conservative approach should exploit both strategies to ensure that the cosmological constraints are robust to the modelling uncertainty of baryonic feedback.
-
-\subsubsection{Higher-order statistics sensitivity to systematic effects}
-\label{sec:sys_higher_order_statistics}
-
-Previous sections mostly focused on the impact of the different systematic effects to the cosmic shear power spectrum, but it appears natural that higher-order statistics introduced in Sect.~\ref{sec: higher-order_statistics} will be affected by these systematic effects as well. However, the precise impact of these systematic effects on higher-order statistics remains to be understood. Efforts aiming towards that direction started very recently with studies of the impact of intrinsic alignment \autocite{harnois-derapsNonlinearInfusionIntrinsic2025} and of baryonic feedback \autocite{tersenov} on higher-order statistics data vectors. Higher-order statistics can also be affected by new systematic effects that are not relevant for two-point statistics, as is the case of source clustering \autocite{gattiDetectionSignificantImpact2024}. In particular, such statistics are likely to be sensitive to new type of systematic effects at the map level, such as depth variation, that have limited, but distinguishable, impact on two-point statistics analysis \autocite{wietersheim-kramstaKiDSSBISimulationbasedInference2025}.
-
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
     \includegraphics[width=\linewidth]{figures/chap2/c_ell_systematics.pdf}
     \caption{Impact of the main source of systematics on the cosmic shear power spectrum described in Sect.~\ref{sec:systematic_effects_weak_lensing}. The multiplicative bias creates scale-independent amplitude change in the spectrum. The intrinsic alignment contribution is negative and scale-dependent. Baryonic feedback decreases the power with stronger impact on the smallest scales. The curves are derived with \texttt{pyccl} \autocite{chisariCoreCosmologyLibrary2019}.}
     \label{fig:c_ell_systematic}
 \end{wrapfigure}
+
+Two methodologies are used to downplay the impact of baryonic feedback modelling uncertainty. On the one hand, scale cuts are derived to remove the scales where two fits to synthetic data vectors, including one polluted by baryonic feedback from hydrodynamical simulations, show significant bias on cosmological parameters \autocite{sanchez-cidDarkEnergySurvey2026}. On the other hand, nuisance parameters associated to baryonic feedback can be included in the cosmological inference to marginalise over the uncertainty in the modelling of baryonic feedback, e.g. the $T_{\rm AGN}$ parameter of \texttt{HMCode2020}. Conservative approach should exploit both strategies to ensure that the cosmological constraints are robust to the modelling uncertainty of baryonic feedback.
+
+\subsubsection{Higher-order statistics sensitivity to systematic effects}
+\label{sec:sys_higher_order_statistics}
+
+Previous sections mostly focused on the impact of the different systematic effects to the cosmic shear power spectrum, but it appears natural that higher-order statistics introduced in Sect.~\ref{sec: higher-order_statistics} will be affected by these systematic effects as well. However, the precise impact of these systematic effects on higher-order statistics remains to be understood. Efforts aiming towards that direction started very recently with studies of the impact of intrinsic alignment \autocite{harnois-derapsNonlinearInfusionIntrinsic2025} and of baryonic feedback \autocite{tersenov} on higher-order statistics data vectors. Higher-order statistics can also be affected by new systematic effects that are not relevant for two-point statistics, as is the case of source clustering \autocite{gattiDetectionSignificantImpact2024}. In particular, such statistics are likely to be sensitive to new type of systematic effects at the map level, such as depth variation, that have limited, but distinguishable, impact on two-point statistics analysis \autocite{wietersheim-kramstaKiDSSBISimulationbasedInference2025}.
 
 The exhaustive study of systematic effects on the whole zoology of higher-order statistics is challenging but necessary to gain trust in the cosmological constraints and to established the regime where the simulation- or theory-based modelling will fail respectively. In particular, as most of the statistics are modelled using simulation, the progress on these questions is tightly related to how accurately and efficiently we can include the different systematic effects in the simulations. As an example, infusing baryons at the level of the simulation box and/or convergence map level is more challenging than emulating the matter power spectrum. The success of the so-called baryonification approach \autocite{anbajaganeMaplevelBaryonificationEfficient2024,schneiderBaryonificationAlternativeHydrodynamical2025} to correctly model the impact of baryonic feedback and its uncertainty will be key to ensure robust cosmological constraints from higher-order statistics.
 
@@ -944,7 +944,7 @@ It appears that spurious signal can be generated by errors or systematic effects
 The work done in this thesis contributes to the validation of the data, including the mitigation and understanding of $B$-modes signatures in cosmic shear data. In particular, power spectra measurement presented in Chapt.~\ref{ch:UNIONS_cosmology} contributes to a comprehensive study of $B$-modes with \gls*{unions} data \autocite{daleyUNIONS3500WeakLensing2026}. In this work, we validate different weak lensing sample requiring the $B$-mode test to pass across the three $B$-mode estimators presented in Sect.~\ref{sec: two-point statistics}. We find significant $B$-modes on small and large scales whose origin is still under investigation. \cite{daleyUNIONS3500WeakLensing2026} motivated the fiducial masking and selection cuts for \gls*{unions} (see Sect.~\ref{sec: unions}) as only one sample passed all the null tests for given scale cuts. These $B$-mode motivated scale cuts are used in the first cosmological analysis of \gls*{unions} \autocite{gohUNIONS3500WeakLensing2026,guerriniUNIONS3500WeakLensing2026} presented in Chapt.~\ref{ch:UNIONS_cosmology}.
 
 \btt{
-In parallel, the \gls{fdqa} of the \textit{Euclid} data for the first data release nominally due October 2026 shows significant $B$-modes on a $500$ square degrees subset of the \gls{dr1} footprint. The origin of these $B$-modes is still under investigation. I take part to this research and will show in Sect.~\ref{} my contribution to this effort, tightly related to the impact of \gls*{psf} systematic effects on the observed two-point statistics.
+In parallel, the \gls{fdqa} of the \textit{Euclid} data for the first data release, nominally due on the summer 2027, showed significant $B$-modes on a $500$ square degrees subset of the \gls{dr1} footprint. The origin of these $B$-modes is still under investigation. I take part to this research and will show in Sect.~\ref{sec:psf_diagnostics_euclid} my contribution to this effort, tightly related to the impact of \gls*{psf} systematic effects on the observed two-point statistics.
 }
 
 

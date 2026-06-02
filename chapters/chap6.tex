@@ -149,7 +149,7 @@ To make the interface more user-friendly, some models are already implemented. I
     \label{fig:jaxili_tarp_two_moons}
 \end{wrapfigure}
 
-In this section, we perform a validation of the \gls*{ili} pipeline embedded within \texttt{JaxILI}. This is performed by running the inference on toy models with \texttt{JaxILI} and \texttt{sbi} to check they give comparable results. We show the performance of the  code for the standard benchmark task `two moons' and for a cosmological toy model based on \gls{bbks} cosmology \autocite{} where we can also compare \gls*{ili} constraints with field-level inference constraints. This second task also explored the performance of the code for the compression step detailed in Sect.~\ref{sec:data_compression}.
+In this section, we perform a validation of the \gls*{ili} pipeline embedded within \texttt{JaxILI}. This is performed by running the inference on toy models with \texttt{JaxILI} and \texttt{sbi} to check they give comparable results. We show the performance of the  code for the standard benchmark task `two moons' and for a cosmological toy model based on \gls{bbks} cosmology \autocite{bardeenStatisticsPeaksGaussian1986} where we can also compare \gls*{ili} constraints with field-level inference constraints. This second task also explored the performance of the code for the compression step detailed in Sect.~\ref{sec:data_compression}.
 
 \subsubsection{Two moons}
 
@@ -194,13 +194,24 @@ The overdensity field, $\delta(\bs{k})$, is then obtained applying the \gls*{bbk
 %
 with $D_1$ a fixed coefficient. The observation, $\bs{x}$, is obtained by adding Gaussian noise to each pixel whose standard deviation is not fixed in the field.
 
-\SG{Make figure and illustrates that}
+\SG{Potentially add a figure of the fields or ref to Florent's lecture}
+
+\begin{wrapfigure}{l}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap6/jaxili_bbks_contraints.pdf}
+    \caption{Posterior constraints on the cosmological parameters of the \gls*{bbks} toy model obtained with \texttt{JaxILI} and explicit likelihood methods. The explicit likelihood is sampled with HMC (xxx contours). The \gls*{ili} constraints are obtained with \gls*{npe} using a \gls*{mse} compression (xxx contours) or a \gls*{vmim} compression (xxx contours).}
+    \label{fig:jaxili_bbks_cosmology}
+\end{wrapfigure}
+
+The advantage of this toy model is that the likelihood is tractable, such that we can compare the obtained \gls*{ili} constraints with the ones obtained from explicit likelihood methods. We use \texttt{blackjax}\footnote{\nolinkurl{https://blackjax-devs.github.io/blackjax/index.html}} to sample from the posterior using \gls*{hmc} (see Sect.~\ref{sec:sampling_techniques}). To extract information from the $32 \times 32$ pixel fields, we rely on a small \gls*{cnn}. \gls*{cnn}s will be discussed firther in Sect.~\ref{sec:cnn-based analaysis}. Here it allows us compress the $32\times32$ data vector into a lower dimensional vector. Figure~\ref{fig:jaxili_bbks_cosmology} shows the obtained constraints on the cosmological parameters of the \gls*{bbks} toy model obtained with \texttt{JaxILI} and explicit likelihood methods. The \gls*{npe} constraints are obtained with two different compression strategies: a \gls*{mse} compression and a \gls*{vmim} compression (see Sect.~\ref{sec:data_compression}). The explicit likelihood constraints serve as a reference as the \gls*{nde} is expected to learn the same distribution. Using the \gls*{mse} compression, we find consistent constraints, yet not as tight as the explicit likelihood on $f_{\rm NL}$. This is expected as the \gls*{mse} compression is not optimal in general and it is likely that information is lost in that step. While the \gls*{vmim} compression is designed to be optimal theoretically, we find constraints that are weaker than the \gls*{mse} compression and are shifted with respect to the explicit likelihood constraints. This is likely due to the fact that the \gls*{vmim} compression is more challenging to train and some fine-tuning of the training hyperparameters is necessary to obtain better constraints. Our purpose here is to show the ability of \texttt{JaxILI} to perform \gls*{ili} with the different types of compressions and we leave the exploration of the performance for future work.
 
 \subsection{Applications of \texttt{JaxILI} in cosmology}
 
 While \texttt{JaxILI} has not been applied to weak lensing cosmology data yet, this is a tool that has been useful to my collaborators for various tasks in their work. This section aims to show some concrete applications.
 
 \subsubsection{Mock generation for \textit{Euclid}}
+
+At some stage of the analysis of the first year of \textit{Euclid} data, being able to provide mock simulations of the data on subset of the DR1 area was necessary to test the analysis pipelines. One bottleneck of the process was the computation time of the photometric redshift estimation pipeline. \texttt{JaxILI} was used to accelerate this process by training a \gls*{nf} to learn the mapping between the galaxy fluxes to the photometric redshift distribution estimated from the ground segment pipeline.
 
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
@@ -209,11 +220,15 @@ While \texttt{JaxILI} has not been applied to weak lensing cosmology data yet, t
     \label{fig:photometric_redshift_jaxili}
 \end{wrapfigure}
 
-At some stage of the analysis of the first year of \textit{Euclid} data, being able to provide mock simulations of the data on subset of the DR1 area was necessary to test the analysis pipelines. One bottleneck of the process was the computation time of the photometric redshift estimation pipeline. \texttt{JaxILI} was used to accelerate this process by training a \gls*{nf} to learn the mapping between the galaxy fluxes to the photometric redshift distribution estimated from the ground segment pipeline.
-
 Let $F$ denote the noiseless fluxes of the objects in the Flagship simulation \autocite{castanderEuclidFlagshipGalaxy2025} and $z$ their true redshifts. Let $\hat{z}$ denote the photometric redshift distribution estimated from the ground segment pipeline. The learned distribution by the \gls*{nf} is $p(\hat{z} \, | F, z)$, such that we can sample from the distribution of photometric redshifts accounting for the noise and bias in the ground segment pipeline. Figure~\ref{fig:photometric_redshift_jaxili} shows the obtained redshift distribution after sampling the individual redshifts and we find a good agreement with the distribution obtained from the ground segment pipeline and accurately captures the degeneracies. In spirit, this work is lighter version of \texttt{popcosmos} \autocite{alsingPopcosmosComprehensivePicture2024a} that aim to emulate a wider range of galaxy properties with \gls*{nde} based on a diffusion model to produce realistic galaxy catalogs for the analysis of cosmological data. This work lead by Romain Paviot is a nice application of \texttt{JaxILI} and shows its transversality.
 
 \subsubsection{Study of the impact of baryonic feedback}
+
+As has been discussed throughout the thesis, baryonic feedback is one of the main astrophysical systematic effect that can bias cosmological inference. In the context of studying higher-order statistics, it is particularly important to understand at what scales the baryonic feedback will start to be significant and whether smoothing the maps is a good mitigation strategies for these analysis that want to capture non-Gaussian information from the field. \autocite{tersenovetal} tackles these questions using the \emph{CosmoGrid} simulation suite \autocite{kacprzakCosmoGridV1SimulatedCDM2023} and \texttt{JaxILI} for the compression and inference part.
+
+The \texttt{CosmoGrid} simulations provides density shells with and without baryonification applied. One of the goals of \cite{tersenovetal} is to characterise the scale at which the baryonic feedback starts to significantly bias the cosmological constraints for different summary statistics. To do so, they train a \gls*{nde} on the non-baryonified simulations and apply it to the baryonified ones to see how the obtained constraints are biased. In particular, we find that the power spectrum is significantly biased for $\ell_{\rm max} \gtrsim 400$ and that multiscale wavelet analysis should remove scales below $\theta \gtrsim 20'$ to mitigate the impact of baryonic feedback. Figure~\ref{fig:baryonic_feedback_jaxili} shows that even in this ``baryon-safe'' regime, the higher-order statistics capture more information than the power spectrum, with the starlet peak counts providing a 1.6 times larger \gls*{fom} in the ($\Omega_m, \sigma_8, w_0)$ parameter subspace. The improvement goes up to a factor of $3.0$ when considering the starlet $\ell_1$-norm. This work is a nice example of how \texttt{JaxILI} can be used to perform a cosmological analysis and to assess the robustness of the obtained constraints to systematic effects.
+
+\subsubsection{21-cm cosmology}
 
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
@@ -221,12 +236,6 @@ Let $F$ denote the noiseless fluxes of the objects in the Flagship simulation \a
     \caption{Posterior constraints for the full-sky survey scenario restricted strictly to ``baryon-safe'' scales. The power spectrum (gray) is truncated at $\ell_{\rm max} = 400$. The starlet peak counts (red) and starlet $\ell_1$-norm (blue) exclude the finest wavelet scale, retaining only scales with characteristic sizes $\theta \gtrsim 20'$. Figure from \cite{tersenovetal}.}
     \label{fig:baryonic_feedback_jaxili}
 \end{wrapfigure}
-
-As has been discussed throughout the thesis, baryonic feedback is one of the main astrophysical systematic effect that can bias cosmological inference. In the context of studying higher-order statistics, it is particularly important to understand at what scales the baryonic feedback will start to be significant and whether smoothing the maps is a good mitigation strategies for these analysis that want to capture non-Gaussian information from the field. \autocite{tersenovetal} tackles these questions using the \emph{CosmoGrid} simulation suite \autocite{kacprzakCosmoGridV1SimulatedCDM2023} and \texttt{JaxILI} for the compression and inference part.
-
-The \texttt{CosmoGrid} simulations provides density shells with and without baryonification applied. One of the goals of \cite{tersenovetal} is to characterise the scale at which the baryonic feedback starts to significantly bias the cosmological constraints for different summary statistics. To do so, they train a \gls*{nde} on the non-baryonified simulations and apply it to the baryonified ones to see how the obtained constraints are biased. In particular, we find that the power spectrum is significantly biased for $\ell_{\rm max} \gtrsim 400$ and that multiscale wavelet analysis should remove scales below $\theta \gtrsim 20'$ to mitigate the impact of baryonic feedback. Figure~\ref{fig:baryonic_feedback_jaxili} shows that even in this ``baryon-safe'' regime, the higher-order statistics capture more information than the power spectrum, with the starlet peak counts providing a 1.6 times larger \gls*{fom} in the ($\Omega_m, \sigma_8, w_0)$ parameter subspace. The improvement goes up to a factor of $3.0$ when considering the starlet $\ell_1$-norm. This work is a nice example of how \texttt{JaxILI} can be used to perform a cosmological analysis and to assess the robustness of the obtained constraints to systematic effects.
-
-\subsubsection{21-cm cosmology}
 
 Cosmology with radio observations will reach its next-level in the coming decades as the \gls{ska} starts collecting data. The wealth of data collected will probe the epoch of reionisation and provide complementary constraints to the \gls*{cmb} and the \gls*{lss} probes. Similarly to weak lensing, standard analysis will focus on two-point statistics, but the non-Gaussianity of the density field at late time is expected to contribute to non-Gaussianitied in the brightness temperature fluctuations map. \autocite{gorbatchevPowerSpectrumUnveil2026} provide first prospects on the performance of the wavelet $\ell_1$-norm to constrain cosmology from the brightness temperature maps harvesting the efficiency of \texttt{GLASS} lognormal simulations and the synergy with the \gls*{ili} methodology embedded within \texttt{JaxILI}. They show that the wavelet $\ell_1$-norm provides three times tighter constraints than two-point statistics and is robust to systematic effects. 
 

@@ -291,7 +291,7 @@ We use a sampling strategy similar to \cite{darkenergysurveyandkilo-degreesurvey
 
 Our priors follow the Hybrid setup in \cite{darkenergysurveyandkilo-degreesurveycollaborationY3KiDS1000Consistent2023}, except that we additionally impose a prior on the baryonic energy density parameter $\omega_{\mathrm b}\equiv\Omega_{\mathrm b}h^2$, which was derived from Big Bang nucleosynthesis (BBN) constraints. Computed from the \texttt{PRyModial} code \autocite{burnsPRyMordialFirstThree2024,schoneberg2024BBNBaryon2024}, it gives $\omega_\mathrm{b}=0.02218\pm0.00055$ assuming a $\Lambda$CDM model. The parameters and priors are summarised in table~\ref{tab:inference_priors}\footnote{Note that the prior on PSF leakage parameters in \cite{gohUNIONS3500WeakLensing2026} is not used in the harmonic space analysis (see Appendix~\ref{app:PSF_impact}).}.
 
-\begin{wraptable}{l}{0.5\textwidth}
+\begin{wraptable}{r}{0.5\textwidth}
 	\centering
 
 	\caption{Sampled cosmological and nuisance parameters with their adopted priors. Uniform and Gaussian priors are listed in the table, with CMB-specific ranges indicated where relevant.}
@@ -332,6 +332,11 @@ Our priors follow the Hybrid setup in \cite{darkenergysurveyandkilo-degreesurvey
 \subsection{Intrinsic alignment prior}
 \label{sec:intrinsic_alignment_prior}
 
+Due to our non-tomographic measurement, we cannot efficiently break the degeneracy between intrinsic alignments and the amplitude of structure growth. To constrain $S_8$, we must therefore rely on a well-motivated prior on the amplitude of intrinsic alignment $A_{\rm IA}$. This prior can be built using the multiple direct intrinsic alignment measurements on early-type galaxies \autocite{joachimiConstraintsIntrinsicAlignment2011, mandelbaumWiggleZDarkEnergy2011, singhIntrinsicAlignmentsSDSSIII2015, johnstonKiDS+GAMAIntrinsicAlignment2019, fortunaKiDS1000ConstraintsIntrinsic2021, liKiDS1000CosmologyImproved2023,hervaspetersUNIONSDirectMeasurement2025, navarro-gironesPAUSurveyMeasuring2025}. A similar approach has been used in previous cosmic shear analyses \autocite{fortunaHaloModelVersatile2021,wrightKiDSLegacyCosmologicalConstraints2025}. Our weak lensing sample also includes late-type galaxies, which are expected to have a weaker intrinsic alignment signal. The combination of red and blue galaxy measurements gives us a prior for $A_{\rm IA} = 0.83 \pm 0.39$, the uncertainty of which we double when setting the prior. The procedure is detailed thoroughly in \cite{gohUNIONS3500WeakLensing2026}.
+%
+\subsection{Point spread function}
+\label{sec:PSF}
+
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
     \includegraphics[width=1\linewidth]{figures/chap5/paperplot_data_vectors_eb_bb.pdf}
@@ -339,10 +344,6 @@ Our priors follow the Hybrid setup in \cite{darkenergysurveyandkilo-degreesurvey
     \label{fig:eb_bb_power_spectrum}
 \end{wrapfigure}
 
-Due to our non-tomographic measurement, we cannot efficiently break the degeneracy between intrinsic alignments and the amplitude of structure growth. To constrain $S_8$, we must therefore rely on a well-motivated prior on the amplitude of intrinsic alignment $A_{\rm IA}$. This prior can be built using the multiple direct intrinsic alignment measurements on early-type galaxies \autocite{joachimiConstraintsIntrinsicAlignment2011, mandelbaumWiggleZDarkEnergy2011, singhIntrinsicAlignmentsSDSSIII2015, johnstonKiDS+GAMAIntrinsicAlignment2019, fortunaKiDS1000ConstraintsIntrinsic2021, liKiDS1000CosmologyImproved2023,hervaspetersUNIONSDirectMeasurement2025, navarro-gironesPAUSurveyMeasuring2025}. A similar approach has been used in previous cosmic shear analyses \autocite{fortunaHaloModelVersatile2021,wrightKiDSLegacyCosmologicalConstraints2025}. Our weak lensing sample also includes late-type galaxies, which are expected to have a weaker intrinsic alignment signal. The combination of red and blue galaxy measurements gives us a prior for $A_{\rm IA} = 0.83 \pm 0.39$, the uncertainty of which we double when setting the prior. The procedure is detailed thoroughly in \cite{gohUNIONS3500WeakLensing2026}.
-%
-\subsection{Point spread function}
-\label{sec:PSF}
 %
 Point spread function (PSF) systematics arise due to PSF mismodelling or when anisotropic PSF shapes leak into the measured shape of galaxies. These two effects can lead to both additive and multiplicative biases of the shear. The multiplicative bias is calibrated using \texttt{MetaCalibration} and image simulations \autocite{hervaspetersUNIONSWeakLensing2026}. The additive bias can be estimated using galaxy-PSF correlation functions \autocite{guerriniGalaxyPointSpread2025}. The use of correlation functions in configuration space, as presented in \cite{gohUNIONS3500WeakLensing2026}, has enabled the modelling of the PSF systematic effects and their incorporation in the inference pipeline. In Appendix~\ref{app:PSF_impact}, we check that the impact of PSF systematic effects on the power spectrum is small enough to be neglected in the modelling of the power spectrum and only rely on the catalogue-level calibration detailed in \cite{hervas-petersUNIONS3500WeakLensing2026}. Section~\ref{sec:robustness_modelling_psf} checks the sensitivity of the results to the leakage calibration. 
 

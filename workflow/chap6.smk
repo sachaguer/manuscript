@@ -7,7 +7,8 @@ rule all_chap6:
         "figures/chap6/gowerstreet_ia_validation.pdf",
         "figures/chap6/jaxili_vs_sbi_two_moons.pdf",
         "figures/chap6/jaxili_npe_nle_two_moons.pdf",
-        "figures/chap6/jaxili_npe_tarp_coverage_two_moons.pdf"
+        "figures/chap6/jaxili_npe_tarp_coverage_two_moons.pdf",
+        "figures/chap6/jaxili_bbks_contraints.pdf"
     log:
         "logs/chap6/all.txt"
 
@@ -52,3 +53,11 @@ rule jaxili_two_moons:
         "logs/chap6/jaxili_two_moons.txt"
     script:
         "scripts/jaxili_two_moons.py"
+
+rule jaxili_bbks_cosmo:
+    output:
+        "figures/chap6/jaxili_bbks_contraints.pdf"
+    log:
+        "logs/chap6/jaxili_bbks_cosmo.txt"
+    script:
+        "scripts/jaxili_bbks_cosmo.py"

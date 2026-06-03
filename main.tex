@@ -192,6 +192,7 @@
 %\usepackage{glossaries}
 % Use makeindex backend (xindy not available on this system)
 \usepackage[acronym,toc]{glossaries} % nomain, if you define glossaries in a file, and you use \include{INP-00-glossary}
+% Try to increase available write streams to avoid "No room for a new \write" / "Bad number (16)"
 % Create a new glossary called "symbols"
 \newglossary[sym]{symbols}{syi}{syg}{List of notations}
 %[nomain,acronym,xindy,toc]

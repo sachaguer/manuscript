@@ -49,3 +49,8 @@ HSCY3:
   c2_col: "i_hsmshaperegauss_derived_shear_bias_c2"
   e_rms_col: "i_hsmshaperegauss_derived_rms_e"
   flag_col: "b_mode_mask"
+  mag_col: "i_apertureflux_10_mag"
+  resol_col: "i_hsmshaperegauss_resolution"
+  psf_q11_col: "i_sdssshape_psf_shape11"
+  psf_q22_col: "i_sdssshape_psf_shape22"
+  psf_q12_col: "i_sdssshape_psf_shape12"

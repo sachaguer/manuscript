@@ -104,6 +104,42 @@ with open(path_config, "r") as f:
 
 
 # %%
+def get_sel_bias_hsc(weight, magA10, res):
+    """This utility gets the selection bias (multiplicative and additive)
+    Script from https://github.com/mr-superonion/hsc-y3-calib
+    
+    Args:
+        weight (ndarray):   weight for dataset.  E.g., lensing shape weight,
+                            Sigma_c^-2 weight
+        magA10 (ndarray):   aperture magnitude (1 arcsec) for dataset
+        res (ndarray):      resolution factor for dataset
+    Returns:
+        m_sel (float):      multiplicative edge-selection bias
+        a_sel (float):      additive edge-selection bias (c1)
+        m_sel_err (float):  1-sigma uncertainty in m_sel
+        a_sel_err (float):  1-sigma uncertainty in a_sel
+    """
+
+    if not (np.all(np.isfinite(weight))):
+        raise ValueError("Non-finite weight")
+    if not (np.all(weight) >= 0.0):
+        raise ValueError("Negative weight")
+    wSum = np.sum(weight)
+
+    bin_magA = 0.025
+    pedgeM = np.sum(weight[(magA10 >= 25.5 - bin_magA)]) / wSum / bin_magA
+
+    bin_res = 0.01
+    pedgeR = np.sum(weight[(res <= 0.3 + bin_res)]) / wSum / bin_res
+
+    m_sel = -0.059 * pedgeM + 0.019 * pedgeR
+    a_sel = 0.0064 * pedgeM + 0.0063 * pedgeR
+
+    # assume the errors for 2 cuts are independent.
+    m_err = np.sqrt((0.0089 * pedgeM) ** 2.0 + (0.0013 * pedgeR) ** 2.0)
+    a_err = np.sqrt((0.0034 * pedgeM) ** 2.0 + (0.0009 * pedgeR) ** 2.0)
+    return m_sel, a_sel, m_err, a_err
+
 def return_calibrated_cols(experiment, config):
     """
     Returns the calibrated columns for a given experiment based on the configuration
@@ -143,6 +179,11 @@ def return_calibrated_cols(experiment, config):
         c1 = catalog[config_wl_experiment[experiment]["c1_col"]]
         c2 = catalog[config_wl_experiment[experiment]["c2_col"]]
         e_rms = catalog[config_wl_experiment[experiment]["e_rms_col"]]
+        mag = catalog[config_wl_experiment[experiment]["mag_col"]]
+        resol = catalog[config_wl_experiment[experiment]["resol_col"]]
+        psf_q11 = catalog[config_wl_experiment[experiment]["psf_q11_col"]]
+        psf_q22 = catalog[config_wl_experiment[experiment]["psf_q22_col"]]
+        psf_q12 = catalog[config_wl_experiment[experiment]["psf_q12_col"]]
         mask = (catalog[config_wl_experiment[experiment]["flag_col"]] == 1)
 
         # Mask B-mode region
@@ -150,16 +191,31 @@ def return_calibrated_cols(experiment, config):
         ra, dec, e1, e2, w = ra[mask], dec[mask], e1[mask], e2[mask], w[mask]
         m, c1, c2, e_rms = m[mask], c1[mask], c2[mask], e_rms[mask]
 
-        # Compute the shear responsivity
+        # Change polarization convention
+        e2 = -e2
+        c2 = -c2
+
+        
+        # Compute the shear responsivity and the average m bias
         r = 1 - np.average(e_rms**2, weights=w)
         mhat = np.average(m, weights=w)
 
-        # Calibrate the ellipticities
-        e1 = (2*r*(1+mhat))**(-1)*e1 - c1 / (1+mhat)
-        e2 = (2*r*(1+mhat))**(-1)*e2 - c2 / (1+mhat)
+        # Compute selection biases
+        mag = mag[mask]
+        resol = resol[mask]
+        psf_q11, psf_q22, psf_q12 = psf_q11[mask], psf_q22[mask], psf_q12[mask]
+        psf_e1 = (psf_q11 - psf_q22) / (psf_q11 + psf_q22)
+        psf_e2 = 2*psf_q12 / (psf_q11 + psf_q22)
+        m_sel, a_sel, m_err, a_err = get_sel_bias_hsc(w, mag, resol)
 
+        # Calibrate the ellipticities
+        e1 = (e1/(2*r*(1+mhat)) - c1 / (1+mhat) - a_sel * psf_e1) / (1+m_sel)
+        e2 = (e2/(2*r*(1+mhat)) - c2 / (1+mhat) - a_sel * psf_e2) / (1+m_sel)
+        
+     
         e1 -= np.average(e1, weights=w)
         e2 -= np.average(e2, weights=w)
+        
     elif experiment == "GLASS_mock":
         ra[ra<0] += 360 #Make sure the ra is between 0 and 360
     return ra, dec, e1, e2, w
@@ -386,5 +442,259 @@ for experiment in experiments:
     logging.info("Saving results")
     pickle.dump(cosebis_results, open("data/B_modes/cosebis_" + experiment + ".pkl", "wb"))
 
+"""
+# %%
+experiment = "HSCY3"
+catalog = fits.getdata(
+        os.path.join(
+            config_wl_experiment["dataset_directory"],
+            config_wl_experiment[experiment]["subdir"],
+            config_wl_experiment[experiment]["path"]
+        )
+    )
 
 # %%
+# Get the ra, dec, and uncalibrated columns
+ra = catalog[config_wl_experiment[experiment]["ra_col"]]
+dec = catalog[config_wl_experiment[experiment]["dec_col"]]
+e1 = catalog[config_wl_experiment[experiment]["e1_col"]]
+e2 = catalog[config_wl_experiment[experiment]["e2_col"]]
+w = catalog[config_wl_experiment[experiment]["w_col"]]
+
+# %%
+# Bin the catalog to make a number count healpix map
+nside = 2048
+n_gal_map = nmtu.get_n_gal_map(ra, dec, w, nside)
+
+hp.mollview(n_gal_map, title="Number of galaxies per pixel", unit="gal/pixel")
+plt.show()
+
+# %%
+mask_b_modes = catalog[config_wl_experiment[experiment]["flag_col"]] == 1
+
+# %%
+# Make a map with the masked galaxies
+ra_masked = ra[mask_b_modes]
+dec_masked = dec[mask_b_modes]
+w_masked = w[mask_b_modes]
+e1_masked = e1[mask_b_modes]
+e2_masked = e2[mask_b_modes]
+
+n_gal_map_masked = nmtu.get_n_gal_map(ra_masked, dec_masked, w_masked, nside)
+hp.mollview(n_gal_map_masked, title="Number of galaxies per pixel (masked)", unit="gal/pixel")
+plt.show()
+
+# %%
+# Compute cl in the masked and unmasked case
+
+field_a_cat, field_b_cat, wsp_cat = nmtu.get_field_and_workspace_from_catalog(
+    b_lmax, b, ra_masked, dec_masked, e1_masked, e2_masked, w_masked, pol_factor=1
+)
+_, cl_cat_based_decoupled_masked = nmtu.compute_cl_from_field_and_workspace(
+    field_a_cat, field_a_cat, wsp_cat, b
+)
+
+field_a_cat_full, field_b_cat_full, wsp_cat_full = nmtu.get_field_and_workspace_from_catalog(
+    b_lmax, b, ra, dec, e1, e2, w, pol_factor=1
+)
+_, cl_cat_based_decoupled_full = nmtu.compute_cl_from_field_and_workspace(
+    field_a_cat_full, field_a_cat_full, wsp_cat_full, b
+)
+
+# %%
+# plot
+ell_eff = b.get_effective_ells()
+plt.figure(figsize=(8, 6))
+
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_masked[3],
+)
+
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_full[3],
+)
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_full[0],
+)
+
+plt.xscale('log')
+
+plt.show()
+
+# %%
+# Do the calibration
+m = catalog[config_wl_experiment[experiment]["m_col"]][mask_b_modes]
+c1 = catalog[config_wl_experiment[experiment]["c1_col"]][mask_b_modes]
+c2 = catalog[config_wl_experiment[experiment]["c2_col"]][mask_b_modes]
+e_rms = catalog[config_wl_experiment[experiment]["e_rms_col"]][mask_b_modes]
+
+# Compute the shear responsivity
+r = 1 - np.average(e_rms**2, weights=w_masked)
+mhat = np.average(m, weights=w_masked)
+
+# Calibrate the ellipticities
+e1_cal = e1_masked/(2*r*(1+mhat)) - c1 / (1+mhat)
+e2_cal = e2_masked/(2*r*(1+mhat)) - c2 / (1+mhat)
+
+# %%
+# Compute the power spectrum with the calibrated ellipticities
+field_a_cat_cal, field_b_cat_cal, wsp_cat_cal = nmtu.get_field_and_workspace_from_catalog(
+    b_lmax, b, ra_masked, dec_masked, e1_cal, e2_cal, w_masked, pol_factor=1
+)
+_, cl_cat_based_decoupled_cal = nmtu.compute_cl_from_field_and_workspace(
+    field_a_cat_cal, field_a_cat_cal, wsp_cat_cal, b
+)
+
+# %%
+# Plot
+ell_eff = b.get_effective_ells()
+plt.figure(figsize=(8, 6))
+
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_cal[3], label='Calibrated (masked)'
+)
+
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_full[3], label='Uncalibrated (full)'
+)
+
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_masked[3], label='Uncalibrated (masked)'
+)
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_cal[0], label='Calibrated EE (masked)'
+)
+
+plt.legend()
+plt.xscale('log')
+plt.show()
+
+# %%
+# Correct for the selection bias
+mag10a = catalog["i_apertureflux_10_mag"]
+resol = catalog["i_hsmshaperegauss_resolution"]
+m_sel, a_sel, m_err, a_err = get_sel_bias_hsc(w, mag10a, resol)
+m_sel_masked, a_sel_masked, m_err_masked, a_err_masked = get_sel_bias_hsc(w_masked, mag10a[mask_b_modes], resol[mask_b_modes])
+
+
+# %%
+# Calibrate the ellipticities in the masked and unmasked case
+m = catalog[config_wl_experiment[experiment]["m_col"]]
+c1 = catalog[config_wl_experiment[experiment]["c1_col"]]
+c2 = catalog[config_wl_experiment[experiment]["c2_col"]]
+e_rms = catalog[config_wl_experiment[experiment]["e_rms_col"]]
+
+r = 1 - np.average(e_rms**2, weights=w)
+mhat = np.average(m, weights=w)
+
+psf_q11 = catalog["i_sdssshape_psf_shape11"]
+psf_q22 = catalog["i_sdssshape_psf_shape22"]
+psf_q12 = catalog["i_sdssshape_psf_shape12"]
+
+psf_e1 = (psf_q11 - psf_q22) / (psf_q11 + psf_q22)
+psf_e2 = 2*psf_q12 / (psf_q11 + psf_q22)
+
+e1_cal_full = (e1/(2*r*(1+mhat)) - c1 / (1+mhat) - a_sel * psf_e1) / (1+m_sel)
+e2_cal_full = (e2/(2*r*(1+mhat)) - c2 / (1+mhat) - a_sel * psf_e2) / (1+m_sel)
+
+e1_cal_full -= np.average(e1_cal_full, weights=w)
+e2_cal_full -= np.average(e2_cal_full, weights=w)
+
+r_masked = 1 - np.average(e_rms[mask_b_modes]**2, weights=w_masked)
+mhat_masked = np.average(m[mask_b_modes], weights=w_masked)
+
+e1_cal_masked = (e1_masked/(2*r_masked*(1+mhat_masked)) - c1[mask_b_modes] / (1+mhat_masked) - a_sel_masked * psf_e1[mask_b_modes]) / (1+m_sel_masked)
+e2_cal_masked = (e2_masked/(2*r_masked*(1+mhat_masked)) - c2[mask_b_modes] / (1+mhat_masked) - a_sel_masked * psf_e2[mask_b_modes]) / (1+m_sel_masked)
+
+e1_cal_masked -= np.average(e1_cal_masked, weights=w_masked)
+e2_cal_masked -= np.average(e2_cal_masked, weights=w_masked)
+
+# %%
+# Compute the power spectrum with the calibrated ellipticities and selection bias correction
+# Do it for masked and unmasked
+field_a_cat_cal, field_b_cat_cal, wsp_cat_cal = nmtu.get_field_and_workspace_from_catalog(
+    b_lmax, b, ra, dec, e1_cal_full, e2_cal_full, w, pol_factor=1
+)
+_, cl_cat_based_decoupled_cal_full = nmtu.compute_cl_from_field_and_workspace(
+    field_a_cat_cal, field_a_cat_cal, wsp_cat_cal, b
+)
+
+field_a_cat_cal_sel, field_b_cat_cal_sel, wsp_cat_cal_sel = nmtu.get_field_and_workspace_from_catalog(
+    b_lmax, b, ra_masked, dec_masked, e1_cal_masked, e2_cal_masked, w_masked, pol_factor=1
+)
+_, cl_cat_based_decoupled_cal_sel = nmtu.compute_cl_from_field_and_workspace(
+    field_a_cat_cal_sel, field_a_cat_cal_sel, wsp_cat_cal_sel, b
+)
+
+# %%
+# Plot
+
+plt.figure(figsize=(8, 6))
+
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_cal_sel[3],
+    label="Calibrated + selection bias correction (masked)"
+)
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_cal_full[3],
+    label="Calibrated + selection bias correction (full)"
+)
+
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_cal[3],
+    label="Calibrated (masked)"
+)
+
+plt.xscale("log")
+plt.xlabel(r"$\ell$")
+plt.ylabel(r"$\ell C_\ell^{BB}$")
+plt.ylim(-0.6e-7, 0.6e-7)
+plt.legend()
+
+plt.show()
+
+# %%
+# Try to do a calibration per tomo-bin
+tomo_bin_id = catalog['hsc_y3_zbin']
+
+# %%
+ra_des, dec_des, e1_des, e2_des, w_des = return_calibrated_cols("HSCY3", config_wl_experiment)
+
+
+# %%
+# Compute the spectra for DESY3
+cl_cat_based_decoupled_des = get_power_spectra(ra_des, dec_des, e1_des, e2_des, w_des, b_lmax, b)
+
+# %%
+# Plot EE and BB on the same plot
+ell_eff = b.get_effective_ells()
+plt.figure(figsize=(8, 6))
+
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_des[0],
+    label="EE"
+)
+plt.plot(
+    ell_eff,
+    ell_eff*cl_cat_based_decoupled_des[3],
+    label="BB"
+)
+
+plt.xscale("log")
+plt.xlabel(r"$\ell$")
+plt.ylabel(r"$\ell C_\ell$")
+plt.legend()
+plt.show()
+# %%
+"""

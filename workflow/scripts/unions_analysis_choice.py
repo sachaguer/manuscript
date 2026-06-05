@@ -249,7 +249,7 @@ plt.errorbar(
 
 plt.xscale('log')
 plt.yscale('log')
-plt.xlabel(r'$\theta$ [arcmin]')
+plt.xlabel(r'$\theta$ (arcmin)')
 plt.ylabel(r'$\xi_+$')
 plt.legend()
 plt.show()
@@ -305,7 +305,7 @@ plt.ylim(0.0, top)
 plt.xscale('log')
 plt.gca().yaxis.set_major_formatter(mticker.PercentFormatter(xmax=1))
 plt.legend()
-plt.xlabel(r'$\vartheta$ [arcmin]')
+plt.xlabel(r'$\vartheta$ (arcmin)')
 plt.ylabel(r'$[\xi_{\rm sys} / \xi_+](\vartheta)$')
 
 plt.savefig("figures/chap4/xi_sys_ratio_xip.pdf", bbox_inches='tight')
@@ -360,7 +360,7 @@ plt.axhline(
 bottom, top = plt.ylim()
 plt.ylim(0.0, top)
 
-plt.xlabel(r'$\vartheta$ [arcmin]')
+plt.xlabel(r'$\vartheta$ (arcmin)')
 plt.ylabel(r'$[\xi_{\rm sys} / \sigma_{\xi_+}](\vartheta)$')
 plt.xscale('log')
 plt.gca().yaxis.set_major_formatter(mticker.PercentFormatter(xmax=1))

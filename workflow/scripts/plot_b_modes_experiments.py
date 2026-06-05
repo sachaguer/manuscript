@@ -255,7 +255,7 @@ axs[0].set_ylabel(rf"$\ell C_\ell^{{BB}}$ {text_offset_axis}")
 
 text_offset_axis = axs[1].yaxis.get_offset_text().get_text()
 axs[1].yaxis.get_offset_text().set_visible(False)
-axs[1].set_xlabel(r"$\vartheta$ [arcmin]")
+axs[1].set_xlabel(r"$\vartheta$ (arcmin)")
 axs[1].set_ylabel(rf"$\vartheta \xi^B_+(\vartheta)$ {text_offset_axis}")
 
 text_offset_axis = axs[2].yaxis.get_offset_text().get_text()

@@ -139,7 +139,7 @@ for i in range(6):
     axs[i].set_yscale('log')
     axs[i].set_ylabel(rf"$|\rho_{i}(\vartheta)|$")
     if i in [3, 4, 5]:
-        axs[i].set_xlabel(r"$\vartheta$ [arcmin]")
+        axs[i].set_xlabel(r"$\vartheta$ (arcmin)")
     axs[i].set_title(titles[i])
     axs[i].set_xlim(0.9, 300)
 
@@ -291,7 +291,7 @@ for psf_method in ["MCCD", "PSFEx"]:
     for leak_corr in range(2):
         suffix = "_leak_corr" if leak_corr == 1 else ""
         version = f"{versions[psf_method]}{suffix}"
-        label = f"{psf_method} {"w" if leak_corr else "w/o"} leakage correction"
+        label = f"{psf_method} {"w" if leak_corr==1 else "w/o"} leakage correction"
 
         # Load the rho and tau stats in PSFErrorFit object
         psf_fitter.load_rho_stat(f"rho_stats_{version}.fits")
@@ -335,7 +335,7 @@ for psf_method in ["MCCD", "PSFEx"]:
 
 for i in range(3):
     axs[i].set_xscale('log')
-    axs[i].set_xlabel(r"$\vartheta$ [arcmin]")
+    axs[i].set_xlabel(r"$\vartheta$ (arcmin)")
     axs[i].set_title(titles[i])
     axs[i].set_ylabel(y_labels[i])
     axs[i].set_xlim(0.9, 300)
@@ -368,7 +368,7 @@ for psf_method in ["MCCD", "PSFEx"]:
     for leak_corr in range(2):
         suffix = "_leak_corr" if leak_corr == 1 else ""
         version = f"{versions[psf_method]}{suffix}"
-        label = f"{psf_method} {"w" if leak_corr else "w/o"} leakage correction"
+        label = f"{psf_method} {'w' if leak_corr else 'w/o'} leakage correction"
         _samples = samples[version]
         
         # load the rho and tau stats in PSFErrorFit object
@@ -412,7 +412,7 @@ for psf_method in ["MCCD", "PSFEx"]:
 
 plt.xscale('log')
 plt.yscale('log')
-plt.xlabel(r"$\vartheta$ [arcmin]")
+plt.xlabel(r"$\vartheta$ (arcmin)")
 plt.ylabel(r"$\xi^\mathrm{sys}(\vartheta)$")
 
 handles, labels = plt.gca().get_legend_handles_labels()

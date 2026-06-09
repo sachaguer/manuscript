@@ -220,9 +220,9 @@ samples_corrected = MCSamples(
 )
 g = plots.get_subplot_plotter()
 
-g.settings.legend_fontsize = 14
-g.settings.axes_fontsize = 14
-g.settings.axes_labelsize = 16
+g.settings.legend_fontsize = 18
+g.settings.axes_fontsize = 18
+g.settings.axes_labelsize = 20
 
 g.triangle_plot(
     [samples, samples_corrected],
@@ -291,7 +291,7 @@ tau_low = tau_quantiles[0]
 tau_median = tau_quantiles[1]
 tau_high = tau_quantiles[2]
 
-plt.figure(figsize=(10, 10))
+fig = plt.figure(figsize=(10, 10))
 
 plt.subplot(221)
 
@@ -330,12 +330,18 @@ plt.fill_between(
     color='C0',
     alpha=0.2,
 )
+fig.canvas.draw()
+ax = plt.gca()
+text_offset = ax.yaxis.get_offset_text().get_text()
+ax.yaxis.get_offset_text().set_visible(False)
+ax.tick_params(axis='both', which='major', labelsize=16)
+ax.tick_params(axis='both', which='minor', labelsize=16)
 
 plt.xscale("log")
-plt.xlabel(r"$\vartheta$ (arcmin)")
-plt.ylabel(y_labels[0])
-plt.title(titles[0], fontsize=14)
-plt.legend()
+plt.xlabel(r"$\vartheta$ (arcmin)", fontsize=18)
+plt.ylabel(y_labels[0]+text_offset, fontsize=18)
+plt.title(titles[0], fontsize=18)
+plt.legend(fontsize=16)
 
 plt.subplot(222)
 
@@ -374,10 +380,16 @@ plt.fill_between(
     alpha=0.2,
 )
 plt.xscale("log")
-plt.xlabel(r"$\vartheta$ (arcmin)")
-plt.ylabel(y_labels[1])
-plt.title(titles[1], fontsize=14)
-plt.legend()
+plt.xlabel(r"$\vartheta$ (arcmin)", fontsize=18)
+plt.title(titles[1], fontsize=18)
+fig.canvas.draw()
+ax = plt.gca()
+text_offset = ax.yaxis.get_offset_text().get_text()
+ax.yaxis.get_offset_text().set_visible(False)
+ax.tick_params(axis='both', which='major', labelsize=16)
+ax.tick_params(axis='both', which='minor', labelsize=16)
+plt.ylabel(y_labels[1]+text_offset, fontsize=18)
+plt.legend(fontsize=16)
 
 plt.subplot(223)
 
@@ -386,6 +398,7 @@ plt.errorbar(
     tau_mean[2*nbins:3*nbins],
     yerr=np.sqrt(np.diag(cov_tau)[2*nbins:3*nbins]),
     fmt="o",
+    label="LensMC uncorrected",
     color='C1'
 )
 plt.plot(
@@ -416,10 +429,16 @@ plt.fill_between(
     alpha=0.2,
 )
 plt.xscale("log")
-plt.xlabel(r"$\vartheta$ (arcmin)")
-plt.ylabel(y_labels[2])
-plt.title(titles[2], fontsize=14)
-plt.legend()
+plt.xlabel(r"$\vartheta$ (arcmin)", fontsize=18)
+plt.title(titles[2], fontsize=16)
+fig.canvas.draw()
+ax = plt.gca()
+text_offset = ax.yaxis.get_offset_text().get_text()
+ax.yaxis.get_offset_text().set_visible(False)
+ax.tick_params(axis='both', which='major', labelsize=16)
+ax.tick_params(axis='both', which='minor', labelsize=16)
+plt.ylabel(y_labels[2]+text_offset, fontsize=18)
+plt.legend(fontsize=16)
 
 plt.subplot(224)
 
@@ -428,7 +447,6 @@ plt.errorbar(
     tau_mean[3*nbins:4*nbins],
     yerr=np.sqrt(np.diag(cov_tau)[3*nbins:4*nbins]),
     fmt="o",
-    label="LensMC uncorrected",
     color='C1'
 )
 plt.plot(
@@ -460,11 +478,17 @@ plt.fill_between(
 )
 plt.xscale("log")
 plt.xlabel(r"$\vartheta$ (arcmin)")
-plt.ylabel(y_labels[3])
-plt.title(titles[3], fontsize=14)
-plt.legend()
+plt.title(titles[3], fontsize=18)
+fig.canvas.draw()
+ax = plt.gca()
+text_offset = ax.yaxis.get_offset_text().get_text()
+ax.yaxis.get_offset_text().set_visible(False)
+ax.tick_params(axis='both', which='major', labelsize=16)
+ax.tick_params(axis='both', which='minor', labelsize=16)
+plt.ylabel(y_labels[3]+text_offset, fontsize=18)
+plt.legend(fontsize=16)
 
-plt.suptitle("Global $\chi^2 = {:.2f}$".format(chi2), fontsize=16)
+plt.suptitle("Global $\chi^2 = {:.2f}$".format(chi2), fontsize=18)
 
 plt.tight_layout()
 plt.savefig("figures/chap4/euclid_psf_diagnostics_best_fit.pdf")
@@ -582,18 +606,22 @@ def plot_terms(alpha, beta, eta, m_det, theta, rhos, savefile=None):
         all_contributions,
         label=r"$\sum$",
         color="k",
-        linestyle="--"
+        linestyle="--",
+        alpha=0.7
     )
 
     plt.xscale("log")
     plt.yscale("log")
-    plt.xlabel(r"$\vartheta$ (arcmin)", fontsize=14)
-    plt.ylabel(r"$\xi_{\rm sys}(\vartheta)$", fontsize=14)
+    plt.xlabel(r"$\vartheta$ (arcmin)", fontsize=18)
+    plt.ylabel(r"$\xi_{\rm sys}(\vartheta)$", fontsize=18)
     plt.title(
         rf"$\alpha = {alpha:.3g}$, $\beta = {beta:.3g}$, $\eta = {eta:.3g}$, $m_{{det}} = {m_det:.3g}$",
-        fontsize=14
+        fontsize=18
     )
-    plt.legend(ncols=3)
+    ax = plt.gca()
+    ax.tick_params(axis='both', which='major', labelsize=16)
+    ax.tick_params(axis='both', which='minor', labelsize=16)
+    plt.legend(ncols=3, fontsize=16)
     if savefile is not None:
         plt.savefig(savefile)
 
@@ -683,7 +711,7 @@ cosebi_rhos = {
 }
 
 def plot_cosebi_terms(alpha, beta, eta, m_det, cosebi_rhos, scale_cut, savefile=None):
-    plt.figure(figsize=(8, 10))
+    fig = plt.figure(figsize=(8, 10))
 
     factor_map = {
         r"\alpha": alpha,
@@ -723,11 +751,18 @@ def plot_cosebi_terms(alpha, beta, eta, m_det, cosebi_rhos, scale_cut, savefile=
         linestyle="--"
     )
 
-    plt.xlabel(r"$n$")
-    plt.ylabel(r"$E_n$")
+    plt.xlabel(r"$n$", fontsize=18)
     plt.title(
-        rf"$\alpha = {alpha:.3g}$, $\beta = {beta:.3g}$, $\eta = {eta:.3g}$, $m_{{det}} = {m_det:.3g}$, $\theta \in [{scale_cut[0]}, {scale_cut[1]}]$"
+        rf"$\alpha = {alpha:.3g}$, $\beta = {beta:.3g}$, $\eta = {eta:.3g}$, $m_{{det}} = {m_det:.3g}$, $\theta \in [{scale_cut[0]}, {scale_cut[1]}]$",
+        fontsize=18
     )
+    fig.canvas.draw()
+    ax = plt.gca()
+    text_offset = ax.yaxis.get_offset_text().get_text()
+    ax.yaxis.get_offset_text().set_visible(False)
+    ax.set_ylabel(r"$E_n$"+ text_offset, fontsize=18)
+    ax.tick_params(axis='both', which='major', labelsize=16)
+    ax.tick_params(axis='both', which='minor', labelsize=16)
 
     plt.subplot(212)
 
@@ -760,9 +795,15 @@ def plot_cosebi_terms(alpha, beta, eta, m_det, cosebi_rhos, scale_cut, savefile=
         linestyle="--"
     )
 
-    plt.xlabel(r"$n$")
-    plt.ylabel(r"$B_n$")
-    plt.legend(ncol=3, bbox_to_anchor=(0.5, -0.12), loc="upper center")
+    plt.xlabel(r"$n$", fontsize=18)
+    fig.canvas.draw()
+    ax = plt.gca()
+    text_offset = ax.yaxis.get_offset_text().get_text()
+    ax.yaxis.get_offset_text().set_visible(False)
+    ax.set_ylabel(r"$B_n$"+ text_offset, fontsize=18)
+    ax.tick_params(axis='both', which='major', labelsize=16)
+    ax.tick_params(axis='both', which='minor', labelsize=16)
+    plt.legend(ncol=3, bbox_to_anchor=(0.5, -0.15), loc="upper center", fontsize=18)
 
     if savefile is not None:
         plt.savefig(savefile)

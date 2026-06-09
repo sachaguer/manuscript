@@ -6,15 +6,15 @@
 The primary source of PSF systematics in configuration space is associated with PSF leakage, which corresponds to a non-zero correlation between galaxy and PSF ellipticities. We assume that the observed ellipticities, defined in Sect.~\ref{sec:pseudo_cl}, follow
 %
 \begin{align}
-    e^\mathrm{obs} = e^\mathrm{s} + \gamma + \alpha e^\mathrm{PSF},
+    e^\mathrm{obs} = e^\mathrm{s} + \gamma + \alpha e^{\rm p},
 \end{align}
 %
-where $e^\mathrm{s}$ is the intrinsic ellipticity of the galaxy, $e^\mathrm{PSF}$ is the ellipticity of the PSF at the galaxy position and $\alpha$ quantifies the amplitude of the PSF leakage and is modelled as a scalar quantity. We can then compute the equivalent of $\rho_0(\vartheta)$ and $\tau_0(\vartheta)$ \autocite{jarvisDarkEnergySurvey2021, gattiDarkEnergySurvey2021},
+where $e^\mathrm{s}$ is the intrinsic ellipticity of the galaxy, $e^{\rm p}$ is the ellipticity of the PSF at the galaxy position and $\alpha$ quantifies the amplitude of the PSF leakage and is modelled as a scalar quantity. We can then compute the equivalent of $\rho_0(\vartheta)$ and $\tau_0(\vartheta)$ \autocite{jarvisDarkEnergySurvey2021, gattiDarkEnergySurvey2021},
 %
 \begin{align}
-    C_\ell^{\rho_0} &= \langle e^\mathrm{PSF} e^\mathrm{PSF} \rangle_\ell,\\
+    C_\ell^{\rho_0} &= \langle e^{\rm p} e^{\rm p} \rangle_\ell,\\
     \label{eq:tau_0_cl}
-    C_\ell^{\tau_0} &= \langle e^\mathrm{obs} e^\mathrm{PSF} \rangle_\ell.
+    C_\ell^{\tau_0} &= \langle e^\mathrm{obs} e^{\rm p} \rangle_\ell.
 \end{align}
 %
 Following the configuration-space methodology in \cite{hervas-petersUNIONS3500WeakLensing2026}, we can estimate the amplitude of the contribution of PSF systematics to the observed cosmic shear power spectrum,
@@ -130,6 +130,7 @@ To prevent confirmation bias, we made our analysis choices in a blinded setup us
 \renewcommand{\arraystretch}{1.3} % increases row height by 30%
 
 \begin{table*}
+\hspace*{-0.5cm}
 \small
 \begin{tabular}{l|c|c|c|c|c|c|c}
 \hline

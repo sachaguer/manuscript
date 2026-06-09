@@ -4,13 +4,13 @@
 This appendix summarises the technical of the weak lensing experiments that are mentioned in the manuscript. The specifications of the surveys are summarised in Table~\ref{tab:wl_experiments}.
 
 \begin{table}
-    \hspace*{-0.5cm}
+    \hspace*{-0cm}
     \raggedright
     \footnotesize
     \begin{tabular}{lcccccc}
         \hline
         \hline
-        \textbf{Survey} & \textbf{Nbr of galaxies} &\textbf{Area (deg$^2$)} & \textbf{$n_{\rm eff}$ (arcmin$^{-2}$)} & $\sigma_e$ & \textbf{\gls*{psf} model} & \textbf{Shape measurement}\\
+        \textbf{Survey/Release} & \textbf{Nbr of galaxies} &\textbf{Area (deg$^2$)} & \textbf{$n_{\rm eff}$ (arcmin$^{-2}$)} & $\sigma_e$ & \textbf{\gls*{psf} model} & \textbf{Shape measurement}\\
         \hline
         \gls*{kids}-450 & $14,640,774$ & $341$ & $8.53$ & $0.29$ & \texttt{shapelets} & \texttt{lensfit}\\
         \gls*{kids}-1000 & $21,262,011$ & $777.4$ & $6.17$ & $0.27$ & \texttt{shapelets} & \texttt{lensfit}\\
@@ -23,14 +23,14 @@ This appendix summarises the technical of the weak lensing experiments that are 
         \gls*{hsc} Year 1 & $>12\times10^9$ & $136.9$ & $21.8$ & $0.25$ & \texttt{PSFEx} & \texttt{HSMreGauss} \\
         \gls*{hsc} Year 3 & $35,805,482$ & $433.48$ & $19.9$ & $0.236$ & \texttt{PSFEx} & \texttt{HSMreGauss} \\
         \hline
-        \gls*{unions}--3500 & $2,894$ & $4.96$ & $0.27$ & \texttt{PSFEx} & \texttt{ngmix} \\
+        \gls*{unions}--3500 & $61,378,891$ & $2,894$ & $4.96$ & $0.27$ & \texttt{PSFEx} & \texttt{ngmix} \\
         \hline
-        \gls*{lsst} & $18,000$ & $30.0$ & $0.26$ & \texttt{piff} & ? \\
-        \textit{Euclid} & $15,000$ & $30.0$ & $0.26$ & \texttt{PSFToolKit} & \texttt{LensMC} \\
-        \gls*{csst} & & & & & & \\
-        Roman Space Telescope & $2,000$ & $40.0$ & $0.25$ & ? & ?\\
+        \gls*{lsst} & $~ 2\times 10^9$& $\sim 18,000$ & $~30.0$ & -- & -- & -- \\
+        \textit{Euclid} & $~ 2 \times 10^9$ & $14,000$ & $30.0$ & -- & \texttt{PSFToolKit} & \texttt{LensMC} \\
+        \gls*{csst} & $~ 2 \times 10^9$ & $17,500$ & $~ 30.0$ & -- & -- & -- \\
+        \textit{Roman} & $~300 \times 10^6$& $2,000$ & $35 -- 50$ & -- & -- & --\\
         \hline
     \end{tabular}
-    \caption{Technical specifications of the  existing and forthcoming weak lensing experiments. References: \texttt{shapelets} \autocite{refregierShapeletsMethodImage2003}}
+    \caption{Technical specifications of the  existing and forthcoming weak lensing experiments. The horizontal line separate the different Stage III surveys and the Stage IV surveys. References: \gls*{kids} \autocite{hildebrandtKiDS450CosmologicalParameter2017,giblinKiDS1000CatalogueWeak2021,wrightFifthDataRelease2024}, \gls*{des} \autocite{troxelDarkEnergySurvey2018,gattiDarkEnergySurvey2021,yamamotoDarkEnergySurvey2025}, \gls*{hsc} \autocite{mandelbaumFirstyearShearCatalog2018,liThreeyearShearCatalog2022}, \gls*{unions} \autocite{hervas-petersUNIONS3500WeakLensing2026}, \gls*{lsst} \autocite{ivezicLSSTScienceDrivers2019}, \textit{Euclid} \autocite{mellierEuclidOverviewEuclid2025}, \gls*{csst} \autocite{gongIntroductionChineseSpace2026}, \textit{Roman} \autocite{akesonWideFieldInfrared2019}, \texttt{shapelets} \autocite{refregierShapeletsMethodImage2003}}
     \label{tab:wl_experiments}
 \end{table}

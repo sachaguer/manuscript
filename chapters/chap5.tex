@@ -175,10 +175,10 @@ We compute the cosmic shear power spectrum using the Limber approximation \autoc
 %
 \begin{align}
 \label{eq:cs_power_spectrum}
-    C_\ell = \int_0^{\chi_\mathrm{H}} {\rm d}\chi \frac{q^2(\chi)}{\chi^2} P_\mathrm{NL}\left[k=\frac{\ell + 1/2}{\chi}, z(\chi) \right],
+    C_\ell = \int_0^{\chi_\mathrm{H}} {\rm d}\chi \frac{q^2(\chi)}{\chi^2} P_\mathrm{m}\left[k=\frac{\ell + 1/2}{\chi}, z(\chi) \right],
 \end{align}
 %
-where $\chi$ is the comoving distance, $\chi_\mathrm{H}$ is the comoving horizon distance, and $P_\mathrm{NL}$ is the non-linear 3D matter power spectrum. The lensing efficiency is given by
+where $\chi$ is the comoving distance, $\chi_\mathrm{H}$ is the comoving horizon distance, and $P_\mathrm{m}$ is the non-linear 3D matter power spectrum. The lensing efficiency is given by
 %
 \begin{align}
     q(\chi) = \frac 3 2 \Omega_{\rm m} \frac{H_0^2}{c^2} \frac{\chi}{a(\chi)} \int_\chi^{\chi_\mathrm{H}} {\rm d}\chi' n(\chi') \frac{\chi-\chi'}{\chi'},
@@ -216,8 +216,8 @@ where the angular power spectra can be expressed in terms of the 3D power spectr
 We modelled intrinsic alignment using the non-linear linear alignment (NLA) model \autocite{hirataIntrinsicAlignmentlensingInterference2004, bridleDarkEnergyConstraints2007}. This model extends the linear alignment model to small scales, effectively replacing the linear matter power spectrum, $P_\mathrm{L}(k, z)$, by the non-linear one, $P_\mathrm{NL}(k, z)$. The power spectra used to model intrinsic alignment were then
 %
 \begin{align}
-    P_\mathrm{II}(k,z) &= \left(\frac{C_1(z) \rho_\mathrm{crit} \Omega_{\rm m}}{\bar{D}}\right)^2 P_\mathrm{NL}(k,z);\\
-    P_\mathrm{\gamma I}(k,z) &= - \frac{C_1(z) \rho_\mathrm{crit} \Omega_{\rm m}}{\bar{D}} P_\mathrm{NL}(k,z),
+    P_\mathrm{II}(k,z) &= \left(\frac{C_1(z) \rho_\mathrm{crit} \Omega_{\rm m}}{\bar{D}}\right)^2 P_\mathrm{m}(k,z);\\
+    P_\mathrm{\gamma I}(k,z) &= - \frac{C_1(z) \rho_\mathrm{crit} \Omega_{\rm m}}{\bar{D}} P_\mathrm{m}(k,z),
 \end{align}
 %
 where 
@@ -273,10 +273,10 @@ The iNKA estimator introduced above also provides an estimate of the covariance 
 We perform our analysis using a multivariate Gaussian likelihood with fixed covariance within the Bayesian framework. Bayes' theorem \autocite{bayesLIIEssaySolving1763} provides the probability distribution of the parameters $\theta$ given a model $\model$ and the observed data $d$. The probability distribution $p(\theta \,|d, \model)$ is given by
 %
 \begin{align}
-    p(\theta \, |d, \model) = \frac{ \mathcal{L}(\theta) \times \Pi(\theta \,|\model)}{\mathcal{Z}(d \,|\model)},
+    p(\theta \, |d, \model) = \frac{ \mathcal{L}(\theta) \times p(\theta \,|\model)}{\mathcal{Z}(d \,|\model)},
 \end{align}
 %
-where $\Pi(\theta \, |\model)$ is the prior distribution of the parameters, $\mathcal{Z}(d \, |\model)$ is the Bayesian evidence, which gives the probability of observing the data after marginalising over the parameters $\theta$, and $\mathcal{L}(\theta) \equiv p(d \, |\theta, \model)$ is the likelihood function. This corresponds to the probability of observing the data $d$ given the parameters $\theta$ (and the chosen model $\model$). In this work, we assume the following form of the likelihood:
+where $p(\theta \, |\model)$ is the prior distribution of the parameters, $\mathcal{Z}(d \, |\model)$ is the Bayesian evidence, which gives the probability of observing the data after marginalising over the parameters $\theta$, and $\mathcal{L}(\theta) \equiv p(d \, |\theta, \model)$ is the likelihood function. This corresponds to the probability of observing the data $d$ given the parameters $\theta$ (and the chosen model $\model$). In this work, we assume the following form of the likelihood:
 %
 \begin{align}
     -2 \log \mathcal{L} \propto [d-T(\theta)]^{\sf T} C^{-1} [d-T(\theta)],

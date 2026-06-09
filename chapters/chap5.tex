@@ -429,6 +429,7 @@ The bulk of the shear multiplicative bias is corrected for by \texttt{MetaCalibr
     C_\ell \rightarrow (1+m)^2 C_\ell.
 \end{align}
 %
+\newpage
 %--------------------------------------------------------------------
 \section{Results}
 \label{sec:results}
@@ -483,6 +484,14 @@ We assess the robustness of the cosmological constraints against analysis choice
 \subsubsection{Scale cuts}
 \label{sec:robustness_modelling_sc}
 
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/chap5/chi2_glass_mocks_p_value.pdf}
+    \caption{Distribution of $\chi^2$ values obtained on the \texttt{GLASS} mocks at each evaluated best-fit. The vertical dashed line shows the $\chi^2$ value obtained on the data for our fiducial analysis setup. The PTE is computed as the fraction of mocks with a $\chi^2$ larger than the one obtained on the data.}
+    \label{fig:chi2_glass_mock}
+\end{wrapfigure}
+
 Scale cuts are derived in Sect.~\ref{sec:scale_cut} using \texttt{HMCode2020} non-linear power spectrum modelling and baryonic feedback emulation. Given a $k_\mathrm{max}$, an upper limit multipole $\ell_\mathrm{max}$ is derived such that the angular power spectrum depends by less than 5\% on $k$-scales larger than $k_\mathrm{max}$. To test the sensitivity of our analysis to scale cuts, we run inference using $k_\mathrm{max} = 5\,h\,\mathrm{Mpc}^{-1}$ ($\ell_\mathrm{max}=2048$), $k_\mathrm{max} = 3\,h\,\mathrm{Mpc}^{-1}$ ($\ell_\mathrm{max}=1800$) and $k_\mathrm{max} = 1\,h\,\mathrm{Mpc}^{-1}$ ($\ell_\mathrm{max} = 500$) while keeping the lower multipole limit to $\ell_\mathrm{min}=300$. Adding smaller scales gives consistent constraints with our fiducial setup ($-0.06 \, \sigma$ and $-0.02 \, \sigma$). Cutting at $\ell_\mathrm{max}=500$ shifts $S_8$ to a lower value by $-0.18 \, \sigma$. Including large scales (below $\ell_\mathrm{min}=300$) finds the same $S_8$ as the fiducial.
 
 We also compare the constraints obtained with only small or only large scales. The cut is performed at $\ell_\mathrm{mid} = 800$ so that each inference runs on the same number of data points. In both cases the shift in $S_8$ is about $-0.14 \, \sigma$. Overall, we find that our results are robust to the choice of scale cuts, given a non-linear model for the matter power spectrum. 
@@ -504,12 +513,6 @@ We also compare the constraints obtained with only small or only large scales. T
 \subsubsection{Point spread function leakage}
 \label{sec:robustness_modelling_psf}
 
-\begin{wrapfigure}{r}{0.5\textwidth}
-    \centering
-    \includegraphics[width=1\linewidth]{figures/chap5/chi2_glass_mocks_p_value.pdf}
-    \caption{Distribution of $\chi^2$ values obtained on the \texttt{GLASS} mocks at each evaluated best-fit. The vertical dashed line shows the $\chi^2$ value obtained on the data for our fiducial analysis setup. The PTE is computed as the fraction of mocks with a $\chi^2$ larger than the one obtained on the data.}
-    \label{fig:chi2_glass_mock}
-\end{wrapfigure}
 
 Our fiducial analysis uses PSF-leakage-corrected ellipticities \autocite[see Sect.~\ref{app:PSF_impact} and][for details]{hervas-petersUNIONS3500WeakLensing2026}. In App.~\ref{app:PSF_impact}, the additive bias due to PSF systematics is found to be negligible (see Fig.~\ref{fig:ratio_cell_cell_sys}). As a further check, we run an inference chain on the cosmic shear power spectrum measured using the uncorrected ellipticities. The leakage correction affects the power spectrum measurement, particularly on large scales, where leakage is most significant. The constraints with and without leakage correction are in agreement ($+0.02 \, \sigma$), showing the minimal impact of PSF systematics on our cosmological inference. In \cite{gohUNIONS3500WeakLensing2026}, a similar test is performed resulting in a $-0.13 \, \sigma$ shift on $S_8$ with respect to the fiducial analysis in configuration space, highlighting the reduced sensitivity to PSF leakage in harmonic space.
 
@@ -570,14 +573,14 @@ We highlight that the different choices of scale cuts in the configuration and h
 \subsection{Comparison to other weak lensing surveys}
 \label{sec:comparison_weak_lensing_survey}
 
-Figure~\ref{fig:comparison_weak_lensing_surveys} compares the constraints described above with results from DES Y3 \autocite{douxDarkEnergySurvey2022}, HSC Y3 \autocite{dalalHyperSuprimeCamYear2023a} and KiDS-Legacy \autocite{wrightKiDSLegacyCosmologicalConstraints2025} in the $(\Omega_{\rm m}, S_8)$ plane. Our results are consistent with other weak lensing surveys at a level of $0.87$ to $1.51 \, \sigma$. The point estimate of $S_8$ obtained from UNIONS is notably large compared to other weak lensing surveys, but the non-tomographic setup and our conservative choices yield large error bars such that our results are consistent with both other weak lensing experiments and CMB. Our current caveat is a strong degeneracy between $S_8$ and the amplitude of intrinsic alignment, $A_{\rm IA}$, which is not well constrained by our non-tomographic analysis. We are confident that future work with tomographic binning will help calibrate the intrinsic alignment amplitude and break this degeneracy, allowing us to provide more insight into the $S_8$ tension.
-
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
     \includegraphics[width=1\linewidth]{figures/chap5/cosmological_constraints_weak_lensing/contours_OMEGA_M_S8_2D_weak_lensing_all_surveys.pdf}
     \caption{Comparison of 2D marginal posteriors on $S_8$ and $\Omega_{\rm m}$ obtained from UNIONS (this work, blue contour), DES Y3, HSC Y3, and KiDS-1000. Our results are consistent with other weak lensing experiments between $0.87$ and $1.51 \, \sigma$ level.}
     \label{fig:comparison_weak_lensing_surveys}
 \end{wrapfigure}
+
+Figure~\ref{fig:comparison_weak_lensing_surveys} compares the constraints described above with results from DES Y3 \autocite{douxDarkEnergySurvey2022}, HSC Y3 \autocite{dalalHyperSuprimeCamYear2023a} and KiDS-Legacy \autocite{wrightKiDSLegacyCosmologicalConstraints2025} in the $(\Omega_{\rm m}, S_8)$ plane. Our results are consistent with other weak lensing surveys at a level of $0.87$ to $1.51 \, \sigma$. The point estimate of $S_8$ obtained from UNIONS is notably large compared to other weak lensing surveys, but the non-tomographic setup and our conservative choices yield large error bars such that our results are consistent with both other weak lensing experiments and CMB. Our current caveat is a strong degeneracy between $S_8$ and the amplitude of intrinsic alignment, $A_{\rm IA}$, which is not well constrained by our non-tomographic analysis. We are confident that future work with tomographic binning will help calibrate the intrinsic alignment amplitude and break this degeneracy, allowing us to provide more insight into the $S_8$ tension.
 %--------------------------------------------------------------------
 
 \section{Conclusion}

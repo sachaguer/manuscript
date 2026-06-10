@@ -112,7 +112,8 @@
 \usepackage{tikz}
 \usepackage{calc}
 \usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds, calc, decorations.pathreplacing}
-
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 % ---------------------------------------------------------------
 % Style definitions
 % ---------------------------------------------------------------
@@ -262,32 +263,36 @@ Devant un jury composé de : %(indiquer le jury complet)
 				\textsc{Martin CROCCE}  & Directeur de recherche, ICE-ISIC &Rapporteur \\
 				\textsc{Nabila AGHANIM}  & Directrice de recherche, CNRS, Université Paris-Saclay &Examinatrice\\
         \textsc{Judit PRAT}  & Chercheuse, Niels Bohr Institute &Examinatrice\\
-				\textsc{Cécile ROUCELLE}  &Maîtresse de conférence-HDR, Université Paris Cité  &Examinatrice \\
-				\textsc{Martin KILBINGER}  &Directeur de Recherche, CEA &Directeur de thèse \\
-			\end{tabular}\\[1cm]
-		\end{center}
+        \textsc{Cécile ROUCELLE}  &Maîtresse de conférence-HDR, Université Paris Cité  &Examinatrice \\
+        \textsc{Martin KILBINGER}  &Directeur de Recherche, CEA &Directeur de thèse \\
+        \end{tabular}\\[1cm]
+      \end{center}
 
-	%\newpage %page de garde vide
-	%\thispagestyle{empty} %page de garde vide
-	\end{titlepage}
+    %\newpage %page de garde vide
+    %\thispagestyle{empty} %page de garde vide
+    \end{titlepage}
 
-%\renewcommand{\chaptermark}[1]{\markboth{\textsc{#1}}{}}
-\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+  %\renewcommand{\chaptermark}[1]{\markboth{\textsc{#1}}{}}
+  \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
 
+  % Prevent a blank verso page after the titlepage in twoside mode:
+  \let\origcleardoublepage\cleardoublepage
+  \let\cleardoublepage\clearpage
+  \frontmatter
+  \let\cleardoublepage\origcleardoublepage
 
-\frontmatter % numérote les pages en chiffres romains jusqu'a la commande mainmatter
-%----------------------------------------------------------------------------------------
-%	QUOTATION PAGE ou DEDICACE
-%----------------------------------------------------------------------------------------
-\vspace*{0.2\textheight}
+  %----------------------------------------------------------------------------------------
+  %	QUOTATION PAGE ou DEDICACE
+  %----------------------------------------------------------------------------------------
+  \vspace*{0.2\textheight}
 
-\begin{flushright}
-\emph{A Milo et Tom,\\
-en vous souhaitant de grandir curieux\\
-du monde qui vous entoure.}
-\end{flushright}
+  \begin{flushright}
+  \emph{A Milo et Tom,\\
+  en vous souhaitant de grandir curieux\\
+  du monde qui vous entoure.}
+  \end{flushright}
 
-%----------------------------------------------------------------------------------------
+  %----------------------------------------------------------------------------------------
 
 %----------------------------------------------------------------------------------------
 %	RESUME ET ABSTRACT PAGE

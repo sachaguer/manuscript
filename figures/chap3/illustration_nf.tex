@@ -1,0 +1,125 @@
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.4cm,
+    every node/.style={},
+    circ/.style={
+        circle, draw, thick,
+        minimum size=2.8cm,
+        inner sep=0pt
+    },
+    arr/.style={->, thick, >=stealth},
+    lbl/.style={font=\small\itshape}
+]
+
+\newcommand{\densitynode}[3]{
+    \begin{scope}
+        \clip (#1,#2) circle (1.4cm);
+        \begin{axis}[
+            at={(#1 cm, #2 cm)},
+            anchor=center,
+            width=3.2cm, height=3.2cm,
+            xmin=-3.5, xmax=3.5,
+            ymin=0, ymax=0.55,
+            axis lines=none,
+            ticks=none,
+            clip=false,
+        ]
+            #3
+        \end{axis}
+    \end{scope}
+}
+
+% --- Node positions ---
+\def\R{1.4}   % circle radius in cm
+\def\sep{3.8} % center-to-center horizontal distance
+
+% Node coordinates
+\coordinate (N0) at (0,0);
+\coordinate (N1) at (\sep,0);
+\coordinate (N2) at (2*\sep,0);  % dots placeholder
+\coordinate (NK) at (3*\sep,0);
+\coordinate (NN) at (4*\sep,0);
+
+% ---- Draw circles ----
+\foreach \c in {N0,N1,NK,NN}
+    \draw[thick] (\c) circle (\R cm);
+
+% ---- Density plots inside each node ----
+
+% z0: standard Gaussian
+\begin{scope}
+    \clip (N0) circle (\R cm);
+    \begin{axis}[
+        at={(0cm,0cm)}, anchor=center,
+        width=3.4cm, height=3.4cm,
+        xmin=-3.2, xmax=3.2, ymin=0, ymax=0.55,
+        axis lines=none, ticks=none,
+    ]
+        \addplot[blue!70!black, thick, fill=blue!15, fill opacity=0.6,
+                 domain=-3.2:3.2, samples=80]
+            {exp(-x^2/2)/sqrt(2*pi)} \closedcycle;
+    \end{axis}
+\end{scope}
+
+% z1: slightly skewed unimodal
+\begin{scope}
+    \clip (N1) circle (\R cm);
+    \begin{axis}[
+        at={(\sep cm,0cm)}, anchor=center,
+        width=3.4cm, height=3.4cm,
+        xmin=-3.2, xmax=3.2, ymin=0, ymax=0.55,
+        axis lines=none, ticks=none,
+    ]
+        \addplot[green!60!black, thick, fill=green!20, fill opacity=0.6,
+                 domain=-3.2:3.2, samples=80]
+            {0.8*exp(-(x-0.5)^2/1.1)/sqrt(2*pi*1.1)} \closedcycle;
+    \end{axis}
+\end{scope}
+
+% zk: bimodal emerging
+\begin{scope}
+    \clip (NK) circle (\R cm);
+    \begin{axis}[
+        at={(3*\sep cm,0cm)}, anchor=center,
+        width=3.4cm, height=3.4cm,
+        xmin=-3.5, xmax=3.5, ymin=0, ymax=0.55,
+        axis lines=none, ticks=none,
+    ]
+        \addplot[orange!80!black, thick, fill=orange!20, fill opacity=0.6,
+                 domain=-3.5:3.5, samples=100]
+            {0.45*exp(-(x+1.1)^2/0.5) + 0.35*exp(-(x-1.4)^2/0.6)} \closedcycle;
+    \end{axis}
+\end{scope}
+
+% zn: complex multi-modal
+\begin{scope}
+    \clip (NN) circle (\R cm);
+    \begin{axis}[
+        at={(4*\sep cm,0cm)}, anchor=center,
+        width=3.4cm, height=3.4cm,
+        xmin=-3.5, xmax=3.5, ymin=0, ymax=0.65,
+        axis lines=none, ticks=none,
+    ]
+        \addplot[red!70!black, thick, fill=red!15, fill opacity=0.6,
+                 domain=-3.5:3.5, samples=120]
+            {0.38*exp(-(x+1.8)^2/0.3) + 0.25*exp(-(x+0.2)^2/0.4) + 0.42*exp(-(x-1.6)^2/0.25)} \closedcycle;
+    \end{axis}
+\end{scope}
+
+% ---- Arrows between nodes ----
+\draw[arr] ($(N0)+(\R cm,0)$) -- node[above,lbl]{$f_{1,\varphi_1}$} ($(N1)+(-\R cm,0)$);
+\draw[arr] ($(N1)+(\R cm,0)$) -- node[above,lbl]{$f_{2,\varphi_2}$} ($(N2)+(-\R cm,0)$);
+
+% ---- Dots ----
+\foreach \x in {-0.7,-0.5,-0.3}
+    \fill ($(N2)+(\x cm,0)$) circle (1.8pt);
+
+\draw[arr] ($(N2)+(0.5cm,0)$) -- node[above,lbl]{$f_{n-1, \varphi_{n-1}}$} ($(NK)+(-\R cm,0)$);
+\draw[arr] ($(NK)+(\R cm,0)$) -- node[above,lbl]{$f_{n, \varphi_{n}}$} ($(NN)+(-\R cm,0)$);
+
+% ---- Node labels below ----
+\node[above=0.45cm of N0,  font=\small] {$z_0 \sim p_0(z)$};
+\node[above=0.45cm of N1,  font=\small] {$z_1$};
+\node[above=0.45cm of NK,  font=\small] {$z_{n-1}$};
+\node[above=0.45cm of NN,  font=\small] {$z_n \sim p_n(z)$};
+
+\end{tikzpicture}

@@ -239,7 +239,7 @@ patches.append(
 plt.legend(
     handles=patches,
     loc="lower center",
-    bbox_to_anchor=(0.5, -0.30),
+    bbox_to_anchor=(0.5, -0.20),
     ncol=min(n, 3),
     frameon=True,
     fontsize=18
@@ -247,7 +247,7 @@ plt.legend(
 
 plt.tight_layout()
 
-plt.savefig(snakemake.output[0])
+plt.savefig(snakemake.output[0], bbox_inches='tight')
 plt.show()
 
 # %%

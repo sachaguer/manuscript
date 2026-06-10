@@ -1,6 +1,7 @@
 dataset_directory: "/n09data/guerrini/data/"
 
 GLASS_mock:
+  type: "catalog"
   subdir: "GLASS_mock/"
   path: "unions_glass_sim_00001_4096.fits"
   ra_col: "ra"
@@ -13,6 +14,7 @@ GLASS_mock:
   flag_col: None
 
 DESY3:
+  type: "catalog"
   subdir: "DES/"
   path: "DES_Y3_cut.fits"
   ra_col: "ra"
@@ -25,6 +27,7 @@ DESY3:
   flag_col: None
 
 KiDS-1000:
+  type: "catalog"
   subdir: "KiDS-1000/"
   path: "KiDS_DR4.1_ugriZYJHKs_SOM_gold_WL_cat.fits"
   ra_col: "RAJ2000"
@@ -37,6 +40,7 @@ KiDS-1000:
   flag_col: None
 
 HSCY3:
+  type: "catalog"
   subdir: "HSC/"
   path: "HSCY3_wl_catalog.fits"
   ra_col: "i_ra"
@@ -54,3 +58,18 @@ HSCY3:
   psf_q11_col: "i_sdssshape_psf_shape11"
   psf_q22_col: "i_sdssshape_psf_shape22"
   psf_q12_col: "i_sdssshape_psf_shape12"
+
+Euclid:
+  type: "mask"
+  subdir: "Euclid/"
+  path: "rsd2026a-time-tagged-footprint-equ-12.fits"
+
+UNIONS:
+  type: "catalog"
+  subdir: "UNIONS/"
+  path: "unions_shapepipe_cut_struc_2024_v1.4.6.3.fits"
+  ra_col: "RA"
+  dec_col: "DEC"
+  e1_col: "e1_leak_corrected"
+  e2_col: "e2_leak_corrected"
+  w_col: "w_des"

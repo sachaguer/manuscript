@@ -7,7 +7,8 @@ rule all_chap2:
         "figures/chap2/EDFN_euclid.pdf",
         "figures/chap2/C_ell_derivative.pdf",
         "figures/chap2/B_mode_experiment.pdf",
-        "figures/chap2/c_ell_systematics.pdf"
+        "figures/chap2/c_ell_systematics.pdf",
+        "figures/chap2/wl_survey_footprint.pdf"
     log:
         "logs/all_chap2.txt"
 
@@ -103,3 +104,11 @@ rule plot_c_ell_systematics:
         a_ia=1.0
     script:
         "scripts/plot_c_ell_systematics.py"
+
+rule plot_wl_survey_footprint:
+    output:
+        "figures/chap2/wl_survey_footprint.pdf"
+    log:
+        "logs/chap2/plot_wl_survey_footprint.txt"
+    script:
+        "scripts/plot_wl_survey_footprint.py"

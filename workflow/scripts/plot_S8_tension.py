@@ -133,10 +133,14 @@ root_name = [
     "Planck18",
     "DES_Y3",
     "DES_Y3_cell",
+    "DES_Y6",
     "DES+KiDS",
     "KiDS-1000",
     "KiDS-1000_bp",
     "KiDS-1000_cosebis",
+    "KiDS-Legacy",
+    "KiDS-Legacy_bp",
+    "KiDS-Legacy_cosebis",
     "HSC_Y3",
     "HSC_Y3_cell"
 ]
@@ -144,7 +148,9 @@ root_name = [
 # %%
 # Create paramnames file for gesdist if needed
 for root in root_name:
-    utils.make_paramnames_file(root, root_path, experiment_chain[root])
+    values_in_txt = experiment_chain[root].get("values_from_paper", False)
+    if not values_in_txt:
+        utils.make_paramnames_file(root, root_path, experiment_chain[root])
 
 # %%
 # Read the chains
@@ -157,8 +163,12 @@ g.settings.legend_fontsize = 60
 chains = []
 
 for root in root_name:
-    chain = utils.read_chain(g, root, root_path, experiment_chain[root])
-    chains.append(chain)
+    values_in_txt = experiment_chain[root].get("values_from_paper", False)
+    if not values_in_txt:
+        chain = utils.read_chain(g, root, root_path, experiment_chain[root])
+        chains.append(chain)
+    else:
+        chains.append(None)
 
 # %%
 name_list = ['OMEGA_M','ombh2','h0','n_s','SIGMA_8','S_8','s_8_input', 'logt_agn','a','m1','bias_1']
@@ -166,6 +176,10 @@ label_list = [r'\Omega_{\rm m}', r'\omega_b h^2', r'h_0', r'n_s', r'\sigma_8', r
 
 for i, chain in enumerate(chains):
     print(experiment_chain[root_name[i]]["legend_label"])
+    values_in_txt = experiment_chain[root_name[i]].get("values_from_paper", False)
+    if values_in_txt:
+        print("Values from txt, skipping paramnames adjustment.")
+        continue
     param_names = chain.getParamNames()
     for name, label in zip(name_list, label_list):
         try:
@@ -175,6 +189,10 @@ for i, chain in enumerate(chains):
 
 # %%
 for i, chain in enumerate(chains):
+    values_in_txt = experiment_chain[root_name[i]].get("values_from_paper", False)
+    if values_in_txt:
+        print("Values from txt, skipping paramnames adjustment.")
+        continue
     if experiment_chain[root_name[i]]["convert_omega_m"]:
         utils.adjust_paramname_chain(chain, 'omega_m', 'OMEGA_M', r'\Omega_{\rm m}')
     
@@ -186,35 +204,61 @@ for i, chain in enumerate(chains):
 param_values = np.array(["# Expt", "Colour", "S8_Mean", "S8_low", "S8_high",  "sigma_8_Mean", "sigma_8_low", "sigma_8_high", "Omega_m_Mean", "Omega_m_low", "Omega_m_high"])
 
 for i, chain in enumerate(chains):
-    print(chain.root)
-    margestats = chain.getMargeStats()
-    likestats = chain.getLikeStats()
+    values_in_txt = experiment_chain[root_name[i]].get("values_from_paper", False)
+    if values_in_txt:
+        print(root_name[i])
+        path_constraints = os.path.join(root_path, experiment_chain[root_name[i]]["chain_folder"], experiment_chain[root_name[i]]["chain_path"])
+        experiment_constraints = np.loadtxt(path_constraints)
 
-    s8_stats = margestats.parWithName('S_8')
-    sigma8_stats = margestats.parWithName('SIGMA_8')
-    omegam_stats = margestats.parWithName('OMEGA_M')
+        experiment_label = experiment_chain[root_name[i]]["legend_label"]
+        experiment_type = experiment_chain[root_name[i]]["type"]
+        experiment_color = experiments[experiment_type][experiment_chain[root_name[i]]["experiment"]]["color"]
+        param_values = np.vstack((
+            param_values,
+            [
+                experiment_label,
+                experiment_color,
+                experiment_constraints[0],
+                experiment_constraints[1],
+                experiment_constraints[2],
+                experiment_constraints[3],
+                experiment_constraints[4],
+                experiment_constraints[5],
+                experiment_constraints[6],
+                experiment_constraints[7],
+                experiment_constraints[8],
+            ]
+        ))
+    else:
+        print(chain.root)
+        margestats = chain.getMargeStats()
+        likestats = chain.getLikeStats()
 
-    chain_experiment = experiment_chain[root_name[i]]["experiment"]
-    chain_experiment_type = experiment_chain[root_name[i]]["type"]
-    experiment_label = experiment_chain[root_name[i]]["legend_label"]
-    experiment_color = experiments[chain_experiment_type][chain_experiment]["color"]
+        s8_stats = margestats.parWithName('S_8')
+        sigma8_stats = margestats.parWithName('SIGMA_8')
+        omegam_stats = margestats.parWithName('OMEGA_M')
 
-    param_values = np.vstack((
-        param_values,
-        [
-            experiment_label,
-            experiment_color,
-            s8_stats.mean,
-            s8_stats.mean-s8_stats.limits[0].lower,
-            s8_stats.limits[0].upper-s8_stats.mean,
-            sigma8_stats.mean,
-            sigma8_stats.mean - sigma8_stats.limits[0].lower,
-            sigma8_stats.limits[0].upper - sigma8_stats.mean,
-            omegam_stats.mean,
-            omegam_stats.mean - omegam_stats.limits[0].lower,
-            omegam_stats.limits[0].upper - omegam_stats.mean,
-        ]
-    ))
+        chain_experiment = experiment_chain[root_name[i]]["experiment"]
+        chain_experiment_type = experiment_chain[root_name[i]]["type"]
+        experiment_label = experiment_chain[root_name[i]]["legend_label"]
+        experiment_color = experiments[chain_experiment_type][chain_experiment]["color"]
+
+        param_values = np.vstack((
+            param_values,
+            [
+                experiment_label,
+                experiment_color,
+                s8_stats.mean,
+                s8_stats.mean-s8_stats.limits[0].lower,
+                s8_stats.limits[0].upper-s8_stats.mean,
+                sigma8_stats.mean,
+                sigma8_stats.mean - sigma8_stats.limits[0].lower,
+                sigma8_stats.limits[0].upper - sigma8_stats.mean,
+                omegam_stats.mean,
+                omegam_stats.mean - omegam_stats.limits[0].lower,
+                omegam_stats.limits[0].upper - omegam_stats.mean,
+            ]
+        ))
 print(param_values)
 np.savetxt(f"param_values.txt", param_values, fmt=['%s' for i in range(11)], delimiter=';')
 
@@ -257,8 +301,8 @@ params = [
 reference = "\\textit{Planck} 2018"
 separation_after = [
     "\\textit{Planck} 2018",
-    "DES Y3 $C_\\ell$",
-    "KiDS-1000 $E_n$",
+    "DES Y6 $\\xi_\\pm(\\vartheta)$",
+    "KiDS-Legacy $E_n$",
 ]
 list_section_index = [
     r"(ii)",

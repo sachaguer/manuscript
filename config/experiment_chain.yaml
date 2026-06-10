@@ -24,6 +24,15 @@ DES_Y3_cell:
   chain_path: "DES_Y3_cell.txt"
   convert_omega_m: True
 
+DES_Y6:
+  experiment: DES
+  type: WL
+  legend_label: "DES Y6 $\\xi_\\pm(\\vartheta)$"
+  already_getdist_format: False
+  values_from_paper: True
+  chain_folder: "WL/DES_Y6/"
+  chain_path: "DES_Y6.txt"
+
 DES+KiDS:
   experiment: DES+KiDS
   type: WL
@@ -59,6 +68,33 @@ KiDS-1000_cosebis:
   chain_folder: "WL/KiDS-1000_cosebis/"
   chain_path: "samples_KiDS-1000_cosebis.txt"
   convert_omega_m: False
+
+KiDS-Legacy:
+  experiment: KiDS
+  type: WL
+  legend_label: "KiDS-Legacy $\\xi_\\pm(\\vartheta)$"
+  already_getdist_format: False
+  values_from_paper: True
+  chain_folder: "WL/KiDS-Legacy/"
+  chain_path: "KiDS-Legacy.txt"
+
+KiDS-Legacy_bp:
+  experiment: KiDS
+  type: WL
+  legend_label: "KiDS-Legacy $C_E$"
+  already_getdist_format: False
+  values_from_paper: True
+  chain_folder: "WL/KiDS-Legacy_bp/"
+  chain_path: "KiDS-Legacy_bp.txt"
+
+KiDS-Legacy_cosebis:
+  experiment: KiDS
+  type: WL
+  legend_label: "KiDS-Legacy $E_n$"
+  already_getdist_format: False
+  values_from_paper: True
+  chain_folder: "WL/KiDS-Legacy_cosebis/"
+  chain_path: "KiDS-Legacy_cosebis.txt"
 
 HSC_Y3:
   experiment: HSC

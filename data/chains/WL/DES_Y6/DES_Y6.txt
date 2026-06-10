@@ -1,0 +1,2 @@
+# S_8 S_8_low S_8_high sigma_8 sigma_8_low sigma_8_high Omega_m Omega_m_low Omega_m_high
+0.803 0.014 0.017 0.768 0.048 0.064 0.328 0.042 0.037

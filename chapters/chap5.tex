@@ -2,7 +2,7 @@
 \label{ch:UNIONS_cosmology}
 \minitoc
 
-This chapter presents constraints obtained with the non-tomographic analysis of $3500 \,$ deg$^2$ of the \gls*{unions} imaging data. This work led to the submission of \cite{guerriniUNIONS3500WeakLensing2026} to A\&A as part of a release of five \gls*{unions} papers describing our analysis. \cite{guerriniUNIONS3500WeakLensing2026} presents the analysis in harmonic space and is the result of a collaborative work with Lisa W.K. Goh, Fabian Hervas-Peters, Cail Daley, Martin Kilbinger, Anna Wittje, Calum Murray, Lucie Baumont, Sebastien Fabbro, Hendrik Hildebrandt, Michael J. Hudson, Ludovic van Waerbeke, Angus H. Wright, Thomas de Boer, Jean-Charles Cuillandre, Eugene Magnier, and Alan McConnachie. To avoid repeating the content of the previous chapter, the introduction and data description have been edited from the original paper. The analysis choices sections are also updated to provide more details on the difference between the configuration, used in \cite{gohUNIONS3500WeakLensing2026}, and harmonic space pipelines. The additional content from \cite{gohUNIONS3500WeakLensing2026} consists either of personal contributions to the analysis or of general results to provide a broad overview of the \gls*{unions}-3500 release.
+This chapter presents constraints obtained with the non-tomographic analysis of $3500 \,$ deg$^2$ of the \gls*{unions} imaging data. This work led to the submission of \cite{guerriniUNIONS3500WeakLensing2026}, \emph{\gls*{unions}--3500 Weak Lensing: IV. 2D cosmological constraints in harmonic space}, to A\&A as part of a release of five \gls*{unions} papers describing our analysis. \cite{guerriniUNIONS3500WeakLensing2026} presents the analysis in harmonic space and is the result of a collaborative work with Lisa W.K. Goh, Fabian Hervas-Peters, Cail Daley, Martin Kilbinger, Anna Wittje, Calum Murray, Lucie Baumont, Sebastien Fabbro, Hendrik Hildebrandt, Michael J. Hudson, Ludovic van Waerbeke, Angus H. Wright, Thomas de Boer, Jean-Charles Cuillandre, Eugene Magnier, and Alan McConnachie. To avoid repeating the content of the previous chapter, the introduction and data description have been edited from the original paper. The analysis choices sections are also updated to provide more details on the difference between the configuration, used in \cite{gohUNIONS3500WeakLensing2026}, and harmonic space pipelines. The additional content from \cite{gohUNIONS3500WeakLensing2026} consists either of personal contributions to the analysis or of general results to provide a broad overview of the \gls*{unions}-3500 release.
 
 \section{Introduction}
 %
@@ -35,17 +35,17 @@ V & \cite{hervaspetersUNIONSWeakLensing2026} & Shear calibration with realistic 
 \section{The UNIONS data set}
 \label{sec:UNIONS}
 
-\gls*{unions} has been exhaustively described in Sect.~\ref{sec: unions}. However, because the multi-band imaging is incomplete, the analysis in this paper relies on non-tomographic cosmic shear measurements over $3,500$ deg$^2$ using CFIS $r$-band data.
-
-\subsection{UNIONS--$3500$ deg$^2$ catalogue}
-\label{sec:UNIONS_catalogue}
-
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
     \includegraphics[width=\linewidth]{figures/chap5/redshift_distribution_SP_v1.4.6.pdf}
     \caption{Normalised redshift distribution, $n(z)$. The redshift distribution is obtained using the colour--redshift relation method described in Sect.~\ref{sec:redshift distribution}.}
     \label{fig:nz}
 \end{wrapfigure}
+
+\gls*{unions} has been exhaustively described in Sect.~\ref{sec: unions}. However, because the multi-band imaging is incomplete, the analysis in this paper relies on non-tomographic cosmic shear measurements over $3,500$ deg$^2$ using CFIS $r$-band data.
+
+\subsection{UNIONS--$3500$ deg$^2$ catalogue}
+\label{sec:UNIONS_catalogue}
 %
 We use the fiducial UNIONS weak lensing\footnote{corresponding to the version SP v1.4.6.3 in \cite{hervas-petersUNIONS3500WeakLensing2026}.} sample of galaxies introduced in the catalogue paper \autocite{hervas-petersUNIONS3500WeakLensing2026}. Already introduced in Sect.~\ref{sec: unions}, we only remind here the essential information. It is composed of $61,378,891$ galaxies covering $A_\mathrm{eff} = 2,894$ deg$^2$ of effective area on the sky after masking. The effective density of galaxies amounts to $n_\mathrm{eff} = 4.96$ per square arcminute. The PSF estimation and shape measurement are performed using photometric data from the $r$ band, benefiting from a competitive seeing of approximately $0.7\arcsec$. The output catalogue contains two sets of ellipticities for each galaxy. Calibrated shapes using \texttt{Metacalibration} are saved, but undergo a second correction step to remove residual PSF leakage empirically, adapted from \cite{liKiDSLegacyCalibrationUnifying2023}. More details on the PSF fitting and validation, shape measurement, sample selection, and leakage correction can be found in the associated catalogue paper \autocite{hervas-petersUNIONS3500WeakLensing2026}. The impact of this empirical leakage calibration will be discussed in Sects.~\ref{sec:PSF} and \ref{sec:robustness_modelling_psf}. The shape noise per ellipticity component of the weak lensing sample used in this work amounts to $\sigma_e = 0.27$.
 

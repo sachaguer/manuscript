@@ -8,7 +8,8 @@ rule all_chap6:
         "figures/chap6/jaxili_vs_sbi_two_moons.pdf",
         "figures/chap6/jaxili_npe_nle_two_moons.pdf",
         "figures/chap6/jaxili_npe_tarp_coverage_two_moons.pdf",
-        "figures/chap6/jaxili_bbks_contraints.pdf"
+        "figures/chap6/jaxili_bbks_contraints.pdf",
+        "figures/chap6/observation_bbks_toy_model.pdf"
     log:
         "logs/chap6/all.txt"
 
@@ -61,3 +62,17 @@ rule jaxili_bbks_cosmo:
         "logs/chap6/jaxili_bbks_cosmo.txt"
     script:
         "scripts/jaxili_bbks_cosmo.py"
+
+rule plot_observation_bbks_toy_model:
+    input:
+        data="data/jaxili/data.npy",
+        groundtruth="data/jaxili/groundtruth_delta.npy",
+        mask="data/jaxili/mask.npy",
+        noise="data/jaxili/noise.npy"
+    output:
+        "figures/chap6/observation_bbks_toy_model.pdf"
+    log:
+        "logs/chap6/observation_bbks_toy_model.txt"
+    script:
+        "scripts/plot_observation_bbks_model.py"
+    

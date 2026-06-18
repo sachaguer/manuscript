@@ -18,6 +18,7 @@ RUN apt-get update -y --quiet --fix-missing && \
     g++ \
     gcc  \
     gfortran \
+    git \
     git-lfs \
     libatlas-base-dev \
     libblas-dev \
@@ -26,6 +27,8 @@ RUN apt-get update -y --quiet --fix-missing && \
     libfftw3-bin \
     libfftw3-dev \
     libgl1-mesa-glx \
+    libgsl-dev \
+    libhealpix-cxx-dev \
     libtool \
     libtool-bin \
     libtool-doc \
@@ -66,6 +69,10 @@ RUN pip install --no-cache-dir --upgrade pip && \
     pytest-pydocstyle==2.4.0 \
     scipy==1.16.3 \
     seaborn==0.13.2 \
+    shear_psf_leakage==0.2.1 \
     snakemake==8.30 \
-    tqdm==4.63.0 \
+    tqdm==4.66.2 \
     treecorr==5.1.1 
+
+RUN pip install --no-cache-dir \
+    "sp_validation @ git+https://github.com/CosmoStat/sp_validation.git@develop"

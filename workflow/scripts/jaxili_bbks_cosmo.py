@@ -170,15 +170,26 @@ def pack_cosmo(A_s, n_s, f_NL):
     return theta
 
 # %%
+explicit_samples = np.load("data/jaxili/samples_chain_hmc_other_real.npy", allow_pickle=True).item()
+
+N_chains = 5
+explicit_samples = jnp.concatenate([explicit_samples[c] for c in range(N_chains)], axis=0)
+
+A_s_explicit = jax.vmap(A_s_from_theta)(explicit_samples)
+n_s_explicit = jax.vmap(n_s_from_theta)(explicit_samples)
+f_NL_explicit = jax.vmap(f_NL_from_theta)(explicit_samples)
+
+np.save("data/jaxili/samples_chain_hmc_other_real.npy", jnp.stack([A_s_explicit, n_s_explicit, f_NL_explicit], axis=1))
+# %%
 # Load the HMC samples
 samples_explicit = np.load(
-    "data/jaxili/samples_chain_hmc.npy"
+    "data/jaxili/samples_chain_hmc_other_real.npy"
 )
 samples_sbi_mse = np.load(
-    "data/jaxili/samples_chain_sbi_mse.npy"
+    "data/jaxili/samples_chain_sbi_mse_other_real.npy"
 )
 samples_sbi_vmim = np.load(
-    "data/jaxili/samples_chain_sbi_vmim.npy"
+    "data/jaxili/samples_chain_sbi_vmim_other_real.npy"
 )
 
 # Draw samples from the prior

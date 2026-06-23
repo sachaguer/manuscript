@@ -2,7 +2,7 @@
 \label{ch:UNIONS_cosmology}
 \minitoc
 
-This chapter presents constraints obtained with the non-tomographic analysis of $3500 \,$ deg$^2$ of the \gls*{unions} imaging data. This work led to the submission of \cite{guerriniUNIONS3500WeakLensing2026}, \emph{\gls*{unions}--3500 Weak Lensing: IV. 2D cosmological constraints in harmonic space}, to A\&A as part of a release of five \gls*{unions} papers describing our analysis. \cite{guerriniUNIONS3500WeakLensing2026} presents the analysis in harmonic space and is the result of a collaborative work with Lisa W.K. Goh, Fabian Hervas-Peters, Cail Daley, Martin Kilbinger, Anna Wittje, Calum Murray, Lucie Baumont, Sebastien Fabbro, Hendrik Hildebrandt, Michael J. Hudson, Ludovic van Waerbeke, Angus H. Wright, Thomas de Boer, Jean-Charles Cuillandre, Eugene Magnier, and Alan McConnachie. To avoid repeating the content of the previous chapter, the introduction and data description have been edited from the original paper. The analysis choices sections are also updated to provide more details on the difference between the configuration, used in \cite{gohUNIONS3500WeakLensing2026}, and harmonic space pipelines. The additional content from \cite{gohUNIONS3500WeakLensing2026} consists either of personal contributions to the analysis or of general results to provide a broad overview of the \gls*{unions}-3500 release.
+This chapter presents constraints obtained with the non-tomographic analysis of $3500 \,$ deg$^2$ of the \gls*{unions} imaging data. This work led to the submission of \cite{guerriniUNIONS3500WeakLensing2026}, \emph{\gls*{unions}--3500 Weak Lensing: IV. 2D cosmological constraints in harmonic space}, to A\&A as part of a release of five \gls*{unions} papers describing our analysis. \cite{guerriniUNIONS3500WeakLensing2026} presents the analysis in harmonic space and is the result of a collaborative work with Lisa W.K. Goh, Fabian Hervas-Peters, Cail Daley, Martin Kilbinger, Anna Wittje, Calum Murray, Lucie Baumont, Sebastien Fabbro, Hendrik Hildebrandt, Michael J. Hudson, Ludovic van Waerbeke, Angus H. Wright, Thomas de Boer, Jean-Charles Cuillandre, Eugene Magnier, and Alan McConnachie. To avoid repeating the content of the previous chapter, the introduction and data description have been edited from the original paper. In this chapter, we note the multipole, $\ell$, as a subscript. The analysis choices sections are also updated to provide more details on the difference between the configuration, used in \cite{gohUNIONS3500WeakLensing2026}, and harmonic space pipelines. The additional content from \cite{gohUNIONS3500WeakLensing2026} consists either of personal contributions to the analysis or of general results to provide a broad overview of the \gls*{unions}-3500 release.
 
 \section{Introduction}
 %
@@ -175,13 +175,13 @@ We compute the cosmic shear power spectrum using the Limber approximation \autoc
 %
 \begin{align}
 \label{eq:cs_power_spectrum}
-    C_\ell = \int_0^{\chi_\mathrm{H}} {\rm d}\chi \frac{q^2(\chi)}{\chi^2} P_\mathrm{m}\left[k=\frac{\ell + 1/2}{\chi}, z(\chi) \right],
+    C_\ell = \int_0^{\chi_\mathrm{H}} {\rm d}\chi \frac{W_\gamma^2(\chi)}{\chi^2} P_\mathrm{m}\left[k=\frac{\ell + 1/2}{\chi}, z(\chi) \right],
 \end{align}
 %
 where $\chi$ is the comoving distance, $\chi_\mathrm{H}$ is the comoving horizon distance, and $P_\mathrm{m}$ is the non-linear 3D matter power spectrum. The lensing efficiency is given by
 %
 \begin{align}
-    q(\chi) = \frac 3 2 \Omega_{\rm m} \frac{H_0^2}{c^2} \frac{\chi}{a(\chi)} \int_\chi^{\chi_\mathrm{H}} {\rm d}\chi' n(\chi') \frac{\chi-\chi'}{\chi'},
+    W_\gamma(\chi) = \frac 3 2 \Omega_{\rm m} \frac{H_0^2}{c^2} \frac{\chi}{a(\chi)} \int_\chi^{\chi_\mathrm{H}} {\rm d}\chi' n(\chi') \frac{\chi-\chi'}{\chi'},
 \end{align}
 %
 where $\Omega_{\rm m}$ is the matter density parameter, $H_0$ is the Hubble constant, $a = 1/(1+z)$ is the scale factor, and $n(\chi)$ is the redshift distribution of source galaxies described in Sect.~\ref{sec:redshift distribution}.
@@ -210,7 +210,7 @@ where the angular power spectra can be expressed in terms of the 3D power spectr
 %
 \begin{align}
     C_{\ell, \mathrm{II}} &= \int_0^{\chi_\mathrm{H}} d\chi \frac{n^2(\chi)}{\chi^2}P_\mathrm{II}\left[k = \frac{\ell + 1/2}{\chi}, z(\chi) \right];\\
-    C_{\ell, \mathrm{\gamma I}} &= \int_0^{\chi_\mathrm{H}} \frac{q(\chi)n(\chi)}{\chi} P_\mathrm{\gamma I} \left[ k=\frac{\ell +1/2}{\chi}, z(\chi)\right].
+    C_{\ell, \mathrm{\gamma I}} &= \int_0^{\chi_\mathrm{H}} \frac{W_\gamma(\chi)n(\chi)}{\chi} P_\mathrm{\gamma I} \left[ k=\frac{\ell +1/2}{\chi}, z(\chi)\right].
 \end{align}
 
 We modelled intrinsic alignment using the non-linear linear alignment (NLA) model \autocite{hirataIntrinsicAlignmentlensingInterference2004, bridleDarkEnergyConstraints2007}. This model extends the linear alignment model to small scales, effectively replacing the linear matter power spectrum, $P_\mathrm{L}(k, z)$, by the non-linear one, $P_\mathrm{NL}(k, z)$. The power spectra used to model intrinsic alignment were then

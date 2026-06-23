@@ -9,7 +9,8 @@ rule all_chap6:
         "figures/chap6/jaxili_npe_nle_two_moons.pdf",
         "figures/chap6/jaxili_npe_tarp_coverage_two_moons.pdf",
         "figures/chap6/jaxili_bbks_contraints.pdf",
-        "figures/chap6/observation_bbks_toy_model.pdf"
+        "figures/chap6/observation_bbks_toy_model.pdf",
+        "figures/chap6/glass_vs_brt.pdf"
     log:
         "logs/chap6/all.txt"
 
@@ -75,4 +76,15 @@ rule plot_observation_bbks_toy_model:
         "logs/chap6/observation_bbks_toy_model.txt"
     script:
         "scripts/plot_observation_bbks_model.py"
+
+rule plot_glass_vs_brt:
+    input:
+        glass="data/UNIONS_forward_model/cl_ray_trace_glass.npy",
+        brt="data/UNIONS_forward_model/cl_ray_trace_brt.npy"
+    output:
+        "figures/chap6/glass_vs_brt.pdf"
+    log:
+        "logs/chap6/glass_vs_brt.txt"
+    script:
+        "scripts/plot_glass_vs_brt.py"
     

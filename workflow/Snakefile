@@ -52,7 +52,8 @@ rule all:
         "figures/chap6/jaxili_npe_nle_two_moons.pdf",
         "figures/chap6/jaxili_npe_tarp_coverage_two_moons.pdf",
         "figures/chap6/jaxili_bbks_contraints.pdf",
-        "figures/chap6/observation_bbks_toy_model.pdf"
+        "figures/chap6/observation_bbks_toy_model.pdf",
+        "figures/chap6/glass_vs_brt.pdf"
     log:
         "logs/all.txt"
 

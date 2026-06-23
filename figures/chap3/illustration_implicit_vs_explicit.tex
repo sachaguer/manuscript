@@ -48,7 +48,7 @@
 
 % Dots
 \node[right=1.5cm of theta2, font=\large] (anchor_round_3) {};
-\node[right=1.5cm of sim2box, font=\large, anchor=west] (ldots) {$\vdots$};
+\node[right=1.3cm of sim2box, font=\large, anchor=east] (ldots) {$\vdots$};
 \node[right=1.5cm of x2, font=\large] (anchor_round_3b) {};
 
 % --- Arrows left column ---
@@ -116,6 +116,7 @@ node [midway, below=10pt] (posterior_explicit){$p(\bs{\omega} \, | \bs{x})$};
 \node[draw, rounded corners=6pt, minimum width=1.8cm, minimum height=1.5cm,
       right=1.2cm of rtheta1, fill=black!85] (bb1) {};
 \node[font=\tiny\bfseries, text=white, anchor=north] at (bb1.north) {Black Box};
+\node[font=\tiny\bfseries, text=white, anchor=south] at (bb1.center) {Simulator};
 
 \node[mainnode, right=1.2cm of bb1] (rx1) {$\{\bs{x}_i\}_{i \in [1, N]}$};
 
@@ -152,9 +153,9 @@ node [midway, below=10pt] (posterior_explicit){$p(\bs{\omega} \, | \bs{x})$};
 }
 
 % Arrows from theta1 and x1 towards neural network
-\draw[arr, dashed, blue!70]
+\draw[arr, dashed]
   (rtheta1.south) -- ++(0,-0.3) -- ($(nn.north)+(-0.9,0)$);
-\draw[arr, dashed, blue!70]
+\draw[arr, dashed]
   (rx1.south)     -- ++(0,-0.3) -- ($(nn.north)+(0.9,0)$);
 
 % --- Add a label of the NN representing the posterior

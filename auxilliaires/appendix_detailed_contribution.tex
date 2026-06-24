@@ -23,20 +23,21 @@ The genesis of this work is Martin Kilbinger's original idea. The \gls*{mccd} ca
 
 \begin{itemize}
     \item Implement the whole $\rho$/$\tau$-statistics pipeline in \texttt{shear\_psf\_leakage}.
-    \item Perform the computations and implement the semi-analytical covariance matrix in \texttt{shear\_psf\_leakage}.
+    \item Perform the computations and implement the semi-analytical covariance matrix in\\
+    \texttt{shear\_psf\_leakage}.
     \item Update implementation of the existing \texttt{GLASS} mock scripts for the purpose of validating the pipeline and the covariance matrix.
     \item Write the paper.
-    \item Use the method to perform continuous validation of \gls*{unions} and \textit{Euclid} data. Sections~\ref{sec:galaxy-PSF application unions} and~\ref{sec:psf_diagnostics_euclid} are the results of this on-the-fly processing.
+    \item Use the method to perform continuous validation of \gls*{unions} and \textit{Euclid} data. Sections~\ref{sec:galaxy-PSF application unions} and~\ref{sec:psf_diagnostics_euclid} are the results of this on-the-fly validation process.
 \end{itemize}
 
 My contribution to improving and validating the \gls*{unions} weak lensing sample earned me the status of infrastructure contributor linked to the weak lensing catalogues described in this work within the \gls*{unions} collaboration.
 
 \subsubsection{Cosmological constraints from \gls*{unions} (Chapter~\ref{ch:UNIONS_cosmology})}
 
-The non-tomographic analysis of \gls*{unions} is a long-lasting project that was already ongoing when I joined the collaboration. At first, the scope of the analysis was to only perform an analysis of the \gls*{2pcf} led by Lisa Goh. When I joined the project, the first versions of the data vector measurement, the covariance estimation, and the \texttt{CosmoSIS} pipeline were already established. My contribution to the project was the following:
+The non-tomographic analysis of \gls*{unions} is a long-lasting project that was already ongoing when I joined the collaboration. At first, the scope of the analysis was limited to the \gls*{2pcf} led by Lisa Goh. When I joined the project, the first versions of the data vector measurement, the covariance estimation, and the \texttt{CosmoSIS} pipeline in configuration space were already established. My contribution to the project was the following:
 
 \begin{itemize}
-    \item Validate the data vector and covariance measurements with simulations.
+    \item Validate the data vector and covariance measurements with simulations in configuration and harmonic spaces.
     \item Implement a module to account for \gls*{psf} systematic effects at the inference level.
     \item Setup the tools to perform an alternative analysis in harmonic space using the same \texttt{CosmoSIS} pipeline as in configuration space.
     \item Write the sections related to \gls*{psf} systematic effects in the configuration space paper, and write the harmonic space paper.
@@ -53,12 +54,12 @@ This chapter presents work I pursued on my own initiative. I produced the origin
 This manuscript was written with limited usage of AI, where AI here refers to Large Language Models (LLMs) if not mentioned otherwise. In particular, no AI was used to generate or review the text of this manuscript, design the code I wrote, or build the bibliography. The usage of AI was limited to the following:
 
 \begin{itemize}
-    \item Debugging of the code or TeX source code I wrote. The overall structure of my code is always designed by me. I used AI to help me debug the code when the error message wasn't sufficient to understand or address the issue. Any modifications to the code following the AI bug fix were reviewed by me.
-    \item Some specific codes developed jointly with collaborators have been designed, updated, or refactored using LLMs. Our Pull Requests are reviewed by humans to ensure high-quality control of our processing pipeline. Our code being open source offers some transparency into AI usage through Claude's commits.
+    \item Debugging of the code or TeX source code I wrote. The overall structure of my code is always designed by me. I used AI to help me debug the code when the error message wasn't sufficient for me to understand or address the issue. Any modifications to the code following the AI bug fix were reviewed by me.
+    \item Some specific codes developed jointly with collaborators have been designed, updated, or refactored using LLMs. Our Pull Requests are reviewed by humans to ensure high-quality control of our processing pipeline. Our open-source code offers some transparency into AI usage through Claude's commits.
     \item Some collaborators reviewed the paper shown in Chapter~\ref{ch:UNIONS_cosmology} using AI in a supervised manner to provide comments. I implemented each comment myself.
     \item A spell-check of the manuscript was performed using Grammarly\footnote{\nolinkurl{https://app.grammarly.com}}.
 \end{itemize}
 
 \subsubsection{Reproducible science statement}
 
-The work presented in this thesis and this manuscript contributes to the effort to provide reproducible results to the community. The software developed and used in the research presented here is open source and available to the community. In addition, scripts used to generate the figures in the manuscript or in papers I co-authored are publicly available on GitHub. I believe that providing the tools to make my research reproducible is essential to following the principles of transparency and to allow for useful feedback from the community that would not be possible solely from papers.
+The work presented in this thesis and this manuscript contributes to the effort to provide reproducible results to the community. The software developed and used in the research presented here is open source and available to the community. In addition, scripts used to generate the figures in the manuscript or in papers I (co-)authored are publicly available on GitHub. I believe that providing the tools to make my research reproducible is essential to following the principles of transparency and to enabling useful community feedback that would not be possible solely from papers.

@@ -50,7 +50,7 @@ In Sect.~\ref{sec:cov_modelling}, we showed that the iNKA covariance used in thi
 
 We test the impact of density variation on the covariance estimation by running iNKA on a \texttt{GLASS} mock where the galaxy sampling is homogeneous and does not suffer from depth variations. Figure~\ref{fig:density_map_comparison} shows a comparison of the density map of UNIONS data and a \texttt{GLASS} mock. We observe that the density of galaxies near the Galactic plane is lower in UNIONS data. This effect may be due to crowding from the high stellar density in this region of the sky or to dust extinction.
 
-Figure~\ref{fig:density_variation_effect} shows the uncertainty obtained from iNKA with the noise bias estimated from UNIONS data and from a \texttt{GLASS} mock with homogeneous density. The about $20\%$ discrepancy between methods reflects spatially varying shape noise, which iNKA captures and \texttt{OneCovariance} does not; as a result we adopt iNKA as the fiducial covariance.
+Figure~\ref{fig:density_variation_effect} (left panel) shows the uncertainty obtained from iNKA with the noise bias estimated from UNIONS data and from a \texttt{GLASS} mock with homogeneous density. The about $20\%$ discrepancy between methods reflects spatially varying shape noise, which iNKA captures and \texttt{OneCovariance} does not; as a result we adopt iNKA as the fiducial covariance.
 
 \begin{figure*}
     \centering
@@ -62,26 +62,20 @@ Figure~\ref{fig:density_variation_effect} shows the uncertainty obtained from iN
 \section{Validation of the $B$-mode covariance}
 \label{app:B_mode_cov_validation}
 
-In Sect.~\ref{sec:B_modes}, we measure and assess the significance of the $B$ modes present in our cosmic shear power spectrum measurement with UNIONS data. We estimated the covariance between the data points using the Gaussian covariance obtained with iNKA, like for the $EE$ part of the power spectrum. We validate this choice by measuring the $BB$ component of the power spectrum on $10 \, 000$ Gaussian simulations. A Gaussian signal is sampled from a fiducial power spectrum on top of which noise is added by randomly rotating galaxies from the UNIONS weak lensing sample, thus preserving the spatial variation of the shape noise in the data. The $BB$ power spectrum is then measured using the same pseudo-$C_\ell$ approach as for the data. Figure~\ref{fig:B_mode_cov_validation} shows a comparison of the standard deviation obtained from these $10 \, 000$ Gaussian simulations and the iNKA covariance estimation. The two approaches agree well, validating our choice to use iNKA for the $B$-mode covariance.
+In Sect.~\ref{sec:B_modes}, we measure and assess the significance of the $B$ modes present in our cosmic shear power spectrum measurement with UNIONS data. We estimated the covariance between the data points using the Gaussian covariance obtained with iNKA, like for the $EE$ part of the power spectrum. We validate this choice by measuring the $BB$ component of the power spectrum on $10 \, 000$ Gaussian simulations. A Gaussian signal is sampled from a fiducial power spectrum on top of which noise is added by randomly rotating galaxies from the UNIONS weak lensing sample, thus preserving the spatial variation of the shape noise in the data. The $BB$ power spectrum is then measured using the same pseudo-$C_\ell$ approach as for the data. Figure~\ref{fig:density_variation_effect} (right panel) shows a comparison of the standard deviation obtained from these $10 \, 000$ Gaussian simulations and the iNKA covariance estimation. The two approaches agree well, validating our choice to use iNKA for the $B$-mode covariance.
 
 The agreement is at the $5\%$ level on scales larger than $\ell = 100$, and some discrepancy appears on the largest scales where iNKA overestimates the error bars. The discrepancy is due to an imperfect treatment of the $E/B$ mixing caused by the sky mask in the NKA estimator. Here we use the covariance computed from Gaussian simulations to assess the $EB$ and $BB$ significance reported in Sect.~\ref{sec:B_modes} and \cite{daleyUNIONS3500WeakLensing2026}. Using all scales, we find that the $EB$ power spectrum is consistent with the null hypothesis with a PTE of $0.82$. For the $BB$ power spectrum, we find a PTE of $0.013$ below our threshold of $p_\mathrm{thr}=0.05$ to claim a significant detection of $B$ modes. Applying the scale cuts described in Sect.~\ref{sec:scale_cut}, the PTE for the $BB$ power spectrum increases to $0.13$, showing that the $B$ modes are not significant when removing the largest and smallest scales and further motivating our choice of scale cuts. The $EB$ power spectrum PTE after the cuts amounts to $0.40$. Our fiducial inference setup is thus robust to the choice of covariance when assessing the significance of $B$ modes.
 
 \section{Scale cut to mitigate sensitivity to baryonic feedback}
 \label{app:scale_cut}
 
-\begin{wrapfigure}{l}{0.49\textwidth}
+\begin{figure}
     \centering
-    \includegraphics[width=1\linewidth]{figures/chap5/density_variation_effect_errorbar.pdf}
-    \caption{Comparison of the error bars obtained from iNKA covariance estimation using the noise bias of UNIONS data (orange line) and a \texttt{GLASS} mock with homogeneous density (green line). Using a homogeneous density reduces the error bars by about $20\%$, demonstrating the impact of density variations on covariance estimation. This accounts for the observed mismatch between \texttt{OneCovariance} and iNKA.}
+    \includegraphics[width=0.49\linewidth]{figures/chap5/density_variation_effect_errorbar.pdf}
+    \includegraphics[width=0.49\linewidth]{figures/chap5/paper_plot_errorbar_validation_BB_EB.pdf}
+    \caption{\textit{Left panel}: Comparison of the error bars obtained from iNKA covariance estimation using the noise bias of UNIONS data (orange line) and a \texttt{GLASS} mock with homogeneous density (green line). Using a homogeneous density reduces the error bars by about $20\%$, demonstrating the impact of density variations on covariance estimation. This accounts for the observed mismatch between \texttt{OneCovariance} and iNKA. \textit{Right panel}: Comparison of the standard deviation of the $BB$ power spectrum obtained from $10 \,000$ Gaussian simulations (green line) and the iNKA covariance estimation (orange line). Both agree at the $5\%$ level on intermediate and small scales. However, on the largest scales, iNKA overestimates the uncertainty by more than $10\%$.}
     \label{fig:density_variation_effect}
-\end{wrapfigure}
-
-\begin{wrapfigure}{r}{0.49\textwidth}
-    \centering
-    \includegraphics[width=1\linewidth]{figures/chap5/paper_plot_errorbar_validation_BB_EB.pdf}
-    \caption{Comparison of the standard deviation of the $BB$ power spectrum obtained from $10 \,000$ Gaussian simulations (green line) and the iNKA covariance estimation (orange line). Both agree at the $5\%$ level on intermediate and small scales. However, on the largest scales, iNKA overestimates the uncertainty by more than $10\%$. }
-    \label{fig:B_mode_cov_validation}
-\end{wrapfigure}
+\end{figure}
 
 Section~\ref{sec:cs_power_spectrum} highlighted the difficulty of modelling the non-linear part of the power spectrum, as well as the effect of baryonic feedback. To make the analysis robust to this uncertainty, we remove the scales where our theoretical model fails to accurately capture the physical effects. Our method derives an approximate cut in multipoles from a small-scale cut of 3D Fourier modes, motivated by theoretical considerations. In practice, we assume that the theoretical model is valid up to a specific wavenumber $k_\mathrm{max}$ and we discard the multipoles $\ell$ that receive significant contributions from smaller scales, $k > k_\mathrm{max}$.
 

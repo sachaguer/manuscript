@@ -7,8 +7,12 @@ import os
 import sys
 import logging
 from pathlib import Path
+from tqdm import tqdm
 
 import matplotlib.pyplot as plt
+import matplotlib.image as mpimg
+import matplotlib.patches as mpatches
+import imageio.v3 as iio
 import numpy as np
 import seaborn as sns
 
@@ -18,6 +22,7 @@ from classy import Class
 # Import utils toolbox
 import utils
 
+# %%
 try:
     from IPython import get_ipython
     ipython = get_ipython()
@@ -135,7 +140,26 @@ conversion_factor = 3 * c**2 / (8 * np.pi * G)  # Msun / Mpc^3
 rho_r *= conversion_factor
 rho_m *= conversion_factor
 rho_lambda *= conversion_factor
+rho_cdm *= conversion_factor
+rho_b *= conversion_factor
 
+# %%
+# Update matplotlib rcparams
+plt.rcParams.update({
+    "figure.titlesize": 14,
+    "figure.titleweight": "bold",
+    "figure.autolayout": True,
+    "axes.titlesize": 12,
+    "legend.fontsize": 14,
+    "lines.linewidth": 1.5,
+    "lines.markersize" : 4,
+    "axes.labelsize" : 14,
+    "xtick.labelsize" : 12,
+    "ytick.labelsize" : 12,
+    "text.usetex" : True,
+    "font.family" : "serif",
+    "font.size": 14
+})
 # %%
 # Plot the scaling relations
 output_fig = snakemake.output[0]
@@ -230,4 +254,183 @@ if ipython is not None:
 plt.close(fig)
 
 # %%
+logging.info("Generate a gif of the energy densities evolution with redshift")
+
+
+logging.info("Compute the physical quantities to plot")
+rho_crit_a = 3 * (LCDM.Hubble(1/a - 1) * c)**2 / (8 * np.pi * G)  # Critical density in Msun/Mpc^3
+
+Omega_m_ = rho_m / rho_crit_a
+Omega_r_ = rho_r / rho_crit_a
+Omega_lambda_ = rho_lambda / rho_crit_a
+Omega_cdm_ = rho_cdm / rho_crit_a
+Omega_b_ = rho_b / rho_crit_a
+
+# %%
+logging.info("Setup the data")
+
+base_image_path = '/home/sacha/Documents/talks/images/'
+labels = [
+    "Dark Matter",
+    "Baryons",
+    "Radiation",
+    "Dark Energy"
+]
+image_path = [
+    base_image_path + 'dark_matter.webp',
+    base_image_path + 'baryons.webp',
+    base_image_path + 'radiations.jpeg',
+    base_image_path + 'dark_energy.jpg'
+]
+bckg_img = [
+    mpimg.imread(img_path_) for img_path_ in image_path
+]
+
+# %%
+logging.info("Define utils functions")
+
+def plot_image_in_wedge(ax, wedge, img):
+    # Create a mask (clip path) based on the wedge's polygon
+    # The wedge is a Path object
+    path = wedge.get_path()
+    
+    
+    # Create the image artist
+    im = ax.imshow(img, extent=[-1, 1, -1, 1], origin='lower', zorder=0)
+    
+    # Apply the clip path (the wedge shape)
+    im.set_clip_path(path, transform=ax.transData)
+    return im
+
+def set_texts(texts, fontsize=12, color='black'):
+    for text in texts:
+        text.set_fontsize(fontsize)
+        text.set_color(color)
+
+def add_rectangle_patch_behind_text(ax, text, width=0.3, height=0.1, color='black', alpha=0.5):
+    # Get the text position in data coordinates
+    x, y = text.get_position()
+    
+    rect = mpatches.Rectangle(
+        (x - width/2, y - height/2), # Center offset
+        width, height,
+        facecolor=color,
+        alpha=alpha,
+        transform=ax.transData,
+        zorder=text.get_zorder() - 1.0 # Ensure it's behind the text
+    )
+    
+    # Add the patch to the axes
+    ax.add_patch(rect)
+
+def create_frame(
+        sizes,
+        bckg_imgs,
+        labels,
+        tol=1e-2,
+        text_color='black',
+        text_fontsize=14,
+        autotext_color='white',
+        autotext_fontsize=12
+    ):
+    # Clear previous content
+    for text in ax.texts:
+        text.remove()
+    ax.clear()
+    ax.set_facecolor('none')
+    fig.set_facecolor('none')
+    ax.set_aspect('equal')
+    ax.axis('off')
+
+    # Apply the mask
+    mask = np.array(sizes) > 1e-2
+    sizes = np.array(sizes)[mask]
+    labels = [
+        labels[i] for i in range(len(labels)) if mask[i]
+    ]
+    bckg_img = [
+        bckg_imgs[i] for i in range(len(bckg_imgs)) if mask[i]
+    ]
+
+
+    wedges, texts, autotexts = ax.pie(
+        sizes,
+        labels=labels,
+        colors=[None] * len(labels),  # Hide the default colors
+        autopct='%1.1f%%',
+        startangle=90,
+        textprops={'fontsize': 14, "color": "black"},
+        wedgeprops={
+            'facecolor': 'none',
+            'edgecolor': 'white',
+            'linewidth': 0.5
+        } 
+    )
+
+    set_texts(texts, fontsize=text_fontsize, color=text_color)
+    set_texts(autotexts, fontsize=autotext_fontsize, color=autotext_color)
+
+    for text in autotexts:
+        add_rectangle_patch_behind_text(ax, text, width=0.3, height=0.1, color='black', alpha=0.5)
+
+    for i, wedge in enumerate(wedges):
+        plot_image_in_wedge(ax, wedge, bckg_img[i])
+
+    ax.set_aspect('equal')
+    ax.axis('off')
+    ax.set_facecolor('none')
+    fig.set_facecolor('none')
+
+# %%
+logging.info("Generate the frames")
+
+frames_data = []
+for i in range(33000, len(a), 100):
+    sizes = [
+        Omega_cdm_[i],
+        Omega_b_[i],
+        Omega_r_[i],
+        Omega_lambda_[i]
+    ]
+    frames_data.append(sizes)
+
+frames = []
+fig, ax = plt.subplots()
+
+for sizes in tqdm(frames_data):
+    create_frame(
+        sizes,
+        ax,
+        fig,
+        bckg_img,
+        labels,
+        tol=1e-2,
+        text_color='black',
+        text_fontsize=14,
+        autotext_color='white',
+        autotext_fontsize=12
+    )
+    # Save the current frame to a temporary file
+    temp_frame_path = "temp_frame.png"
+    plt.savefig(temp_frame_path, pad_inches=0.05)
+    frames.append(iio.imread(temp_frame_path))
+    os.remove(temp_frame_path) # Clean up
+
+plt.close(fig)
+
+# %%
+logging.info("Save the gif")
+output_gif = "animated_pie_chart.gif"
+
+iio.imwrite(
+    output_gif, 
+    frames, 
+    duration=200, # Duration in milliseconds per frame
+    loop=1
+)
+
+# %%
 logging.info("Plot generation completed")
+
+
+# %%

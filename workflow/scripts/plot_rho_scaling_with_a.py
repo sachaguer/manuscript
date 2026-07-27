@@ -333,14 +333,8 @@ def create_frame(
         autotext_color='white',
         autotext_fontsize=12
     ):
-    # Clear previous content
-    for text in ax.texts:
-        text.remove()
-    ax.clear()
-    ax.set_facecolor('none')
-    fig.set_facecolor('none')
-    ax.set_aspect('equal')
-    ax.axis('off')
+    # Create figure
+    fig, ax = plt.subplots()
 
     # Apply the mask
     mask = np.array(sizes) > 1e-2
@@ -378,19 +372,27 @@ def create_frame(
 
     ax.set_aspect('equal')
     ax.axis('off')
-    ax.set_facecolor('none')
-    fig.set_facecolor('none')
+    #ax.set_facecolor('none')
+    #fig.set_facecolor('none')
+
+    plt.savefig(temp_frame_path, pad_inches=0.05, facecolor='black')
+    plt.close(fig)
 
 # %%
 logging.info("Generate the frames")
 
 frames_data = []
-for i in range(33000, len(a), 100):
+log_a = np.log10(a)
+n_frames = 150  # total frames you want
+log_a_samples = np.linspace(log_a[33000], log_a[-1], n_frames)
+indices = np.searchsorted(log_a, log_a_samples)
+indices = np.unique(indices)  # avoid duplicate frames if a is coarsely sampled
+for idx in indices:
     sizes = [
-        Omega_cdm_[i],
-        Omega_b_[i],
-        Omega_r_[i],
-        Omega_lambda_[i]
+        Omega_cdm_[idx],
+        Omega_b_[idx],
+        Omega_r_[idx],
+        Omega_lambda_[idx]
     ]
     frames_data.append(sizes)
 
@@ -400,19 +402,18 @@ fig, ax = plt.subplots()
 for sizes in tqdm(frames_data):
     create_frame(
         sizes,
-        ax,
-        fig,
         bckg_img,
         labels,
         tol=1e-2,
-        text_color='black',
+        text_color='white',
         text_fontsize=14,
         autotext_color='white',
         autotext_fontsize=12
     )
     # Save the current frame to a temporary file
     temp_frame_path = "temp_frame.png"
-    plt.savefig(temp_frame_path, pad_inches=0.05)
+    
+    plt.close(fig)
     frames.append(iio.imread(temp_frame_path))
     os.remove(temp_frame_path) # Clean up
 

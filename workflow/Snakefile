@@ -63,4 +63,5 @@ include: "./chap2.smk"
 include: "./chap3.smk"
 include: "./chap4.smk"
 include: "./chap6.smk"
+include: "./defence.smk"
 

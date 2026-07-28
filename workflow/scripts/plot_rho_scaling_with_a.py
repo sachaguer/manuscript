@@ -12,6 +12,7 @@ from tqdm import tqdm
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 import matplotlib.patches as mpatches
+from matplotlib.offsetbox import OffsetImage, AnnotationBbox
 import imageio.v3 as iio
 import numpy as np
 import seaborn as sns
@@ -269,7 +270,6 @@ Omega_b_ = rho_b / rho_crit_a
 # %%
 logging.info("Setup the data")
 
-base_image_path = '/home/sacha/Documents/talks/images/'
 labels = [
     "Dark Matter",
     "Baryons",
@@ -277,10 +277,10 @@ labels = [
     "Dark Energy"
 ]
 image_path = [
-    base_image_path + 'dark_matter.webp',
-    base_image_path + 'baryons.webp',
-    base_image_path + 'radiations.jpeg',
-    base_image_path + 'dark_energy.jpg'
+    snakemake.input.dark_matter_image,
+    snakemake.input.baryon_image,
+    snakemake.input.radiation_image,
+    snakemake.input.dark_energy_image
 ]
 bckg_img = [
     mpimg.imread(img_path_) for img_path_ in image_path
@@ -323,8 +323,139 @@ def add_rectangle_patch_behind_text(ax, text, width=0.3, height=0.1, color='blac
     # Add the patch to the axes
     ax.add_patch(rect)
 
-def create_frame(
+def add_image_legend(ax, imgs, labels, x=1.05, y_start=0.85, dy=0.18, zoom=0.08, fontsize=12):
+    for i, (img, label) in enumerate(zip(imgs, labels)):
+        y = y_start - i * dy
+        imagebox = OffsetImage(img, zoom=zoom)
+        ab = AnnotationBbox(
+            imagebox,
+            (x, y),
+            xycoords=ax.transAxes,   # fixed relative to axes, not data -> never moves
+            frameon=True,
+            pad=0.2,
+            box_alignment=(0, 0.5)
+        )
+        ax.add_artist(ab)
+        ax.text(
+            x + 0.2, y, label,
+            transform=ax.transAxes,
+            va='center', fontsize=fontsize, color='white'
+        )
+
+def plot_timeline(
+        ax,
+        z_now,
+        text_color='black'
+    ):
+    ax.set_facecolor('black')
+    # Plot the densities
+    ax.plot(a, rho_r, label=r"$\rho_{r} \propto a^{-4}$")
+    ax.plot(a, rho_m, label=r"$\rho_{m} \propto a^{-3}$")
+    ax.plot(a, rho_lambda, label=r"$\rho_{\rm DE} \propto a^{0}$")
+
+    # Add vertical lines for recombination and matter-radiation equality
+    ax.axvline(1.0 / (1.0 + z_eq), color='gray', linestyle='--')
+    ax.text(
+        1.0 / (1.0 + z_eq) * 0.68, 1e16, "Matter-Radiation Equality",
+        rotation=90, va='center', ha='left', color=text_color, fontsize=12
+    )
+    ax.axvline(1.0 / (1.0 + z_rec), color='gray', linestyle=':')
+    ax.text(
+        1.0 / (1.0 + z_rec) * 0.70, 2e15, "Recombination (CMB)",
+        rotation=90, va='center', ha='left', color=text_color, fontsize=12
+    )
+
+    ax.axvspan(
+        1/(1 + 2.0), 1,
+        color='whitesmoke', alpha=0.2,
+        label="Probed by LSS observations"
+    )
+
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    ax.set_xlim(1e-5, 1)
+    ax.set_ylim(1e10, 1e27)
+    ax.set_xlabel("Scale factor $a$", color=text_color)
+    ax.set_ylabel(r"Density $\rho$ [M$_\odot$ Mpc$^{-3}$]", color=text_color)
+
+    # Make the ticks and tick labels visible on black
+    ax.tick_params(axis='both', which='both', colors='white')
+
+    # Make the spines (axis border lines) visible too
+    for spine in ax.spines.values():
+        spine.set_color('white')
+
+    # Add secondary x-axis in redshift (z = 1/a - 1) on the top
+    secax = ax.secondary_xaxis(
+        'top',
+        functions=(lambda a: 1.0 / a - 1.0, lambda z_val: 1.0 / (z_val + 1.0))
+    )
+
+    ax.text(
+        0.6, 1.08, "Redshift $z$",
+        transform=ax.transAxes,
+        ha='center',
+        va='bottom',
+        color=text_color
+    )
+    # Existing ticks
+    z_ticks = [1e5, 1e4, 1e2, 10, 1, 0]
+
+    # Add recombination and equality
+    z_ticks += [z_rec, z_eq]
+
+    secax.set_ticks(z_ticks)
+
+    secax.set_xticklabels([
+        r"$10^5$",
+        r"$10^4$",
+        r"$10^2$",
+        r"$10$",
+        r"$1$",
+        r"$0$",
+        "",
+        "",
+    ])
+
+    # Secondary axis needs its own tick_params + spine call
+    secax.tick_params(axis='both', which='both', colors='white')
+    secax.spines['top'].set_color('white')
+
+    # Manually add rotated labels for eq & rec
+    for z_val, label in [
+        (z_eq, rf"$z_{{\rm eq}}={z_eq:.0f}$"),
+        (z_rec, rf"$z_{{\rm rec}}={z_rec:.0f}$"),
+    ]:
+        ax.text(
+            z_val, 1.02, label,
+            transform=secax.get_xaxis_transform(),
+            rotation=30,
+            ha='center',
+            va='bottom',
+            fontsize=10,
+            color="white"
+        )
+
+    ax.legend(
+        facecolor='black',
+        edgecolor='white',
+        labelcolor='white'
+    )
+
+    # Add the age of the Universe today
+    ax.text(
+        0.02, 1e20, f"Age of Universe: {age:.2f} Gyr",
+        va="center", ha="center", color='white'
+    )
+    
+    ax.axvline(
+        1.0 / (1.0 + z_now), color='red', linestyle='--',
+    )
+
+def plot_pie_chart_with_images(
+        ax,
         sizes,
+        z,
         bckg_imgs,
         labels,
         tol=1e-2,
@@ -333,11 +464,8 @@ def create_frame(
         autotext_color='white',
         autotext_fontsize=12
     ):
-    # Create figure
-    fig, ax = plt.subplots()
-
-    # Apply the mask
-    mask = np.array(sizes) > 1e-2
+    # Filter out sizes below the tolerance# Apply the mask
+    mask = np.array(sizes) > tol
     sizes = np.array(sizes)[mask]
     labels = [
         labels[i] for i in range(len(labels)) if mask[i]
@@ -349,9 +477,9 @@ def create_frame(
 
     wedges, texts, autotexts = ax.pie(
         sizes,
-        labels=labels,
+        labels=None,
         colors=[None] * len(labels),  # Hide the default colors
-        autopct='%1.1f%%',
+        autopct=lambda pct: rf'${pct:.1f} \%$',
         startangle=90,
         textprops={'fontsize': 14, "color": "black"},
         wedgeprops={
@@ -370,48 +498,105 @@ def create_frame(
     for i, wedge in enumerate(wedges):
         plot_image_in_wedge(ax, wedge, bckg_img[i])
 
+    # Fixed-position legend instead of rotating labels
+    add_image_legend(ax, bckg_img, labels, x=1.0, y_start=0.75, dy=0.18)
+
+    ax.text(
+        0.5, 1.05, f"Redshift $z = {z:.2f}$",
+        color='white'
+    )
+
     ax.set_aspect('equal')
     ax.axis('off')
-    #ax.set_facecolor('none')
-    #fig.set_facecolor('none')
+
+    ax.set_xlim(-1.3, 1.3)
+    ax.set_ylim(-1.3, 1.3)
+
+def create_frame(
+        sizes,
+        z,
+        bckg_imgs,
+        labels,
+        temp_frame_path,
+        tol=1e-2,
+        text_color='black',
+        text_fontsize=14,
+        autotext_color='white',
+        autotext_fontsize=12
+    ):
+    # Create figure
+    fig, axs = plt.subplots(
+        nrows=1, ncols=2,
+        figsize=(16,8),
+        dpi=100
+    )
+
+    plot_timeline(
+        axs[0],
+        z,
+        text_color=text_color,
+    )
+
+    plot_pie_chart_with_images(
+        axs[1],
+        sizes,
+        z,
+        bckg_imgs,
+        labels,
+        tol=tol,
+        text_color=text_color,
+        text_fontsize=text_fontsize,
+        autotext_color=autotext_color,
+        autotext_fontsize=autotext_fontsize
+    )
+    
 
     plt.savefig(temp_frame_path, pad_inches=0.05, facecolor='black')
     plt.close(fig)
 
 # %%
-logging.info("Generate the frames")
+logging.info("Get the frames indices")
 
 frames_data = []
 log_a = np.log10(a)
-n_frames = 150  # total frames you want
-log_a_samples = np.linspace(log_a[33000], log_a[-1], n_frames)
+n_frames = 70  # total frames you want
+log_a_samples = np.linspace(log_a[28000], log_a[-1], n_frames)
 indices = np.searchsorted(log_a, log_a_samples)
 indices = np.unique(indices)  # avoid duplicate frames if a is coarsely sampled
+
+
+# %%
+logging.info("Generate the frames")
+
+frames_data = []
 for idx in indices:
+    z_val = z[idx]
     sizes = [
         Omega_cdm_[idx],
         Omega_b_[idx],
         Omega_r_[idx],
         Omega_lambda_[idx]
     ]
-    frames_data.append(sizes)
+    frames_data.append((z_val, sizes))
 
 frames = []
 fig, ax = plt.subplots()
 
-for sizes in tqdm(frames_data):
+for (z_val, sizes) in tqdm(frames_data):
+    # Save the current frame to a temporary file
+    temp_frame_path = "figures/chap1/temp_frame.png"
     create_frame(
         sizes,
+        z_val,
         bckg_img,
         labels,
-        tol=1e-2,
+        temp_frame_path,
+        tol=1e-3,
         text_color='white',
         text_fontsize=14,
         autotext_color='white',
         autotext_fontsize=12
     )
-    # Save the current frame to a temporary file
-    temp_frame_path = "temp_frame.png"
     
     plt.close(fig)
     frames.append(iio.imread(temp_frame_path))
@@ -421,7 +606,7 @@ plt.close(fig)
 
 # %%
 logging.info("Save the gif")
-output_gif = "animated_pie_chart.gif"
+output_gif = "figures/chap1/energy_component_pie_chart.gif"
 
 iio.imwrite(
     output_gif, 
@@ -433,5 +618,7 @@ iio.imwrite(
 # %%
 logging.info("Plot generation completed")
 
+
+# %%
 
 # %%

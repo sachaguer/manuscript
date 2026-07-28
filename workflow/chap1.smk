@@ -23,6 +23,11 @@ rule energy_content_with_redshift:
         "scripts/plot_energy_content_with_redshift.py"
 
 rule rho_scaling_with_a:
+    input:
+        baryon_image="data/images/baryons.webp",
+        dark_matter_image="data/images/dark_matter.webp",
+        dark_energy_image="data/images/dark_energy.jpg",
+        radiation_image="data/images/radiations.jpeg"
     output:
         "figures/chap1/rho_scaling_with_a.pdf"
     log:

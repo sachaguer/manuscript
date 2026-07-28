@@ -20,16 +20,16 @@ def get_cosmo_parameters(config, entry='fiducial_cosmo'):
         Omega_m = config['fiducial_cosmo']['Omega_m']
     else:
         Omega_m = config[entry]['Omega_m']
-    
-    if 'Omega_b' not in config[entry].keys():
-        Omega_b = config['fiducial_cosmo']['Omega_b']
-    else:
-        Omega_b = config[entry]['Omega_b']
 
     if 'H_0' not in config[entry].keys():
         h = config['fiducial_cosmo']['H_0'] / 100.
     else:
         h = config[entry]['H_0'] / 100.
+    
+    if 'Omega_b' not in config[entry].keys():
+        Omega_b = config['fiducial_cosmo']['Omega_b'] / h**2
+    else:
+        Omega_b = config[entry]['Omega_b'] / h**2 if entry == 'fiducial_cosmo' else config[entry]['Omega_b']
 
     if 'sigma_8' not in config[entry].keys():
         sigma_8 = config['fiducial_cosmo']['sigma_8']

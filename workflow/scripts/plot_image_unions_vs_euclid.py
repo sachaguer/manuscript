@@ -222,6 +222,19 @@ plt.show()
 
 # %%
 fig = plt.figure(figsize=( 16,  16 ))  # Adjust size as needed
+ax = fig.add_subplot(1, 1, 1)
+
+ax.imshow( euclid_image , origin='lower')
+
+ax.axis('off')
+
+plt.tight_layout()
+# sometimes it does not display properly, so we can save and look at the png
+plt.savefig('figures/chap2/EDFN_euclid.png')
+plt.show()
+
+# %%
+fig = plt.figure(figsize=( 16,  16 ))  # Adjust size as needed
 ax = fig.add_subplot(1, 1, 1, projection = euclid_VIS_wcs )
 
 ax.imshow( b_scaled , origin='lower', cmap='gray')
@@ -232,6 +245,19 @@ ax.tick_params(axis='both', which='major', labelsize=60)
 plt.tight_layout()
 # sometimes it does not display properly, so we can save and look at the png
 plt.savefig('figures/chap2/EDFN_euclid_VIS.pdf')
+plt.show()
+
+# %%
+fig = plt.figure(figsize=( 16,  16 ))  # Adjust size as needed
+ax = fig.add_subplot(1, 1, 1)
+
+ax.imshow( b_scaled , origin='lower', cmap='gray')
+
+ax.axis('off')
+
+plt.tight_layout()
+# sometimes it does not display properly, so we can save and look at the png
+plt.savefig('figures/chap2/EDFN_euclid_VIS.png')
 plt.show()
 
 # %%
@@ -286,6 +312,19 @@ ax.tick_params(axis='both', which='major', labelsize=60)
 plt.tight_layout()
 # sometimes it does not display properly, so we can save and look at the png
 plt.savefig('figures/chap2/EDFN_unions.pdf')
+plt.show()
+
+# %%
+fig = plt.figure(figsize=( 16,  16 ))  # Adjust size as needed
+ax = fig.add_subplot(1, 1, 1)
+
+ax.imshow( unions_image , origin='lower')
+
+ax.axis('off')
+
+plt.tight_layout()
+# sometimes it does not display properly, so we can save and look at the png
+plt.savefig('figures/chap2/EDFN_unions.png')
 plt.show()
 
 # %%

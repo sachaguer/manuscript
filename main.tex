@@ -47,10 +47,10 @@
 \usepackage{hyperref} % for references (\ref, \label), url
 \hypersetup{
     colorlinks=true,
-    linkcolor=MidnightBlue,
-    filecolor=MidnightBlue,      
-    urlcolor=MidnightBlue,
-    citecolor=MidnightBlue,
+    linkcolor=black,%MidnightBlue,
+    filecolor=black,%MidnightBlue,      
+    urlcolor=black,%MidnightBlue,
+    citecolor=black,%MidnightBlue,
     pdfpagemode=FullScreen,
     }
 \usepackage[
@@ -263,7 +263,7 @@ Devant un jury composé de : %(indiquer le jury complet)
 				\textsc{Alan HEAVENS} & Professeur, Imperial College London  & Rapporteur \\
 				\textsc{Martin CROCCE}  & Directeur de recherche, ICE-ISIC &Rapporteur \\
 				\textsc{Nabila AGHANIM}  & Directrice de recherche, CNRS, Université Paris-Saclay &Examinatrice\\
-        \textsc{Judit PRAT}  & Chercheuse, Niels Bohr Institute &Examinatrice\\
+        \textsc{Judit PRAT}  & Chercheuse, Niels Bohr Institute/UPC &Examinatrice\\
         \textsc{Cécile ROUCELLE}  &Maîtresse de conférence-HDR, Université Paris Cité  &Examinatrice \\
         \textsc{Martin KILBINGER}  &Directeur de Recherche, CEA &Directeur de thèse \\
         \end{tabular}\\[1cm]
@@ -361,11 +361,19 @@ Devant un jury composé de : %(indiquer le jury complet)
 % Use \include for main chapters so minitoc generates separate per-chapter files
 % which ensures correct per-chapter TOC anchors and hyperref destinations.
 \include{chapters/chap1}
+
+\cleardoublepage
 \include{chapters/chap2}
+%\newpage
 \include{chapters/chap3}
+%\newpage
 \include{chapters/chap4}
+%\newpage
 \include{chapters/chap5}
+%\newpage
 \include{chapters/chap6}
+
+\cleardoublepage
 
 %\input{chapters/objectifs}
 
@@ -377,10 +385,14 @@ Devant un jury composé de : %(indiquer le jury complet)
 \fancyhead[OL]{\textsc{Discussion et perspectives}}
 \input{chapters/discussion.tex}
 
+%\newpage
+\cleardoublepage
+
 \fancyhead{} % clear all header fields
 \fancyhead[OL]{\textsc{Conclusion}}
 \input{chapters/conclusion.tex}
 
+\newpage
 %----------------------------------------------------------------------------------------
 %	BIBLIOGRAPHY
 %----------------------------------------------------------------------------------------
@@ -391,6 +403,7 @@ Devant un jury composé de : %(indiquer le jury complet)
 heading=bibintoc,
 title={Bibliography}]
 
+\cleardoublepage
 %----------------------------------------------------------------------------------------
 
 %: ----------------------- glossary ------------------------
@@ -410,7 +423,7 @@ title={Bibliography}]
 \fancyhead[OL]{\textsc{Appendices}}
 
 \include{auxilliaires/appendix_detailed_contribution.tex}
-
+\cleardoublepage
 \include{auxilliaires/appendix_e_g_type.tex}
 
 \include{auxilliaires/appendice_wl_experiments.tex}
@@ -419,6 +432,7 @@ title={Bibliography}]
 
 \include{auxilliaires/appendice_chap5.tex}
 
+\cleardoublepage
 \include{auxilliaires/appendice_unions_sbi.tex}
 
 \end{document}  

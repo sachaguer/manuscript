@@ -59,6 +59,14 @@ rule tau_non_gaussian:
     script:
         "scripts/tau_non_gaussian.py"
 
+rule unions_3500_non_gaussian:
+    output:
+        "figures/chap4/....pdf"
+    log:
+        "logs/chap4/unions_3500_non_gaussian.txt"
+    script:
+        "scripts/unions_3500_non_gaussian.py"
+
 rule MCCD_vs_PSFex:
     output:
         "figures/chap4/MCCD_vs_PSFEx_rho_stats.pdf",

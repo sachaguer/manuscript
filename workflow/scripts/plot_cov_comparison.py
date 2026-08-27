@@ -342,6 +342,15 @@ g = plots.get_subplot_plotter()
 g.settings.figure_legend_frame = False
 g.settings.alpha_filled_add=0.4
 
+# Legend text size
+g.settings.legend_fontsize = 18
+
+# Tick label size (x and y tick numbers)
+g.settings.axes_fontsize = 14
+
+# Axis label size (the alpha, beta, eta labels)
+g.settings.axes_labelsize = 18
+
 samples_sim_gd = MCSamples(samples=samples_sim_lq, names=[r"\alpha", r"\beta", r"\eta"], labels=[r"\alpha", r"\beta", r"\eta"])
 samples_jk_gd = MCSamples(samples=samples_jk_lq, names=[r"\alpha", r"\beta", r"\eta"], labels=[r"\alpha", r"\beta", r"\eta"])
 samples_th_gd = MCSamples(samples=samples_th_lq, names=[r"\alpha", r"\beta", r"\eta"], labels=[r"\alpha", r"\beta", r"\eta"])
@@ -394,7 +403,7 @@ plt.xscale('log')
 plt.yscale('log')
 plt.xlabel(r'$\vartheta$ (arcmin)', fontsize=16)
 plt.ylabel(r'$\xi_{+}(\vartheta)$', fontsize=16)
-plt.legend()
+plt.legend(fontsize=16)
 plt.title("Systematic error at 68\% level", fontsize=16)
 plt.xticks(fontsize=16)
 plt.yticks(fontsize=16)
@@ -441,11 +450,11 @@ plt.plot(theta, tau_th[1, 0, :], c='C2', label='Semi-analytical')
 plt.plot(theta, tau_th[0, 0, :], c='C2', ls='--')
 plt.plot(theta, tau_th[2, 0, :], c='C2', ls='--')
 plt.fill_between(theta, tau_th[0][0], tau_th[2][0], color='green', alpha=0.1)
-plt.xlabel(r'$\vartheta$ (arcmin)', fontsize=16)
-plt.ylabel(r'$\tau_0(\vartheta) \times 10^{-5}$', fontsize=16)
+plt.xlabel(r'$\vartheta$ (arcmin)', fontsize=20)
+plt.ylabel(r'$\tau_0(\vartheta) \times 10^{-5}$', fontsize=20)
 plt.xscale('log')
-plt.xticks(fontsize=14)
-plt.yticks(fontsize=14)
+plt.xticks(fontsize=18)
+plt.yticks(fontsize=18)
 ax = plt.gca()
 ax.yaxis.get_offset_text().set_visible(False)
 
@@ -464,11 +473,11 @@ plt.plot(theta, tau_th[1, 1, :]*theta, c='C2', label='Semi-analytical')
 plt.plot(theta, tau_th[0, 1, :]*theta, c='C2', ls='--')
 plt.plot(theta, tau_th[2, 1, :]*theta, c='C2', ls='--')
 plt.fill_between(theta, tau_th[0][1]*theta, tau_th[2][1]*theta, color='green', alpha=0.1)
-plt.xlabel(r'$\vartheta$ (arcmin)', fontsize=16)
-plt.ylabel(r'$\tau_2(\vartheta)\vartheta \times 10^{-6}$', fontsize=16)
+plt.xlabel(r'$\vartheta$ (arcmin)', fontsize=20)
+plt.ylabel(r'$\tau_2(\vartheta)\vartheta \times 10^{-6}$', fontsize=20)
 plt.xscale('log')
-plt.xticks(fontsize=14)
-plt.yticks(fontsize=14)
+plt.xticks(fontsize=18)
+plt.yticks(fontsize=18)
 ax = plt.gca()
 ax.yaxis.get_offset_text().set_visible(False)
 
@@ -487,17 +496,17 @@ plt.plot(theta, tau_th[1, 2, :]*theta, c='C2', label='Semi-analytical')
 plt.plot(theta, tau_th[0, 2, :]*theta, c='C2', ls='--')
 plt.plot(theta, tau_th[2, 2, :]*theta, c='C2', ls='--')
 plt.fill_between(theta, tau_th[0][2]*theta, tau_th[2][2]*theta, color='green', alpha=0.1)
-plt.xlabel(r'$\vartheta$ (arcmin)', fontsize=16)
-plt.ylabel(r'$\tau_5(\vartheta)\vartheta \times 10^{-5}$', fontsize=16)
+plt.xlabel(r'$\vartheta$ (arcmin)', fontsize=20)
+plt.ylabel(r'$\tau_5(\vartheta)\vartheta \times 10^{-5}$', fontsize=20)
 plt.xscale('log')
-plt.xticks(fontsize=14)
-plt.yticks(fontsize=14)
+plt.xticks(fontsize=18)
+plt.yticks(fontsize=18)
 ax = plt.gca()
 ax.yaxis.get_offset_text().set_visible(False)
 
 
 plt.tight_layout()
-plt.legend(bbox_to_anchor=(0.7, 0.3), fontsize=16)
+plt.legend(bbox_to_anchor=(0.7, 0.3), fontsize=18)
 
 plt.savefig("figures/chap4/best_fit_"+version+".pdf")
 plt.show()
@@ -629,6 +638,95 @@ ax5.tick_params(axis='both', which='major', labelsize=14)
 ax5.legend(fontsize = 12, loc='upper right')
 
 fig.savefig('figures/chap4/dependency_alpha_beta_eta.pdf', bbox_inches='tight')
+plt.show()
+
+# %%
+# Reproducing the plot with three different cuts
+
+# 1. Get the defeneracy line
+g = plots.get_subplot_plotter()
+
+g.plot_2d([samples_sim_alpha_eta], r'\alpha', r'\eta', filled=True)
+
+x = np.linspace(-0.05, 0.05)
+a, b = get_degeneracy_direction(samples_sim_lq)
+plt.plot(x, a*x + b, c='black', label='Best-fit', lw=0.5)
+
+g.add_x_marker(best_fit[0], color='black')
+g.add_y_marker(best_fit[2], color='black', ls='-.')
+g.add_legend(['Simulation LS'], colored_text=True)
+
+g.fig.savefig('figures/chap4/degeneracy_alpha_eta.pdf', bbox_inches='tight')
+
+# %%
+# 2. Reproduce the ax for the alpha dependency
+fig, ax3 = plt.subplots(figsize=(10, 6))
+
+alpha_min = -0.01
+alpha_max = 0.03
+range_alpha = np.linspace(alpha_min, alpha_max, 10)
+
+for alpha in range_alpha:
+    xi_psf_sys = psf_fitter.compute_xi_psf_sys([alpha, best_fit[1], best_fit[2]])
+    ax3.plot(theta, xi_psf_sys, label=r"$\alpha = {:.3f}$".format(alpha))
+
+ax3.set_xscale('log')
+ax3.set_yscale('log')
+ax3.set_ylabel(r'$\xi_{\rm PSF, sys}(\vartheta)$', fontsize=18)
+ax3.set_xlabel(r'$\vartheta$ (arcmin)', fontsize=18)
+ax3.legend(fontsize = 18, loc='lower left')
+ax3.tick_params(axis='both', which='major', labelsize=18)
+ax3.text(0.6, 0.9, r'$\eta = {:.3f}$, dotted-dashed line'.format(best_fit[2]), transform=ax3.transAxes, fontsize=18)
+ax3.axvline(x=5, color='black', linestyle='--', lw=2)
+
+plt.savefig('figures/chap4/dependency_alpha.pdf', bbox_inches='tight')
+plt.show()
+
+# %%
+# 3. Reproduce the ax for the beta dependency
+fig, ax5 = plt.subplots(figsize=(10, 6))
+
+beta_min = np.percentile(samples_sim_lq[:, 1], 5, axis=0)
+beta_max = np.percentile(samples_sim_lq[:, 1], 95, axis=0)
+range_beta = np.linspace(beta_min, beta_max, 5)
+
+for beta in range_beta:
+    xi_psf_sys = psf_fitter.compute_xi_psf_sys([best_fit[0], beta, best_fit[2]])
+    ax5.plot(theta, xi_psf_sys, label=r"$\beta = {:.3f}$".format(beta))
+
+ax5.set_xscale('log')
+ax5.set_yscale('log')
+ax5.set_ylabel(r'$\xi_{\rm PSF, sys}(\vartheta)$', fontsize=18)
+ax5.set_xlabel(r'$\vartheta$ (arcmin)', fontsize=18)
+ax5.tick_params(axis='both', which='major', labelsize=18)
+ax5.legend(fontsize = 18, loc='upper right')
+ax5.axvline(x=5, color='black', linestyle='--', lw=2)
+
+plt.savefig('figures/chap4/dependency_beta.pdf', bbox_inches='tight')
+plt.show()
+
+# %%
+# 4. Reproduce the ax for the degeneracy line
+fig, axs4 = plt.subplots(figsize=(10, 6))
+
+alpha_min = np.percentile(samples_sim_lq[:, 0], 5, axis=0)
+alpha_max = np.percentile(samples_sim_lq[:, 0], 95, axis=0)
+range_alpha = np.linspace(alpha_min, alpha_max, 5)
+
+for alpha in range_alpha:
+    eta = a*alpha+b
+    xi_psf_sys = psf_fitter.compute_xi_psf_sys([alpha, best_fit[1], eta])
+    axs4.plot(theta, xi_psf_sys, label=r"$\alpha = {:.3f}, \eta= {:.3f}$".format(alpha, eta))
+
+axs4.set_xscale('log')
+axs4.set_yscale('log')
+axs4.set_ylabel(r'$\xi_{\rm PSF, sys}(\vartheta)$', fontsize=18)
+axs4.set_xlabel(r'$\vartheta$ (arcmin)', fontsize=18)
+axs4.legend(fontsize = 18, loc='upper right')
+axs4.tick_params(axis='both', which='major', labelsize=18)
+axs4.axvline(x=5, color='black', linestyle='--', lw=2)
+
+plt.savefig('figures/chap4/dependency_degeneracy.pdf', bbox_inches='tight')
 plt.show()
 
 # %%

@@ -365,7 +365,7 @@ plt.show()
 plt.figure()
 
 for psf_method in ["MCCD", "PSFEx"]:
-    for leak_corr in range(2):
+    for leak_corr in range(1):
         suffix = "_leak_corr" if leak_corr == 1 else ""
         version = f"{versions[psf_method]}{suffix}"
         label = f"{psf_method} {'w' if leak_corr else 'w/o'} leakage correction"
